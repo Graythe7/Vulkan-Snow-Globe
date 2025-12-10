@@ -416,3 +416,15 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# macOS system files
+.DS_Store
+**/._*
+
+# Optional: Common Windows system files (if you expect cross-platform collaboration)
+Thumbs.db
+Desktop.ini
+
+# Optional: Spotlight metadata (if you use external drives)
+.Spotlight-V100
+.Trashes
