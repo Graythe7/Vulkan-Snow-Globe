@@ -1,4 +1,4 @@
-// 1. Define GLFW_INCLUDE_VULKAN so GLFW includes the Vulkan headers for us
+// 1. Define GLFW_INCLUDE_VULKAN so GLFW includes the Vulkan headers
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
 
@@ -25,7 +25,7 @@ int main() {
     glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
     // Create the Window (800x600)
-    GLFWwindow* window = glfwCreateWindow(800, 600, "Vulkan Portable Window", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(800, 600, "Hello Vulkan", nullptr, nullptr);
     if (!window) {
         std::cerr << "Failed to create GLFW window" << std::endl;
         glfwTerminate();

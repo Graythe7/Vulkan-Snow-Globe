@@ -53,3 +53,6 @@ if(APPLE)
     )
     # Note: FetchContent/GLFW handles the Cocoa frameworks automatically!
 endif()
+
+# to write down exactly where every header file is located
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
