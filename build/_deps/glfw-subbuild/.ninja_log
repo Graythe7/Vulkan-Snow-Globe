@@ -1,0 +1,21 @@
+# ninja log v6
+0	19	1765630763658592191	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-mkdir	145faabb6e450c4f
+0	19	1765630763658592191	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-mkdir	145faabb6e450c4f
+19	11621	1765630775261608240	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-download	d62347c730d20084
+19	11621	1765630775261608240	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-download	d62347c730d20084
+11621	11671	1765630775262253914	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-update	a5c2cd5d77e19df3
+11621	11671	1765630775262253914	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-update	a5c2cd5d77e19df3
+11671	11688	1765630775327876538	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-patch	b0c29f03ef0cd384
+11671	11688	1765630775327876538	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-patch	b0c29f03ef0cd384
+11688	11704	1765630775344382663	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-configure	7b1980bd757e889a
+11688	11704	1765630775344382663	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-configure	7b1980bd757e889a
+11704	11721	1765630775361463128	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-build	82582008d56765bd
+11704	11721	1765630775361463128	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-build	82582008d56765bd
+11721	11737	1765630775377529166	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-install	c15a55165b8b648c
+11721	11737	1765630775377529166	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-install	c15a55165b8b648c
+11737	11753	1765630775393605079	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-test	2ea330a6b8cc5c65
+11737	11753	1765630775393605079	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-test	2ea330a6b8cc5c65
+11753	11777	1765630775416926274	CMakeFiles/glfw-populate-complete	a2e37ee942203c59
+11753	11777	1765630775416926274	glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-done	a2e37ee942203c59
+11753	11777	1765630775416926274	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/CMakeFiles/glfw-populate-complete	a2e37ee942203c59
+11753	11777	1765630775416926274	/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/glfw-populate-done	a2e37ee942203c59

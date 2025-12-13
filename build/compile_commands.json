@@ -1,0 +1,98 @@
+[
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang++ -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glm-src/glm/.. -isystem /Users/fatemehfarshidi/VulkanSDK/1.4.328.1/macOS/include -g -std=gnu++17 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -o CMakeFiles/VulkanApp.dir/main.cpp.o -c /Users/fatemehfarshidi/University/Final_Lab/main.cpp",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/main.cpp",
+  "output": "CMakeFiles/VulkanApp.dir/main.cpp.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/context.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/context.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/context.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/context.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/init.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/init.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/init.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/init.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/input.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/input.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/input.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/input.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/monitor.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/monitor.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/monitor.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/monitor.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/vulkan.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/vulkan.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/vulkan.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/vulkan.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/window.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/window.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/window.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/window.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_init.m.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_init.m",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_init.m",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_init.m.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_joystick.m.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_joystick.m",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_joystick.m",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_joystick.m.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_monitor.m.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_monitor.m",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_monitor.m",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_monitor.m.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_window.m.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_window.m",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_window.m",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_window.m.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_time.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_time.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/cocoa_time.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/cocoa_time.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/posix_thread.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/posix_thread.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/posix_thread.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/posix_thread.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/nsgl_context.m.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/nsgl_context.m",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/nsgl_context.m",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/nsgl_context.m.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/egl_context.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/egl_context.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/egl_context.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/egl_context.c.o"
+},
+{
+  "directory": "/Users/fatemehfarshidi/University/Final_Lab/build",
+  "command": "/usr/bin/clang -D_GLFW_USE_CONFIG_H -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/include -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src -I/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-build/src -g -std=gnu99 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.1.sdk -fPIC -Wall -o _deps/glfw-build/src/CMakeFiles/glfw.dir/osmesa_context.c.o -c /Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/osmesa_context.c",
+  "file": "/Users/fatemehfarshidi/University/Final_Lab/build/_deps/glfw-src/src/osmesa_context.c",
+  "output": "_deps/glfw-build/src/CMakeFiles/glfw.dir/osmesa_context.c.o"
+}
+]
