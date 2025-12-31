@@ -34,7 +34,7 @@ FetchContent_MakeAvailable(glm)
 find_package(Vulkan REQUIRED)
 
 # --- 3. Define the Executable ---
-add_executable(VulkanApp main.cpp)
+add_executable(VulkanApp main.cpp "VulkanWindow.hpp" "VulkanWindow.cpp")
 
 # --- 4. Link Libraries ---
 # Link Vulkan, GLFW, and GLM
