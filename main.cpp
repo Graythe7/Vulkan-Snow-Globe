@@ -25,7 +25,7 @@ int main() {
     glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
 
     // Create the Window (800x600)
-    GLFWwindow* window = glfwCreateWindow(800, 600, "Hello Vulkan", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(800, 600, "Hello Vulkan from visual studio", nullptr, nullptr);
     if (!window) {
         std::cerr << "Failed to create GLFW window" << std::endl;
         glfwTerminate();

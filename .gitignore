@@ -428,3 +428,9 @@ Desktop.ini
 # Optional: Spotlight metadata (if you use external drives)
 .Spotlight-V100
 .Trashes
+
+# CMake Build Directories (Cross-Platform)
+build/
+out/
+[Bb]in/
+[Vv]ulkanApp/
