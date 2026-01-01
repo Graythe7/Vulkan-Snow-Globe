@@ -1,5 +1,11 @@
 #pragma once
 
+//***********************************
+// VulkanRenderer.hpp
+// A class to encapsulate Vulkan rendering setup and management
+// Handles render pass, framebuffers, and command buffers
+//***********************************   
+
 #include "VulkanDevice.hpp"
 #include "VulkanSwapchain.hpp"
 

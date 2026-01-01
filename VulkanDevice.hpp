@@ -1,5 +1,11 @@
 #pragma once
 
+//***********************************
+// VulkanDevice.hpp
+// A class to encapsulate Vulkan Device setup and management
+// Handles instance creation, physical/logical device selection, and queues
+//***********************************
+
 #include "VulkanWindow.hpp"
 
 #include <vector>

@@ -1,5 +1,11 @@
 #pragma once
 
+//***********************************
+// VulkanSwapchain.hpp
+// A class to encapsulate Vulkan Swapchain setup and management
+// Handles swapchain creation, image views, and related configurations
+//***********************************
+
 #include "VulkanDevice.hpp"
 #include <vector>
 
