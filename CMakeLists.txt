@@ -41,7 +41,10 @@ add_executable(
     "VulkanDevice.hpp" 
     "VulkanDevice.cpp"
     "VulkanSwapchain.hpp"
-    "VulkanSwapchain.cpp")
+    "VulkanSwapchain.cpp"
+    "VulkanRenderer.hpp"
+    "VulkanRenderer.cpp"
+)
 
 # --- 4. Link Libraries ---
 # Link Vulkan, GLFW, and GLM
