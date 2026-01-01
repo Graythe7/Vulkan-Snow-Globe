@@ -1,5 +1,6 @@
 #include "VulkanWindow.hpp"
 #include "VulkanDevice.hpp"
+#include "VulkanSwapchain.hpp"
 
 #include <iostream>
 #include <stdexcept>
@@ -16,6 +17,13 @@ private:
 
     // 2. Create the Device (High Abstraction: hides all the instance/validation logic)
     VulkanDevice device{window};
+
+    // 3. The Swapchain (connects to device and window size)
+    // We initialize it using the window's current size
+    VulkanSwapchain swapchain{
+        device, 
+        VkExtent2D{800, 600} 
+    };
 
     void mainLoop() {
         while (!window.shouldClose()) {

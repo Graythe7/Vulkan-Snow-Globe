@@ -28,6 +28,12 @@ public:
     VkQueue getGraphicsQueue() { return graphicsQueue; }
     VkQueue getPresentQueue() { return presentQueue; }
 
+
+    // Helper to let other classes (like Swapchain) find queue families easily
+    VkPhysicalDevice getPhysicalDevice() { return physicalDevice; }
+    VkSurfaceKHR getSurface() { return surface; }
+    QueueFamilyIndices findPhysicalQueueFamilies() { return findQueueFamilies(physicalDevice); }
+
 private:
     // Reference to the window (needed to check if the GPU can draw to it)
     VulkanWindow& window;

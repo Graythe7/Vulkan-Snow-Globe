@@ -217,12 +217,12 @@ void VulkanDevice::createLogicalDevice() {
     createInfo.queueCreateInfoCount = static_cast<uint32_t>(queueCreateInfos.size());
     createInfo.pQueueCreateInfos = queueCreateInfos.data();
 
-    // Device extensions (Must add "VK_KHR_portability_subset" for MoltenVK if available, 
-    // but for now, we just pass 0 or your swapchain extensions later)
-    std::vector<const char*> deviceExtensions;
+    // We must explicitly enable the Swapchain extension
+    std::vector<const char*> deviceExtensions = {
+        VK_KHR_SWAPCHAIN_EXTENSION_NAME
+    };
     
-    // NOTE: For fully compliant MoltenVK, you might need "VK_KHR_portability_subset" here eventually.
-    // If you get an error "missing extension VK_KHR_portability_subset", uncomment the lines below:
+    //  MACOS / MOLTENVK SPECIFIC 
     #ifdef __APPLE__
        deviceExtensions.push_back("VK_KHR_portability_subset");
     #endif
