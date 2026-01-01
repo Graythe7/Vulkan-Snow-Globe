@@ -1,19 +1,43 @@
-// 1. Define GLFW_INCLUDE_VULKAN so GLFW includes the Vulkan headers
-#define GLFW_INCLUDE_VULKAN
-#include <GLFW/glfw3.h>
-
-// 2. Include GLM
-#define GLM_FORCE_RADIANS
-#define GLM_FORCE_DEPTH_ZERO_TO_ONE
-#include <glm/glm.hpp>
-#include <glm/vec4.hpp>
-#include <glm/mat4x4.hpp>
+#include "VulkanWindow.hpp"
+#include "VulkanDevice.hpp"
 
 #include <iostream>
-#include <vector>
+#include <stdexcept>
+
+class VulkanApp {
+public:
+    void run() {
+        mainLoop();
+    }
+
+private:
+    // 1. Create the Window (High Cohesion: only handles windowing)
+    VulkanWindow window{800, 600, "Hello Vulkan"};
+
+    // 2. Create the Device (High Abstraction: hides all the instance/validation logic)
+    VulkanDevice device{window};
+
+    void mainLoop() {
+        while (!window.shouldClose()) {
+            glfwPollEvents();
+            
+            // Later, we will add: renderer.drawFrame();
+        }
+        
+        // No manual cleanup needed!
+        // The destructors of 'device' and 'window' handle it automatically (RAII).
+    }
+};
 
 int main() {
-    
+    VulkanApp app;
 
-    return 0;
+    try {
+        app.run();
+    } catch (const std::exception& e) {
+        std::cerr << e.what() << std::endl;
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
 }
