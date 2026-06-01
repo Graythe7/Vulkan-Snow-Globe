@@ -1,6 +1,7 @@
 #include "VulkanWindow.hpp"
 #include "VulkanDevice.hpp"
 #include "VulkanSwapchain.hpp"
+#include "VulkanRenderer.hpp" // You need to implement this header/class
 
 #include <iostream>
 #include <stdexcept>
@@ -25,15 +26,31 @@ private:
         VkExtent2D{800, 600} 
     };
 
+    // Add the renderer member, constructed with device and swapchain
+    VulkanRenderer renderer{device, swapchain};
+
     void mainLoop() {
         while (!window.shouldClose()) {
             glfwPollEvents();
             
-            // Later, we will add: renderer.drawFrame();
+            // 1. Get command buffer & setup frame
+            if (auto commandBuffer = renderer.beginFrame()) {
+                
+                // 2. Begin Pass
+                renderer.beginSwapChainRenderPass(commandBuffer);
+                
+                // 3. Bind the pipeline and draw
+                // pipeline.bind(commandBuffer);
+                // vkCmdDraw(commandBuffer, 3, 1, 0, 0); // (Soon)
+                
+                // 4. End pass & frame
+                renderer.endSwapChainRenderPass(commandBuffer);
+                renderer.endFrame();
+            }
         }
         
-        // No manual cleanup needed!
-        // The destructors of 'device' and 'window' handle it automatically (RAII).
+        // Wait for logical device to finish before cleaning up memory
+        vkDeviceWaitIdle(device.getDevice()); 
     }
 };
 

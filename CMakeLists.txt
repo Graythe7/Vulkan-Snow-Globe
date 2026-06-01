@@ -44,7 +44,8 @@ add_executable(
     "VulkanSwapchain.cpp"
     "VulkanRenderer.hpp"
     "VulkanRenderer.cpp"
- "VulkanPipeline.hpp" "VulkanPipeline.cpp")
+    "VulkanPipeline.hpp" 
+    "VulkanPipeline.cpp")
 
 # --- 4. Link Libraries ---
 # Link Vulkan, GLFW, and GLM
