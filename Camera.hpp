@@ -1,0 +1,26 @@
+#pragma once
+
+#define GLM_FORCE_RADIANS
+#define GLM_FORCE_DEPTH_ZERO_TO_ONE
+#include <glm/glm.hpp>
+
+class Camera {
+public:
+    // Sets up the perspective distortion (FOV, aspect ratio)
+    void setPerspectiveProjection(float fovy, float aspect, float near, float far);
+
+    // Points the camera at a specific location
+    void setViewTarget(glm::vec3 position, glm::vec3 target, glm::vec3 up = glm::vec3{0.f, -1.f, 0.f});
+
+    // FPS-style rotation (useful for Navigation Camera later)
+    void setViewYXZ(glm::vec3 position, glm::vec3 rotation);
+
+    const glm::mat4& getProjection() const { return projectionMatrix; }
+    const glm::mat4& getView() const { return viewMatrix; }
+    const glm::vec3& getPosition() const { return position; }
+
+private:
+    glm::mat4 projectionMatrix{1.f};
+    glm::mat4 viewMatrix{1.f};
+    glm::vec3 position{0.0f, 0.0f, 0.0f};
+};

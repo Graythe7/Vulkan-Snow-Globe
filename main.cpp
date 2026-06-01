@@ -3,8 +3,9 @@
 #include "VulkanSwapchain.hpp"
 #include "VulkanRenderer.hpp"
 #include "VulkanPipeline.hpp"
-#include "VulkanModel.hpp" // Add this include
+#include "VulkanModel.hpp" 
 #include "ObjLoader.hpp"
+#include "Camera.hpp"
 
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
@@ -128,7 +129,10 @@ private:
     }
 
     void mainLoop() {
-        // Keeps track of time so we can animate the rotation
+        Camera camera{};
+        // Pull the camera back 5 units on the Z axis and look at the center (0,0,0)
+        camera.setViewTarget(glm::vec3(0.0f, -1.0f, -5.0f), glm::vec3(0.0f, 0.0f, 0.0f));
+
         float time = 0.0f;
 
         while (!window.shouldClose()) {
@@ -140,29 +144,33 @@ private:
                 continue;
             }
 
+            // Keep Aspect ratio updated if the window resizes
+            float aspect = swapchain->getSwapchainExtent().width / (float)swapchain->getSwapchainExtent().height;
+            camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 100.f);
+
             try {
                 if (auto commandBuffer = renderer->beginFrame()) {
                     renderer->beginSwapChainRenderPass(commandBuffer);
                     pipeline->bind(commandBuffer);
                     
-                    // --- 1. SPATIAL DATA SETUP ---
+                    time += 0.01f; 
+                    
+                    // 1. Setup Model transformation
+                    glm::mat4 modelMatrix = glm::rotate(glm::mat4(1.0f), time, glm::vec3(0.0f, 1.0f, 0.0f)); 
+
+                    // 2. Combine into MVP Matrix (Projection * View * Model)
                     SimplePushConstantData push{};
-                    time += 0.01f; // Simple increment for animation
+                    push.transform = camera.getProjection() * camera.getView() * modelMatrix;
                     
-                    // Create a transformation matrix (Scale, Rotate, Translate)
-                    push.transform = glm::rotate(glm::mat4(1.0f), time, glm::vec3(0.0f, 0.0f, 1.0f));
-                    
-                    // --- 2. PUSH THE CONSTANT ---
                     vkCmdPushConstants(
                         commandBuffer,
                         pipelineLayout,
                         VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
-                        0, // Offset
-                        sizeof(SimplePushConstantData), // Size
-                        &push // Pointer to data
+                        0, 
+                        sizeof(SimplePushConstantData), 
+                        &push 
                     );
                     
-                    // --- 3. BIND AND DRAW ---
                     model->bind(commandBuffer);
                     model->draw(commandBuffer);
 
@@ -173,7 +181,7 @@ private:
                 recreateSwapchain();
             }
         }
-        vkDeviceWaitIdle(device.getDevice());
+        vkDeviceWaitIdle(device.getDevice()); // Safe shutdown
     }
 };
 

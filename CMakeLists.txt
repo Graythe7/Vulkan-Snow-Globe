@@ -52,6 +52,8 @@ add_executable(
     "VulkanModel.cpp"
     "ObjLoader.hpp"
     "ObjLoader.cpp"
+    "Camera.hpp"
+    "Camera.cpp"
 )
 
 # --- 4. Link Libraries ---
