@@ -3,6 +3,7 @@
 #include "VulkanSwapchain.hpp"
 #include "VulkanRenderer.hpp"
 #include "VulkanPipeline.hpp"
+#include "VulkanModel.hpp" // Add this include
 
 #include <stdexcept>
 #include <iostream>
@@ -16,6 +17,7 @@ public:
         renderer = std::make_unique<VulkanRenderer>(device, *swapchain);
         createPipelineLayout();
         createPipeline();
+        loadModel(); //initialize model
     }
 
     ~VulkanApp() {
@@ -34,6 +36,7 @@ private:
     std::unique_ptr<VulkanSwapchain> swapchain;
     std::unique_ptr<VulkanRenderer> renderer;
     std::unique_ptr<VulkanPipeline> pipeline;
+    std::unique_ptr<VulkanModel> model; // Add this pointer
     VkPipelineLayout pipelineLayout; 
     
     void recreateSwapchain() {
@@ -85,6 +88,15 @@ private:
         );
     }
 
+    void loadModel() {
+        std::vector<VulkanModel::Vertex> vertices{
+            {{0.0f, -0.5f}, {1.0f, 0.0f, 0.0f}},
+            {{0.5f, 0.5f}, {0.0f, 1.0f, 0.0f}},
+            {{-0.5f, 0.5f}, {0.0f, 0.0f, 1.0f}}
+        };
+        model = std::make_unique<VulkanModel>(device, vertices);
+    }
+
     void mainLoop() {
         while (!window.shouldClose()) {
             glfwPollEvents();
@@ -100,7 +112,8 @@ private:
                     renderer->beginSwapChainRenderPass(commandBuffer);
                     
                     pipeline->bind(commandBuffer);
-                    vkCmdDraw(commandBuffer, 3, 1, 0, 0); 
+                    model->bind(commandBuffer);
+                    model->draw(commandBuffer);
                     
                     renderer->endSwapChainRenderPass(commandBuffer);
                     renderer->endFrame();

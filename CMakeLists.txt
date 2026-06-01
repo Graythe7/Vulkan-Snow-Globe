@@ -45,7 +45,12 @@ add_executable(
     "VulkanRenderer.hpp"
     "VulkanRenderer.cpp"
     "VulkanPipeline.hpp" 
-    "VulkanPipeline.cpp")
+    "VulkanPipeline.cpp"    
+    "shaders/simple_shader.frag" 
+    "shaders/simple_shader.vert"
+    "VulkanModel.hpp"
+    "VulkanModel.cpp"
+)
 
 # --- 4. Link Libraries ---
 # Link Vulkan, GLFW, and GLM
