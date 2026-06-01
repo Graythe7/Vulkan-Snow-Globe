@@ -67,3 +67,35 @@ endif()
 
 # to write down exactly where every header file is located
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# --- 6. Compile Shaders ---
+find_program(GLSLC glslc PATHS ENV VULKAN_SDK)
+if(NOT GLSLC)
+    message(FATAL_ERROR "glslc not found! Ensure Vulkan SDK is installed and VULKAN_SDK environment variable is set.")
+endif()
+
+set(SHADER_FILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.frag"
+)
+
+# Output directory for compiled SPV shaders
+set(SPV_DIR "${CMAKE_CURRENT_BINARY_DIR}/shaders")
+file(MAKE_DIRECTORY ${SPV_DIR})
+
+foreach(SHADER_FILE ${SHADER_FILES})
+    get_filename_component(FILE_NAME ${SHADER_FILE} NAME)
+    set(SPV_FILE "${SPV_DIR}/${FILE_NAME}.spv")
+
+    add_custom_command(
+        OUTPUT ${SPV_FILE}
+        COMMAND ${GLSLC} ${SHADER_FILE} -o ${SPV_FILE}
+        DEPENDS ${SHADER_FILE}
+        COMMENT "Compiling shader ${FILE_NAME} to SPIR-V..."
+    )
+    list(APPEND SPV_FILES ${SPV_FILE})
+endforeach()
+
+# Add a target to ensure shaders are built before the application!
+add_custom_target(Shaders DEPENDS ${SPV_FILES})
+add_dependencies(VulkanApp Shaders)
