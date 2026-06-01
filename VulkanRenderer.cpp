@@ -214,7 +214,12 @@ void VulkanRenderer::endFrame() {
     presentInfo.pSwapchains = swapChains;
     presentInfo.pImageIndices = &currentImageIndex;
 
-    vkQueuePresentKHR(device.getPresentQueue(), &presentInfo);
+    VkResult result = vkQueuePresentKHR(device.getPresentQueue(), &presentInfo);
+    if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR) {
+        throw std::runtime_error("Swapchain out of date");
+    } else if (result != VK_SUCCESS) {
+        throw std::runtime_error("failed to present swap chain image!");
+    }
 
     isFrameStarted = false;
     currentFrameIndex = (currentFrameIndex + 1) % MAX_FRAMES_IN_FLIGHT;

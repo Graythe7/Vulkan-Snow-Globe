@@ -34,12 +34,17 @@ public:
 
     // Accessor for the raw window handle (only if strictly needed)
     GLFWwindow* getGLFWWindow() const { return window; }
+    bool wasWindowResized() { return framebufferResized; }
+    void resetWindowResizedFlag() { framebufferResized = false; }
 
 private:
     GLFWwindow* window;
     int width;
     int height;
     std::string windowName;
+
+    bool framebufferResized = false;
+    static void framebufferResizeCallback(GLFWwindow* window, int width, int height);
 
     void initWindow();
 };

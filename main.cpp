@@ -11,37 +11,61 @@
 class VulkanApp {
 public:
     VulkanApp() {
+        // Initialize pointers
+        swapchain = std::make_unique<VulkanSwapchain>(device, VkExtent2D{800, 600});
+        renderer = std::make_unique<VulkanRenderer>(device, *swapchain);
         createPipelineLayout();
         createPipeline();
-    }
-
-    void run() {
-        mainLoop();
     }
 
     ~VulkanApp() {
         vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
     }
 
-private:
-    VulkanWindow window{800, 600, "Vulkan Framework - Triangle"};
-    VulkanDevice device{window};
-    VulkanSwapchain swapchain{device, VkExtent2D{800, 600}};
-    VulkanRenderer renderer{device, swapchain};
+    void run() {
+        mainLoop();
+    }
 
-    // We use a unique_ptr so we can initialize it in a dedicated method 
-    // where its setup code won't clutter the class field initializers
+private:
+    VulkanWindow window{800, 600, "Vulkan Framework - Engine Mode"};
+    VulkanDevice device{window};
+    
+    // Now stored as pointers so we can safely destroy and recreate them on the fly!
+    std::unique_ptr<VulkanSwapchain> swapchain;
+    std::unique_ptr<VulkanRenderer> renderer;
     std::unique_ptr<VulkanPipeline> pipeline;
     VkPipelineLayout pipelineLayout; 
     
+    void recreateSwapchain() {
+        int width = 0, height = 0;
+        window.getFramebufferSize(width, height);
+        
+        // Pause execution if minimized
+        while (width == 0 || height == 0) {
+            window.getFramebufferSize(width, height);
+            glfwWaitEvents();
+        }
+
+        vkDeviceWaitIdle(device.getDevice());
+
+        // Explicitly destroy old objects BEFORE creating new ones. 
+        // This frees the sync objects and prevents the Vulkan surface from validating 
+        // two concurrent unlinked swapchains which causes "failed to create swap chain!"
+        pipeline.reset();
+        renderer.reset();
+        swapchain.reset();
+
+        // Create the new swapchain and renderer
+        swapchain = std::make_unique<VulkanSwapchain>(device, VkExtent2D{static_cast<uint32_t>(width), static_cast<uint32_t>(height)});
+        renderer = std::make_unique<VulkanRenderer>(device, *swapchain);
+        
+        // Recreate pipeline because it depends on the render pass!
+        createPipeline();
+    }
+
     void createPipelineLayout() {
         VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
         pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
-        pipelineLayoutInfo.setLayoutCount = 0; // Will be handy when moving to PushConstants / DescriptorSets
-        pipelineLayoutInfo.pSetLayouts = nullptr;
-        pipelineLayoutInfo.pushConstantRangeCount = 0;
-        pipelineLayoutInfo.pPushConstantRanges = nullptr;
-
         if (vkCreatePipelineLayout(device.getDevice(), &pipelineLayoutInfo, nullptr, &pipelineLayout) != VK_SUCCESS) {
             throw std::runtime_error("failed to create pipeline layout!");
         }
@@ -50,12 +74,9 @@ private:
     void createPipeline() {
         PipelineConfigInfo pipelineConfig{};
         VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);
-        
-        // Link our pipeline directly to the Swapchain's render pass format parameters
-        pipelineConfig.renderPass = renderer.getRenderPass();
+        pipelineConfig.renderPass = renderer->getRenderPass();
         pipelineConfig.pipelineLayout = pipelineLayout;
 
-        // Path should match your CMake binary execution directory, or standard app working directory
         pipeline = std::make_unique<VulkanPipeline>(
             device,
             "shaders/simple_shader.vert.spv",
@@ -67,26 +88,30 @@ private:
     void mainLoop() {
         while (!window.shouldClose()) {
             glfwPollEvents();
+
+            if (window.wasWindowResized()) {
+                recreateSwapchain();
+                window.resetWindowResizedFlag();
+                continue;
+            }
             
-            // Get the command buffer and sync frame primitives
-            if (auto commandBuffer = renderer.beginFrame()) {
-                
-                // Begin Pass
-                renderer.beginSwapChainRenderPass(commandBuffer);
-                
-                // Bind our specific pipeline and Draw!
-                pipeline->bind(commandBuffer);
-                
-                // Draw 3 vertices, 1 instance, start at vertex 0, instance 0 
-                vkCmdDraw(commandBuffer, 3, 1, 0, 0); 
-                
-                // End Pass & submit frame
-                renderer.endSwapChainRenderPass(commandBuffer);
-                renderer.endFrame();
+            try {
+                if (auto commandBuffer = renderer->beginFrame()) {
+                    renderer->beginSwapChainRenderPass(commandBuffer);
+                    
+                    pipeline->bind(commandBuffer);
+                    vkCmdDraw(commandBuffer, 3, 1, 0, 0); 
+                    
+                    renderer->endSwapChainRenderPass(commandBuffer);
+                    renderer->endFrame();
+                }
+            } catch (const std::exception& e) {
+                // If Vulkan throws an exception during draw (like VK_ERROR_OUT_OF_DATE_KHR), catch it
+                // We will gracefully recreate the swapchain on the next loop iteration
+                recreateSwapchain();
             }
         }
-        
-        vkDeviceWaitIdle(device.getDevice()); // Safe shutdown
+        vkDeviceWaitIdle(device.getDevice());
     }
 };
 

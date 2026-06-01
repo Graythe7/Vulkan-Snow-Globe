@@ -60,4 +60,6 @@ private:
     void createCommandPool();
     void createCommandBuffers();
     void createSyncObjects();
+    void recreateSwapchain();
+    void freeCommandBuffers();
 };
