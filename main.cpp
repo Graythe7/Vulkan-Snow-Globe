@@ -4,10 +4,19 @@
 #include "VulkanRenderer.hpp"
 #include "VulkanPipeline.hpp"
 #include "VulkanModel.hpp" // Add this include
+#define GLM_FORCE_RADIANS
+#define GLM_FORCE_DEPTH_ZERO_TO_ONE
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
 #include <stdexcept>
 #include <iostream>
 #include <memory>
+
+// 2. Add an identical struct in C++ so the CPU knows how large the data is
+struct SimplePushConstantData {
+    glm::mat4 transform{1.f}; // Identity matrix
+};
 
 class VulkanApp {
 public:
@@ -67,8 +76,18 @@ private:
     }
 
     void createPipelineLayout() {
+        VkPushConstantRange pushConstantRange{};
+        pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
+        pushConstantRange.offset = 0;
+        pushConstantRange.size = sizeof(SimplePushConstantData);
+
         VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
         pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
+        pipelineLayoutInfo.setLayoutCount = 0;
+        pipelineLayoutInfo.pSetLayouts = nullptr;
+        pipelineLayoutInfo.pushConstantRangeCount = 1;
+        pipelineLayoutInfo.pPushConstantRanges = &pushConstantRange;
+
         if (vkCreatePipelineLayout(device.getDevice(), &pipelineLayoutInfo, nullptr, &pipelineLayout) != VK_SUCCESS) {
             throw std::runtime_error("failed to create pipeline layout!");
         }
@@ -98,6 +117,9 @@ private:
     }
 
     void mainLoop() {
+        // Keeps track of time so we can animate the rotation
+        float time = 0.0f;
+
         while (!window.shouldClose()) {
             glfwPollEvents();
 
@@ -106,21 +128,37 @@ private:
                 window.resetWindowResizedFlag();
                 continue;
             }
-            
+
             try {
                 if (auto commandBuffer = renderer->beginFrame()) {
                     renderer->beginSwapChainRenderPass(commandBuffer);
-                    
                     pipeline->bind(commandBuffer);
+                    
+                    // --- 1. SPATIAL DATA SETUP ---
+                    SimplePushConstantData push{};
+                    time += 0.01f; // Simple increment for animation
+                    
+                    // Create a transformation matrix (Scale, Rotate, Translate)
+                    push.transform = glm::rotate(glm::mat4(1.0f), time, glm::vec3(0.0f, 0.0f, 1.0f));
+                    
+                    // --- 2. PUSH THE CONSTANT ---
+                    vkCmdPushConstants(
+                        commandBuffer,
+                        pipelineLayout,
+                        VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+                        0, // Offset
+                        sizeof(SimplePushConstantData), // Size
+                        &push // Pointer to data
+                    );
+                    
+                    // --- 3. BIND AND DRAW ---
                     model->bind(commandBuffer);
                     model->draw(commandBuffer);
-                    
+
                     renderer->endSwapChainRenderPass(commandBuffer);
                     renderer->endFrame();
                 }
             } catch (const std::exception& e) {
-                // If Vulkan throws an exception during draw (like VK_ERROR_OUT_OF_DATE_KHR), catch it
-                // We will gracefully recreate the swapchain on the next loop iteration
                 recreateSwapchain();
             }
         }
