@@ -63,7 +63,8 @@ bool ObjLoader::loadModel(const std::string& filepath, std::vector<VulkanModel::
                 }
 
                 // Default color for now (White-ish)
-                vertex.color = {1.0f, 1.0f, 1.0f};
+                // A nice sandy yellow/orange
+                vertex.color = {0.8f, 0.7f, 0.4f}; 
 
                 outVertices.push_back(vertex);
             }

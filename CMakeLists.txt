@@ -108,3 +108,7 @@ endforeach()
 # Add a target to ensure shaders are built before the application!
 add_custom_target(Shaders DEPENDS ${SPV_FILES})
 add_dependencies(VulkanApp Shaders)
+
+# --- 7. Copy Assets to Build Directory ---
+# This ensures that your executable can find the models folder when it runs
+file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/models" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")

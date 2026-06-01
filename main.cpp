@@ -111,33 +111,25 @@ private:
     }
 
     void loadModel() {
-        std::vector<VulkanModel::Vertex> vertices;
+        std::vector<VulkanModel::Vertex> groundVertices;
         
-        // Make sure you place an actual .obj file here, for example "models/cube.obj"
-        bool success = ObjLoader::loadModel("models/cube.obj", vertices);
-        
+        bool success = ObjLoader::loadModel("models/ground.obj", groundVertices);
         if (!success) {
-            // Fallback to a basic 3D triangle if no model is found
-            vertices = {
-                {{0.0f, -0.5f, 0.0f}, {1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {0.5f, 0.0f}},
-                {{0.5f, 0.5f, 0.0f},  {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f}},
-                {{-0.5f, 0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, -1.0f}, {0.0f, 1.0f}}}
-        ;
+            throw std::runtime_error("CRITICAL: Failed to load models/ground.obj! Make sure the file exists relative to the executable.");
         }
         
-        model = std::make_unique<VulkanModel>(device, vertices);
+        model = std::make_unique<VulkanModel>(device, groundVertices);
     }
 
     void mainLoop() {
         Camera camera{};
-        // Pull the camera back 5 units on the Z axis and look at the center (0,0,0)
-        camera.setViewTarget(glm::vec3(0.0f, -1.0f, -5.0f), glm::vec3(0.0f, 0.0f, 0.0f));
-
-        float time = 0.0f;
+        // Pull the camera high up in the air (Y = -10.0f) and look down towards the center (Z = 0)
+        // Remember in Vulkan, standard screenspace Y is down.
+        camera.setViewTarget(glm::vec3(0.0f, -10.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
 
         while (!window.shouldClose()) {
             glfwPollEvents();
-
+            
             if (window.wasWindowResized()) {
                 recreateSwapchain();
                 window.resetWindowResizedFlag();
@@ -146,29 +138,24 @@ private:
 
             // Keep Aspect ratio updated if the window resizes
             float aspect = swapchain->getSwapchainExtent().width / (float)swapchain->getSwapchainExtent().height;
-            camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 100.f);
+            camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 1000.f); // Increased 'far' plane to 1000 to see the whole 200 unit desert
 
             try {
                 if (auto commandBuffer = renderer->beginFrame()) {
                     renderer->beginSwapChainRenderPass(commandBuffer);
                     pipeline->bind(commandBuffer);
                     
-                    time += 0.01f; 
-                    
-                    // 1. Setup Model transformation
-                    glm::mat4 modelMatrix = glm::rotate(glm::mat4(1.0f), time, glm::vec3(0.0f, 1.0f, 0.0f)); 
+                    // 1. Give the Model a static Identity Matrix (don't spin the desert!)
+                    glm::mat4 modelMatrix = glm::mat4(1.0f);
 
-                    // 2. Combine into MVP Matrix (Projection * View * Model)
+                    // 2. Combine into MVP Matrix
                     SimplePushConstantData push{};
                     push.transform = camera.getProjection() * camera.getView() * modelMatrix;
                     
                     vkCmdPushConstants(
-                        commandBuffer,
-                        pipelineLayout,
+                        commandBuffer, pipelineLayout,
                         VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
-                        0, 
-                        sizeof(SimplePushConstantData), 
-                        &push 
+                        0, sizeof(SimplePushConstantData), &push 
                     );
                     
                     model->bind(commandBuffer);
