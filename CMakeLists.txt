@@ -46,14 +46,16 @@ add_executable(
     "VulkanRenderer.cpp"
     "VulkanPipeline.hpp" 
     "VulkanPipeline.cpp"    
-    "shaders/simple_shader.frag" 
-    "shaders/simple_shader.vert"
+    #"shaders/simple_shader.frag" 
+    #"shaders/simple_shader.vert"
     "VulkanModel.hpp"
     "VulkanModel.cpp"
     "ObjLoader.hpp"
     "ObjLoader.cpp"
     "Camera.hpp"
     "Camera.cpp"
+    "GameObject.hpp"
+    #"GameObject.cpp"
 )
 
 # --- 4. Link Libraries ---
@@ -112,3 +114,4 @@ add_dependencies(VulkanApp Shaders)
 # --- 7. Copy Assets to Build Directory ---
 # This ensures that your executable can find the models folder when it runs
 file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/models" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
+file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/config" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")

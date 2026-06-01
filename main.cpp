@@ -3,18 +3,23 @@
 #include "VulkanSwapchain.hpp"
 #include "VulkanRenderer.hpp"
 #include "VulkanPipeline.hpp"
-#include "VulkanModel.hpp" 
-#include "ObjLoader.hpp"
+#include "VulkanModel.hpp"
 #include "Camera.hpp"
+#include "GameObject.hpp" // NEW
+
+#include <stdexcept>
+#include <iostream>
+#include <memory>
+#include <vector>
+#include <unordered_map>
+#include <fstream>
+#include <sstream>
 
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
-
-#include <stdexcept>
-#include <iostream>
-#include <memory>
+#include "ObjLoader.hpp"
 
 // 2. Add an identical struct in C++ so the CPU knows how large the data is
 struct SimplePushConstantData {
@@ -27,9 +32,9 @@ public:
         // Initialize pointers
         swapchain = std::make_unique<VulkanSwapchain>(device, VkExtent2D{800, 600});
         renderer = std::make_unique<VulkanRenderer>(device, *swapchain);
+        loadScene("config/scene.txt"); // Parses the config file
         createPipelineLayout();
         createPipeline();
-        loadModel(); //initialize model
     }
 
     ~VulkanApp() {
@@ -48,7 +53,8 @@ private:
     std::unique_ptr<VulkanSwapchain> swapchain;
     std::unique_ptr<VulkanRenderer> renderer;
     std::unique_ptr<VulkanPipeline> pipeline;
-    std::unique_ptr<VulkanModel> model; // Add this pointer
+    std::unordered_map<std::string, std::shared_ptr<VulkanModel>> modelCache;
+    std::vector<GameObject> gameObjects;
     VkPipelineLayout pipelineLayout; 
     
     void recreateSwapchain() {
@@ -110,15 +116,44 @@ private:
         );
     }
 
-    void loadModel() {
-        std::vector<VulkanModel::Vertex> groundVertices;
-        
-        bool success = ObjLoader::loadModel("models/ground.obj", groundVertices);
-        if (!success) {
-            throw std::runtime_error("CRITICAL: Failed to load models/ground.obj! Make sure the file exists relative to the executable.");
+    void loadScene(const std::string& filepath) {
+        std::ifstream file(filepath);
+        if (!file.is_open()) {
+            throw std::runtime_error("CRITICAL: Failed to load config file: " + filepath);
         }
-        
-        model = std::make_unique<VulkanModel>(device, groundVertices);
+
+        std::string line;
+        while (std::getline(file, line)) {
+            // Ignore comments and empty lines
+            if (line.empty() || line[0] == '#') continue;
+
+            std::stringstream ss(line);
+            std::string modelPath;
+            float px, py, pz, scale, rotY;
+
+            // Extract data: Path X Y Z Scale RotY
+            if (ss >> modelPath >> px >> py >> pz >> scale >> rotY) {
+                
+                // If model isn't loaded yet, load it into the cache
+                if (modelCache.find(modelPath) == modelCache.end()) {
+                    std::vector<VulkanModel::Vertex> vertices;
+                    if (!ObjLoader::loadModel(modelPath, vertices)) {
+                        std::cerr << "Warning: Could not load " << modelPath << "\n";
+                        continue; 
+                    }
+                    modelCache[modelPath] = std::make_shared<VulkanModel>(device, vertices);
+                }
+
+                // Create the GameObject
+                GameObject obj{};
+                obj.model = modelCache[modelPath];
+                obj.position = {px, py, pz};
+                obj.scale = {scale, scale, scale};
+                obj.rotation.y = rotY; 
+                
+                gameObjects.push_back(obj);
+            }
+        }
     }
 
     void mainLoop() {
@@ -145,21 +180,22 @@ private:
                     renderer->beginSwapChainRenderPass(commandBuffer);
                     pipeline->bind(commandBuffer);
                     
-                    // 1. Give the Model a static Identity Matrix (don't spin the desert!)
-                    glm::mat4 modelMatrix = glm::mat4(1.0f);
-
-                    // 2. Combine into MVP Matrix
-                    SimplePushConstantData push{};
-                    push.transform = camera.getProjection() * camera.getView() * modelMatrix;
-                    
-                    vkCmdPushConstants(
-                        commandBuffer, pipelineLayout,
-                        VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
-                        0, sizeof(SimplePushConstantData), &push 
-                    );
-                    
-                    model->bind(commandBuffer);
-                    model->draw(commandBuffer);
+                    // Loop through ALL game objects!
+                    for (auto& obj : gameObjects) {
+                        SimplePushConstantData push{};
+                        
+                        // Multiply projection * view * obj.getTransformMatrix()
+                        push.transform = camera.getProjection() * camera.getView() * obj.getTransformMatrix();
+                        
+                        vkCmdPushConstants(
+                            commandBuffer, pipelineLayout,
+                            VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
+                            0, sizeof(SimplePushConstantData), &push 
+                        );
+                        
+                        obj.model->bind(commandBuffer);
+                        obj.model->draw(commandBuffer);
+                    }
 
                     renderer->endSwapChainRenderPass(commandBuffer);
                     renderer->endFrame();
