@@ -50,6 +50,8 @@ add_executable(
     "shaders/simple_shader.vert"
     "VulkanModel.hpp"
     "VulkanModel.cpp"
+    "ObjLoader.hpp"
+    "ObjLoader.cpp"
 )
 
 # --- 4. Link Libraries ---

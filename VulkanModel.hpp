@@ -12,8 +12,10 @@
 class VulkanModel {
 public:
     struct Vertex {
-        glm::vec2 position;
+        glm::vec3 position; // Changed to vec3
         glm::vec3 color;
+        glm::vec3 normal;   // Added for shading
+        glm::vec2 uv;       // Added for textures
 
         static std::vector<VkVertexInputBindingDescription> getBindingDescriptions();
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();

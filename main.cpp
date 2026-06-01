@@ -4,6 +4,8 @@
 #include "VulkanRenderer.hpp"
 #include "VulkanPipeline.hpp"
 #include "VulkanModel.hpp" // Add this include
+#include "ObjLoader.hpp"
+
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include <glm/glm.hpp>
@@ -108,11 +110,20 @@ private:
     }
 
     void loadModel() {
-        std::vector<VulkanModel::Vertex> vertices{
-            {{0.0f, -0.5f}, {1.0f, 0.0f, 0.0f}},
-            {{0.5f, 0.5f}, {0.0f, 1.0f, 0.0f}},
-            {{-0.5f, 0.5f}, {0.0f, 0.0f, 1.0f}}
-        };
+        std::vector<VulkanModel::Vertex> vertices;
+        
+        // Make sure you place an actual .obj file here, for example "models/cube.obj"
+        bool success = ObjLoader::loadModel("models/cube.obj", vertices);
+        
+        if (!success) {
+            // Fallback to a basic 3D triangle if no model is found
+            vertices = {
+                {{0.0f, -0.5f, 0.0f}, {1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {0.5f, 0.0f}},
+                {{0.5f, 0.5f, 0.0f},  {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f}},
+                {{-0.5f, 0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f, -1.0f}, {0.0f, 1.0f}}}
+        ;
+        }
+        
         model = std::make_unique<VulkanModel>(device, vertices);
     }
 
