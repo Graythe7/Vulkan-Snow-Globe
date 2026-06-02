@@ -5,5 +5,5 @@
 models/ground.obj 0.0 0.0 0.0 1.0 0.0
 
 # 2. Later, you can add plants and animals here!
-# models/cactus.obj 5.0 0.0 5.0 2.0 45.0
+# models/cactus.obj 0.0 0.0 0.0 2.0 0.0
 # models/armadillo.obj -10.0 0.0 10.0 0.5 90.0
