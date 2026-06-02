@@ -1,0 +1,19 @@
+# Ground Plane (200x200 units)
+# Vertices (X, Y, Z)
+v -100.0 0.0 -100.0
+v 100.0  0.0 -100.0
+v -100.0 0.0  100.0
+v 100.0  0.0  100.0
+
+# UVs (X, Y) - Used for textures later
+vt 0.0 0.0
+vt 1.0 0.0
+vt 0.0 1.0
+vt 1.0 1.0
+
+# Normals (X, Y, Z) - Pointing straight up on the Y axis
+vn 0.0 1.0 0.0
+
+# Faces (v/uv/norm)
+f 1/1/1 3/3/1 2/2/1
+f 2/2/1 3/3/1 4/4/1

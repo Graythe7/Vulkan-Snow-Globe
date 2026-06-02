@@ -46,8 +46,6 @@ add_executable(
     "VulkanRenderer.cpp"
     "VulkanPipeline.hpp" 
     "VulkanPipeline.cpp"    
-    #"shaders/simple_shader.frag" 
-    #"shaders/simple_shader.vert"
     "VulkanModel.hpp"
     "VulkanModel.cpp"
     "ObjLoader.hpp"
@@ -55,7 +53,6 @@ add_executable(
     "Camera.hpp"
     "Camera.cpp"
     "GameObject.hpp"
-    #"GameObject.cpp"
 )
 
 # --- 4. Link Libraries ---

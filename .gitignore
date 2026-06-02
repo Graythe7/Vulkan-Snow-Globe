@@ -87,6 +87,8 @@ StyleCopReport.xml
 *.ilk
 *.meta
 *.obj
+#EXCEPTION: Allow 3D model .obj files
+!models/**/*.obj
 *.idb
 *.iobj
 *.pch
