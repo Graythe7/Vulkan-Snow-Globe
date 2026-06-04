@@ -1,60 +1,40 @@
 ```mermaid
+
 classDiagram
     direction TB
 
+    %% 1. Core Engine App
     class VulkanApp {
-        -VulkanWindow window
-        -VulkanDevice device
-        -unique_ptr~VulkanSwapchain~ swapchain
-        -unique_ptr~VulkanRenderer~ renderer
-        -unique_ptr~VulkanPipeline~ pipeline
-        +VulkanApp()
-        +run()
-        -createPipelineLayout() void
-        -createPipeline() void
+        +run() void
     }
 
-    class VulkanWindow {
-        -GLFWwindow* window
-        -int width
-        -int height
-        +wasWindowResized() bool
-        +getGLFWWindow() GLFWwindow*
-    }
+    %% 2. Window & Hardware Framework
+    class VulkanWindow
+    class VulkanDevice
+    class VulkanSwapchain
+    class VulkanRenderer
+    class VulkanPipeline
 
-    class VulkanDevice {
-        -VkInstance instance
-        -VkDevice device
-        -VkPhysicalDevice physicalDevice
-        +getDevice() VkDevice
-    }
+    %% 3. Scene Objects & Asset Management
+    class GameObject
+    class Camera
+    class VulkanModel
+    class ObjLoader
 
-    class VulkanSwapchain {
-        -VkSwapchainKHR swapChain
-        -VkExtent2D windowExtent
-        +getSwapchainExtent() VkExtent2D
-    }
+    %% Ownership Relationships (What belongs to what)
+    VulkanApp *-- VulkanWindow : Owns Window Context
+    VulkanApp *-- VulkanDevice : Owns Logical GPU Handle
+    VulkanApp *-- VulkanSwapchain : Owns Presentation Images
+    VulkanApp *-- VulkanRenderer : Owns Render Loop Controls
+    VulkanApp *-- VulkanPipeline : Owns Shader Configuration
+    VulkanApp o-- GameObject : Manages List of Scene Entities
 
-    class VulkanRenderer {
-        -VkRenderPass renderPass
-        -vector~VkCommandBuffer~ commandBuffers
-        +beginFrame() VkCommandBuffer
-    }
-
-    class VulkanPipeline {
-        -VkPipeline graphicsPipeline
-        +bind(VkCommandBuffer) void
-    }
-
-    %% Core Framework Architecture Connections
-    VulkanApp *-- VulkanWindow : Composition (Owns)
-    VulkanApp *-- VulkanDevice : Composition (Owns)
-    VulkanApp *-- VulkanSwapchain : Composition (Owns)
-    VulkanApp *-- VulkanRenderer : Composition (Owns)
-    VulkanApp *-- VulkanPipeline : Composition (Owns)
-
-    VulkanDevice --> VulkanWindow : Association (References)
-    VulkanSwapchain --> VulkanDevice : Association (References)
-    VulkanRenderer --> VulkanDevice : Association (References)
-    VulkanRenderer --> VulkanSwapchain : Association (References)
-    VulkanPipeline --> VulkanDevice : Association (References)
+    %% Usage / Reference Relationships (What talks to what)
+    VulkanRenderer --> VulkanDevice : Records Draw Commands To
+    VulkanRenderer --> VulkanSwapchain : Outputs Finished Frames To
+    VulkanPipeline --> VulkanDevice : Creates Graphics Pipeline On
+    VulkanModel --> VulkanDevice : Allocates Memory Buffers On
+    
+    GameObject --> "0..*" VulkanModel : Instantiates Transformed Copies Of
+    VulkanApp ..> ObjLoader : Parses Text Files Via
+    VulkanApp ..> Camera : Updates View Target Matrices Via
