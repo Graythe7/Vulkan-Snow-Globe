@@ -1,5 +1,10 @@
 #pragma once
 
+//***********************************
+// Camera.hpp
+// A simple Camera class to manage view and projection matrices (to be updated)
+//***********************************
+
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include <glm/glm.hpp>

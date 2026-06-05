@@ -1,5 +1,11 @@
 #pragma once
 
+//***********************************
+// VulkanModel.hpp
+// A class to represent a 3D model in Vulkan
+// Contains vertex data and manages Vulkan buffers for rendering
+//***********************************
+
 #include "VulkanDevice.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -7,12 +13,12 @@
 #include <glm/glm.hpp>
 
 #include <vector>
-#include <vulkan/vulkan.h> // Ensure you include this if VulkanDevice.hpp does not!
+#include <vulkan/vulkan.h>
 
 class VulkanModel {
 public:
     struct Vertex {
-        glm::vec3 position; // Changed to vec3
+        glm::vec3 position; 
         glm::vec3 color;
         glm::vec3 normal;   // Added for shading
         glm::vec2 uv;       // Added for textures

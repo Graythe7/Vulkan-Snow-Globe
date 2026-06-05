@@ -1,5 +1,10 @@
 #pragma once
 
+//***********************************
+// ObjLoader.hpp
+// A simple utility class to load .obj files and convert them into VulkanModel vertices
+//***********************************
+
 #include "VulkanModel.hpp"
 #include <string>
 #include <vector>

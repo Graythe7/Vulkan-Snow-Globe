@@ -1,5 +1,11 @@
 #pragma once
 
+//***********************************
+// GameObject.hpp
+// A simple struct to represent an object in the game world
+// Contains a model and its transform (position, rotation, scale)
+//***********************************
+
 #include "VulkanModel.hpp"
 #include <memory>
 #include <glm/gtc/matrix_transform.hpp>
