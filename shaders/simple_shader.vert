@@ -8,10 +8,12 @@ layout(location = 3) in vec2 uv;
 layout(location = 0) out vec3 fragColor;
 
 layout(push_constant) uniform Push {
-    mat4 transform; 
+    mat4 modelMatrix;
+    mat4 viewProj;
 } push;
 
 void main() {
-    gl_Position = push.transform * vec4(position, 1.0);
+    // Correct Matrix Order: ViewProjection * ModelMatrix * Position
+    gl_Position = push.viewProj * push.modelMatrix * vec4(position, 1.0);
     fragColor = color; // We'll pass normal and uv to frag shader later for lighting
 }

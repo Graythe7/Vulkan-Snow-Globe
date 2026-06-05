@@ -2,9 +2,17 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 void Camera::setPerspectiveProjection(float fovy, float aspect, float near, float far) {
-    projectionMatrix = glm::perspective(fovy, aspect, near, far);
-    // Vulkan has an inverted Y coordinate compared to OpenGL, so we flip the Y scale axis:
-    projectionMatrix[1][1] *= -1.0f;
+    assert(glm::abs(aspect - std::numeric_limits<float>::epsilon()) > 0.0f);
+
+    const float tanHalfFovy = glm::tan(fovy / 2.f);
+    projectionMatrix = glm::mat4{ 0.0f };
+
+    projectionMatrix[0][0] = 1.f / (aspect * tanHalfFovy);
+    // VULKAN CORRECTION: Notice the negative sign on the Y-axis scale component
+    projectionMatrix[1][1] = -1.f / (tanHalfFovy);
+    projectionMatrix[2][2] = far / (far - near);
+    projectionMatrix[2][3] = 1.f;
+    projectionMatrix[3][2] = -(far * near) / (far - near);
 }
 
 void Camera::setViewTarget(glm::vec3 position, glm::vec3 target, glm::vec3 up) {
