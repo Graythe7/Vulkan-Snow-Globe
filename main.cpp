@@ -134,24 +134,30 @@ private:
 
             // Extract data: Path X Y Z Scale RotY
             if (ss >> modelPath >> px >> py >> pz >> scale >> rotY) {
-                
+
                 // If model isn't loaded yet, load it into the cache
                 if (modelCache.find(modelPath) == modelCache.end()) {
                     std::vector<VulkanModel::Vertex> vertices;
-                    if (!ObjLoader::loadModel(modelPath, vertices)) {
+                    std::vector<uint32_t> indices; // <-- New layout marker vector for index allocation [cite: 120, 171]
+
+                    // Now passing all 3 arguments to clear compiler error C2660 [cite: 148, 161, 172]
+                    if (!ObjLoader::loadModel(modelPath, vertices, indices)) {
                         std::cerr << "Warning: Could not load " << modelPath << "\n";
-                        continue; 
+                        continue;
                     }
-                    modelCache[modelPath] = std::make_shared<VulkanModel>(device, vertices);
+
+                    // Temporary safety hand-off: still passing vertices to VulkanModel
+                    // We will adjust this constructor to accept indices in Step 3
+                    modelCache[modelPath] = std::make_shared<VulkanModel>(device, vertices, indices);
                 }
 
                 // Create the GameObject
                 GameObject obj{};
                 obj.model = modelCache[modelPath];
-                obj.position = {px, py, pz};
-                obj.scale = {scale, scale, scale};
-                obj.rotation.y = rotY; 
-                
+                obj.position = { px, py, pz };
+                obj.scale = { scale, scale, scale };
+                obj.rotation.y = rotY;
+
                 gameObjects.push_back(obj);
             }
         }
