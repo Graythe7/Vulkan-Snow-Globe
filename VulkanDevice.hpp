@@ -25,23 +25,30 @@ public:
     VulkanDevice(VulkanWindow& window);
     ~VulkanDevice();
 
-    // Delete copy constructors (Resources are unique to the GPU)
     VulkanDevice(const VulkanDevice&) = delete;
     VulkanDevice& operator=(const VulkanDevice&) = delete;
 
-    // Getters for the main app to use
+    // Getters for device resources
     VkDevice getDevice() { return device; }
     VkQueue getGraphicsQueue() { return graphicsQueue; }
     VkQueue getPresentQueue() { return presentQueue; }
-
-
-    // Helper to let other classes (like Swapchain) find queue families easily
     VkPhysicalDevice getPhysicalDevice() { return physicalDevice; }
     VkSurfaceKHR getSurface() { return surface; }
+    VkCommandPool getCommandPool() { return commandPool; } // <-- Needed for temporary buffer allocation
     QueueFamilyIndices findPhysicalQueueFamilies() { return findQueueFamilies(physicalDevice); }
 
+    // --- Abstract Buffer Utility Tools (Step 3 Core Alignment) ---
+    void createBuffer(
+        VkDeviceSize size,
+        VkBufferUsageFlags usage,
+        VkMemoryPropertyFlags properties,
+        VkBuffer& buffer,
+        VkDeviceMemory& bufferMemory
+    );
+
+    void copyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size);
+
 private:
-    // Reference to the window (needed to check if the GPU can draw to it)
     VulkanWindow& window;
 
     VkInstance instance;
@@ -52,19 +59,19 @@ private:
     VkDevice device;
     VkQueue graphicsQueue;
     VkQueue presentQueue;
+    VkCommandPool commandPool; // <-- Standard pool to stream data transfers into Private VRAM
 
     const std::vector<const char*> validationLayers = {
         "VK_LAYER_KHRONOS_validation"
     };
 
-    // Initialization sequence
     void createInstance();
     void setupDebugMessenger();
     void createSurface();
     void pickPhysicalDevice();
     void createLogicalDevice();
+    void createCommandPool(); // <-- New step in hardware lifecycle setup
 
-    // Helpers
     bool checkValidationLayerSupport();
     bool isDeviceSuitable(VkPhysicalDevice device);
     QueueFamilyIndices findQueueFamilies(VkPhysicalDevice device);
