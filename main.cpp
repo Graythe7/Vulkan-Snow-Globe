@@ -5,7 +5,7 @@
 #include "VulkanPipeline.hpp"
 #include "VulkanModel.hpp"
 #include "Camera.hpp"
-#include "GameObject.hpp" // NEW
+#include "GameObject.hpp"
 
 #include <stdexcept>
 #include <iostream>
