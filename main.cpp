@@ -5,7 +5,7 @@
 #include "VulkanPipeline.hpp"
 #include "VulkanModel.hpp"
 #include "Camera.hpp"
-#include "GameObject.hpp"
+#include "GameObject.hpp" 
 
 #include <stdexcept>
 #include <iostream>
@@ -21,10 +21,11 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include "ObjLoader.hpp"
 
-// 2. Add an identical struct in C++ so the CPU knows how large the data is
+// Add an identical struct in C++ so the CPU knows how large the data is
 struct SimplePushConstantData {
-    glm::mat4 transform{1.f}; // Identity matrix
-};
+    glm::mat4 modelMatrix{ 1.f };  // Holds object Position/Scale/Rotation (64 bytes)
+    glm::mat4 viewProj{ 1.f };     // Holds Projection * View combined (64 bytes)
+}; // Total size = 128 bytes (Well within Vulkan's minimum 128-byte guarantee)
 
 class VulkanApp {
 public:
@@ -133,24 +134,30 @@ private:
 
             // Extract data: Path X Y Z Scale RotY
             if (ss >> modelPath >> px >> py >> pz >> scale >> rotY) {
-                
+
                 // If model isn't loaded yet, load it into the cache
                 if (modelCache.find(modelPath) == modelCache.end()) {
                     std::vector<VulkanModel::Vertex> vertices;
-                    if (!ObjLoader::loadModel(modelPath, vertices)) {
+                    std::vector<uint32_t> indices; // <-- New layout marker vector for index allocation [cite: 120, 171]
+
+                    // Now passing all 3 arguments to clear compiler error C2660 [cite: 148, 161, 172]
+                    if (!ObjLoader::loadModel(modelPath, vertices, indices)) {
                         std::cerr << "Warning: Could not load " << modelPath << "\n";
-                        continue; 
+                        continue;
                     }
-                    modelCache[modelPath] = std::make_shared<VulkanModel>(device, vertices);
+
+                    // Temporary safety hand-off: still passing vertices to VulkanModel
+                    // We will adjust this constructor to accept indices in Step 3
+                    modelCache[modelPath] = std::make_shared<VulkanModel>(device, vertices, indices);
                 }
 
                 // Create the GameObject
                 GameObject obj{};
                 obj.model = modelCache[modelPath];
-                obj.position = {px, py, pz};
-                obj.scale = {scale, scale, scale};
-                obj.rotation.y = rotY; 
-                
+                obj.position = { px, py, pz };
+                obj.scale = { scale, scale, scale };
+                obj.rotation.y = rotY;
+
                 gameObjects.push_back(obj);
             }
         }
@@ -158,9 +165,8 @@ private:
 
     void mainLoop() {
         Camera camera{};
-        // Pull the camera high up in the air (Y = -10.0f) and look down towards the center (Z = 0)
-        // Remember in Vulkan, standard screenspace Y is down.
-        camera.setViewTarget(glm::vec3(0.0f, -10.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
+        // Pass glm::vec3{0.0f, 0.0f, -1.0f} or glm::vec3{0.0f, 1.0f, 0.0f} to break the axis collision!
+        camera.setViewTarget(glm::vec3(0.0f, -10.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 0.0f, -1.0f));;
 
         while (!window.shouldClose()) {
             glfwPollEvents();
@@ -183,14 +189,17 @@ private:
                     // Loop through ALL game objects!
                     for (auto& obj : gameObjects) {
                         SimplePushConstantData push{};
-                        
-                        // Multiply projection * view * obj.getTransformMatrix()
-                        push.transform = camera.getProjection() * camera.getView() * obj.getTransformMatrix();
-                        
+
+                        // Assign the matrices to their dedicated, isolated slots!
+                        push.modelMatrix = obj.getTransformMatrix();
+                        push.viewProj = camera.getProjection() * camera.getView();
+
                         vkCmdPushConstants(
                             commandBuffer, pipelineLayout,
                             VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
-                            0, sizeof(SimplePushConstantData), &push 
+                            0,
+                            sizeof(SimplePushConstantData), // Automatically evaluates to 128 bytes now
+                            &push
                         );
                         
                         obj.model->bind(commandBuffer);

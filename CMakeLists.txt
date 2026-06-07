@@ -53,6 +53,19 @@ add_executable(
     "Camera.hpp"
     "Camera.cpp"
     "GameObject.hpp"
+    "config/scene.txt"
+)
+
+# --- Automate Runtime Asset Synchronization (POST-BUILD) ---
+# This ensures that the 'config' directory is always copied to the build output directory after building the executable.
+add_custom_command(TARGET VulkanApp POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/config"
+        "$<TARGET_FILE_DIR:VulkanApp>/config"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/models"
+        "$<TARGET_FILE_DIR:VulkanApp>/models"
+    COMMENT "Syncing runtime assets (config & models) to build output directory..."
 )
 
 # --- 4. Link Libraries ---
@@ -107,8 +120,3 @@ endforeach()
 # Add a target to ensure shaders are built before the application!
 add_custom_target(Shaders DEPENDS ${SPV_FILES})
 add_dependencies(VulkanApp Shaders)
-
-# --- 7. Copy Assets to Build Directory ---
-# This ensures that your executable can find the models folder when it runs
-file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/models" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
-file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/config" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
