@@ -1,5 +1,5 @@
 # Desert Scene Configuration
-# Format: ModelPath PosX PosY PosZ Scale RotationY
+# Format: ModelPath TexturePath PosX PosY PosZ Scale RotationY
 
 # The Ground Plane
 models/ground.obj 0.0 0.0 0.0 1.0 0.0

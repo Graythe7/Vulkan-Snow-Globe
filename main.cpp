@@ -47,7 +47,7 @@ public:
     }
 
 private:
-    VulkanWindow window{800, 600, "Vulkan Framework - Engine Mode"};
+    VulkanWindow window{800, 600, "Final lab"};
     VulkanDevice device{window};
     
     // Now stored as pointers so we can safely destroy and recreate them on the fly!
