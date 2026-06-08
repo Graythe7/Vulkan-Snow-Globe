@@ -77,6 +77,9 @@ target_link_libraries(VulkanApp
     glm     # The target created by FetchContent
 )
 
+# This points CMake to the 'external' folder
+target_include_directories(VulkanApp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/external)
+
 # --- 5. macOS Specifics ---
 if(APPLE)
     set_target_properties(VulkanApp PROPERTIES 
