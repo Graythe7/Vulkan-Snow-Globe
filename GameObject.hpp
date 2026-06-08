@@ -3,15 +3,17 @@
 //***********************************
 // GameObject.hpp
 // A simple struct to represent an object in the game world
-// Contains a model and its transform (position, rotation, scale)
+// Contains a model and its transform (position, rotation, scale), and texture path data
 //***********************************
 
 #include "VulkanModel.hpp"
 #include <memory>
+#include <string>
 #include <glm/gtc/matrix_transform.hpp>
 
 struct GameObject {
     std::shared_ptr<VulkanModel> model{};
+    std::string texturePath = ""; // Stores the model's texture file path string
     glm::vec3 position{0.0f};
     glm::vec3 rotation{0.0f}; // euler angles
     glm::vec3 scale{1.0f};

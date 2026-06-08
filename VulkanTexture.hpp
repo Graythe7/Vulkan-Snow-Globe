@@ -1,0 +1,34 @@
+#pragma once
+
+#include "VulkanDevice.hpp"
+#include <string>
+
+class VulkanTexture {
+public:
+    VulkanTexture(VulkanDevice& device, const std::string& filePath);
+    ~VulkanTexture();
+
+    // Delete copy constructors to prevent dangling hardware pointer aliases
+    VulkanTexture(const VulkanTexture&) = delete;
+    VulkanTexture& operator=(const VulkanTexture&) = delete;
+
+    VkImageView getImageView() const { return textureImageView; }
+    VkSampler getSampler() const { return textureSampler; }
+
+private:
+    VulkanDevice& vulkanDevice;
+
+    VkImage textureImage = VK_NULL_HANDLE;
+    VkDeviceMemory textureImageMemory = VK_NULL_HANDLE;
+    VkImageView textureImageView = VK_NULL_HANDLE;
+    VkSampler textureSampler = VK_NULL_HANDLE;
+
+    // Helper utilities to isolate complex raw Vulkan image layouts
+    void createImage(uint32_t width, uint32_t height, VkFormat format, VkImageTiling tiling,
+        VkImageUsageFlags usage, VkMemoryPropertyFlags properties);
+    void transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayout, VkImageLayout newLayout);
+    void copyBufferToImage(VkBuffer buffer, VkImage image, uint32_t width, uint32_t height);
+    void createImageView(VkFormat format);
+    void createTextureSampler();
+    uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties);
+};
