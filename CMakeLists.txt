@@ -54,7 +54,8 @@ add_executable(
     "Camera.cpp"
     "GameObject.hpp"
     "config/scene.txt"
-)
+    "VulkanTexture.hpp"
+    "VulkanTexture.cpp")
 
 # --- Automate Runtime Asset Synchronization (POST-BUILD) ---
 # This ensures that the 'config' directory is always copied to the build output directory after building the executable.
@@ -78,7 +79,7 @@ target_link_libraries(VulkanApp
 )
 
 # This points CMake to the 'external' folder
-target_include_directories(VulkanApp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/external)
+target_include_directories(VulkanApp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/externals)
 
 # --- 5. macOS Specifics ---
 if(APPLE)
