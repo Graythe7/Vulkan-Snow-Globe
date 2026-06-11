@@ -1,10 +1,8 @@
 #pragma once
 
 //***********************************
-
 // VulkanWindow.hpp
 // A class to encapsulate a GLFW window with Vulkan support
-
 //***********************************
 
 #define GLFW_INCLUDE_VULKAN

@@ -4,7 +4,7 @@ VulkanApp::VulkanApp() {
     // Initialize pointers
     swapchain = std::make_unique<VulkanSwapchain>(device, VkExtent2D{ 800, 600 });
     renderer = std::make_unique<VulkanRenderer>(device, *swapchain);
-    loadScene("config/scene.txt"); // Parses the config file
+    loadScene("config/scene.txt"); 
     createPipelineLayout();
     createPipeline();
 }
@@ -17,6 +17,7 @@ void VulkanApp::run() {
     mainLoop();
 }
 
+// --- Recreate Swapchain and Dependent Resources on Window Resize ---
 void VulkanApp::recreateSwapchain() {
     int width = 0, height = 0;
     window.getFramebufferSize(width, height);
@@ -42,6 +43,7 @@ void VulkanApp::recreateSwapchain() {
     createPipeline();
 }
 
+// --- Pipeline Creation ---
 void VulkanApp::createPipelineLayout() {
     VkPushConstantRange pushConstantRange{};
     pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
@@ -60,6 +62,7 @@ void VulkanApp::createPipelineLayout() {
     }
 }
 
+// --- Pipeline Creation (Core Graphics State Setup) ---
 void VulkanApp::createPipeline() {
     PipelineConfigInfo pipelineConfig{};
     VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);
@@ -74,10 +77,11 @@ void VulkanApp::createPipeline() {
     );
 }
 
+// --- Scene Loading and Main Loop ---
 void VulkanApp::loadScene(const std::string& filepath) {
     std::ifstream file(filepath);
     if (!file.is_open()) {
-        throw std::runtime_error("CRITICAL: Failed to load config file: " + filepath);
+        throw std::runtime_error("Failed to load config file: " + filepath);
     }
 
     std::string line;
@@ -127,6 +131,7 @@ void VulkanApp::loadScene(const std::string& filepath) {
     }
 }
 
+// --- Main Loop and Resource Management (Core Rendering Logic) ---
 void VulkanApp::mainLoop() {
     Camera camera{};
     camera.setViewTarget(glm::vec3(0.0f, -10.0f, 20.0f), glm::vec3(0.0f, 0.0f, 0.0f));
@@ -173,6 +178,7 @@ void VulkanApp::mainLoop() {
     vkDeviceWaitIdle(device.getDevice());
 }
 
+// --- Entry Point ---
 int main() {
     try {
         VulkanApp app;

@@ -21,20 +21,24 @@ classDiagram
     class VulkanModel
     class ObjLoader
 
-    %% Ownership Relationships (What belongs to what)
-    VulkanApp *-- VulkanWindow : Owns Window Context
-    VulkanApp *-- VulkanDevice : Owns Logical GPU Handle
-    VulkanApp *-- VulkanSwapchain : Owns Presentation Images
-    VulkanApp *-- VulkanRenderer : Owns Render Loop Controls
-    VulkanApp *-- VulkanPipeline : Owns Shader Configuration
-    VulkanApp o-- GameObject : Manages List of Scene Entities
+ %% Ownership Relationships
+    VulkanApp *-- VulkanWindow
+    VulkanApp *-- VulkanDevice
+    VulkanApp *-- VulkanSwapchain
+    VulkanApp *-- VulkanRenderer
+    VulkanApp *-- VulkanPipeline
+    VulkanApp o-- GameObject
+    VulkanApp *-- Camera
 
-    %% Usage / Reference Relationships (What talks to what)
-    VulkanRenderer --> VulkanDevice : Records Draw Commands To
-    VulkanRenderer --> VulkanSwapchain : Outputs Finished Frames To
+%% Hardware & Pipeline Dependencies
+    VulkanSwapchain --> VulkanDevice : Created from / Recreated on
     VulkanPipeline --> VulkanDevice : Creates Graphics Pipeline On
+    VulkanRenderer --> VulkanDevice : Submits Command Buffers To
+    VulkanRenderer --> VulkanSwapchain : Acquires / Outputs Images To
+    VulkanRenderer --> VulkanPipeline : Binds Graphics Pipeline State
+
+    %% Asset Loading & Scene Management
     VulkanModel --> VulkanDevice : Allocates Memory Buffers On
-    
-    GameObject --> "0..*" VulkanModel : Instantiates Transformed Copies Of
-    VulkanApp ..> ObjLoader : Parses Text Files Via
-    VulkanApp ..> Camera : Updates View Target Matrices Via
+    GameObject --> VulkanModel : Holds Reference to Mesh
+    ObjLoader ..> VulkanModel : Parses files to construct
+    VulkanApp ..> ObjLoader : Triggers Asset Loads

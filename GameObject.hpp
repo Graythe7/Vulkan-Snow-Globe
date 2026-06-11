@@ -2,7 +2,7 @@
 
 //***********************************
 // GameObject.hpp
-// A simple struct to represent an object in the game world
+// A struct to represent an object in the game world
 // Contains a model and its transform (position, rotation, scale), and texture path data
 //***********************************
 

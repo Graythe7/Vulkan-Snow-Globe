@@ -37,7 +37,7 @@ public:
     VkCommandPool getCommandPool() { return commandPool; } // <-- Needed for temporary buffer allocation
     QueueFamilyIndices findPhysicalQueueFamilies() { return findQueueFamilies(physicalDevice); }
 
-    // --- Abstract Buffer Utility Tools (Step 3 Core Alignment) ---
+    // --- Abstract Buffer Utility Tools (Core Alignment) ---
     void createBuffer(
         VkDeviceSize size,
         VkBufferUsageFlags usage,

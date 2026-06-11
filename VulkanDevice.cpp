@@ -1,4 +1,5 @@
 #include "VulkanDevice.hpp"
+
 #include <iostream>
 #include <set>
 #include <stdexcept>
@@ -22,7 +23,7 @@ VkResult CreateDebugUtilsMessengerEXT(VkInstance instance, const VkDebugUtilsMes
 }
 
 void DestroyDebugUtilsMessengerEXT(VkInstance instance, VkDebugUtilsMessengerEXT debugMessenger, const VkAllocationCallbacks* pAllocator) {
-    auto func = (PFN_vkDestroyDebugUtilsMessengerEXT)vkGetInstanceProcAddr(instance, "debugMessenger");
+    auto func = (PFN_vkDestroyDebugUtilsMessengerEXT)vkGetInstanceProcAddr(instance, "vkDestroyDebugUtilsMessengerEXT");
     if (func != nullptr) {
         func(instance, debugMessenger, pAllocator);
     }
@@ -60,7 +61,7 @@ void VulkanDevice::createCommandPool() {
     }
 }
 
-// --- Concrete Memory Handlers (Cleaning Up VulkanModel) ---
+// --- Concrete Memory Handlers ---
 
 void VulkanDevice::createBuffer(
     VkDeviceSize size,
@@ -148,8 +149,6 @@ void VulkanDevice::copyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSi
 
     vkFreeCommandBuffers(device, commandPool, 1, &tempCommandBuffer);
 }
-
-// --- Rest of your boilerplate setup remains identical ---
 
 void VulkanDevice::createInstance() {
     if (!checkValidationLayerSupport()) {

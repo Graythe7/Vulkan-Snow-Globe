@@ -1,5 +1,11 @@
 #pragma once
 
+//***********************************
+// VulkanPipeline.hpp
+// A class to encapsulate Vulkan Graphics Pipeline setup and management
+// Handles shader module creation, pipeline configuration, and binding
+//***********************************
+
 #include "VulkanDevice.hpp"
 
 #include <string>
@@ -37,6 +43,7 @@ public:
     VulkanPipeline(const VulkanPipeline&) = delete;
     VulkanPipeline& operator=(const VulkanPipeline&) = delete;
 
+    // Binds the pipeline for use in a command buffer
     void bind(VkCommandBuffer commandBuffer);
 
     // Static helper function to pre-populate common pipeline configurations

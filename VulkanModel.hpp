@@ -4,6 +4,7 @@
 // VulkanModel.hpp
 // A class to represent a 3D model in Vulkan
 // Contains vertex data and manages Vulkan buffers for rendering
+// Binds and draws itself using provided command buffers
 //***********************************
 
 #include "VulkanDevice.hpp"
@@ -34,20 +35,19 @@ public:
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
     };
 
-    // Updated constructor to accept layout indices from our scene loader cache
     VulkanModel(VulkanDevice& device, const std::vector<Vertex>& vertices, const std::vector<uint32_t>& indices);
     ~VulkanModel();
 
-    // Disable copy mechanics to maintain strict RAII safety rules over hardware allocations
     VulkanModel(const VulkanModel&) = delete;
     VulkanModel& operator=(const VulkanModel&) = delete;
 
+    // Binds the model's vertex and index buffers to the provided command buffer
     void bind(VkCommandBuffer commandBuffer);
     void draw(VkCommandBuffer commandBuffer);
 
 private:
     void createVertexBuffers(const std::vector<Vertex>& vertices);
-    void createIndexBuffers(const std::vector<uint32_t>& indices); // <-- New structural buffer setup
+    void createIndexBuffers(const std::vector<uint32_t>& indices); 
 
     VulkanDevice& device;
 
@@ -56,7 +56,7 @@ private:
     VkDeviceMemory vertexBufferMemory;
     uint32_t vertexCount;
 
-    // Index Buffer Handles (New components to hold our cactus index layout)
+    // Index Buffer Handles
     VkBuffer indexBuffer;
     VkDeviceMemory indexBufferMemory;
     uint32_t indexCount;
