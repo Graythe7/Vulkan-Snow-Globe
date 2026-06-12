@@ -7,17 +7,17 @@
 
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
+
+#include <stdexcept>
 #include <string>
+#include <vector>
 
 class VulkanWindow {
 public:
-    // Constructor handles initialization (RAII pattern for safety)
+  
     VulkanWindow(int width, int height, std::string name);
-
-    // Destructor handles cleanup
     ~VulkanWindow();
 
-    // Delete copy constructors to prevent multiple windows sharing pointers (Safety)
     VulkanWindow(const VulkanWindow&) = delete;
     VulkanWindow& operator=(const VulkanWindow&) = delete;
 
@@ -36,13 +36,13 @@ public:
     void resetWindowResizedFlag() { framebufferResized = false; }
 
 private:
+    void initWindow();
+    static void framebufferResizeCallback(GLFWwindow* window, int width, int height);
+
     GLFWwindow* window;
     int width;
     int height;
     std::string windowName;
 
     bool framebufferResized = false;
-    static void framebufferResizeCallback(GLFWwindow* window, int width, int height);
-
-    void initWindow();
 };

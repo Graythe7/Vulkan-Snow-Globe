@@ -3,10 +3,11 @@
 //***********************************
 // VulkanRenderer.hpp
 // A class to encapsulate Vulkan rendering setup and management
-// Handles render pass, framebuffers, command buffers, and render loop sync
+// Manages the swap chain, command buffers, and drawing functionality
 //***********************************   
 
 #include "VulkanDevice.hpp"
+#include "VulkanWindow.hpp"
 #include "VulkanSwapchain.hpp"
 
 #include <vector>
@@ -15,51 +16,46 @@
 
 class VulkanRenderer {
 public:
-    VulkanRenderer(VulkanDevice& device, VulkanSwapchain& swapchain);
+    VulkanRenderer(VulkanWindow& window, VulkanDevice& device);
     ~VulkanRenderer();
 
-    // Prevent copying
     VulkanRenderer(const VulkanRenderer&) = delete;
     VulkanRenderer& operator=(const VulkanRenderer&) = delete;
 
-    VkRenderPass getRenderPass() const { return renderPass; }
-    
-    // Abstracted frame control methods for the main loop
-    VkCommandBuffer beginFrame();
-    void endFrame();
-    void beginSwapChainRenderPass(VkCommandBuffer commandBuffer);
-    void endSwapChainRenderPass(VkCommandBuffer commandBuffer);
+    VkRenderPass getSwapChainRenderPass() const { return VulkanSwapchain->getRenderPass(); }
+    bool isFrameInProgress() const { return isFrameStarted; }
+
+    VKCommandBuffer getCurrentCommandBuffer() const {
+        assert(isFrameStarted && "Cannot get command buffer when frame not in progress");
+        return commandBuffers[currentFrameIndex];
+    }
 
     int getFrameIndex() const {
         assert(isFrameStarted && "Cannot get frame index when frame not in progress");
         return currentFrameIndex;
     }
 
-private:
-    VulkanDevice& device;
-    VulkanSwapchain& swapchain;
+    // draws the frame 
+    VkCommandBuffer beginFrame();
+    void endFrame();
+    void beginSwapChainRenderPass(VkCommandBuffer commandBuffer);
+    void endSwapChainRenderPass(VkCommandBuffer commandBuffer);
 
-    VkRenderPass renderPass;
-    std::vector<VkFramebuffer> swapChainFramebuffers;
-    VkCommandPool commandPool;
+private:
+    void createCommandBuffers();  
+    void freeCommandBuffers(); 
+    void recreateSwapchain(); 
+
+    VulkanWindow& window;
+    VulkanDevice& device;
+    std::unique_ptr<VulkanSwapchain> VulkanSwapchain;
     std::vector<VkCommandBuffer> commandBuffers;
     
     // Limits how many frames the CPU can submit before blocking
-    const int MAX_FRAMES_IN_FLIGHT = 2;
-
-    std::vector<VkSemaphore> imageAvailableSemaphores;
-    std::vector<VkSemaphore> renderFinishedSemaphores;
-    std::vector<VkFence> inFlightFences;
+    //const int MAX_FRAMES_IN_FLIGHT = 2;
     
     uint32_t currentImageIndex = 0;
     int currentFrameIndex = 0;
-    bool isFrameStarted = false;
 
-    void createRenderPass();
-    void createFramebuffers();
-    void createCommandPool();
-    void createCommandBuffers();
-    void createSyncObjects();
-    void recreateSwapchain();
-    void freeCommandBuffers();
+    bool isFrameStarted = false;
 };
