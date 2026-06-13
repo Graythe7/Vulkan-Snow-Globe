@@ -1,5 +1,6 @@
 #pragma once
 
+#include "VulkanPipeline.hpp"
 #include "VulkanWindow.hpp"
 
 namespace rtg{
@@ -12,5 +13,6 @@ class VulkanApp {
 
  private:
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
+    VulkanPipeline pipeline{"shaders/simple_shader.vert.spv", "shaders/simple_shader.frag.spv"};
 };
 }
