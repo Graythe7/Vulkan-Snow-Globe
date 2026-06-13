@@ -14,6 +14,7 @@ layout(push_constant) uniform Push {
 
 void main() {
     // Correct Matrix Order: ViewProjection * ModelMatrix * Position
+    
     gl_Position = push.viewProj * push.modelMatrix * vec4(position, 1.0);
-    fragColor = color; // We'll pass normal and uv to frag shader later for lighting
+    fragColor = color; 
 }

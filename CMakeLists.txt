@@ -35,27 +35,31 @@ find_package(Vulkan REQUIRED)
 
 # --- 3. Define the Executable ---
 add_executable(
-    VulkanApp main.cpp 
+    VulkanApp 
+    main.cpp 
+    "VulkanApp.hpp"
+    "VulkanApp.cpp"
     "VulkanWindow.hpp" 
     "VulkanWindow.cpp" 
-    "VulkanDevice.hpp" 
-    "VulkanDevice.cpp"
-    "VulkanSwapchain.hpp"
-    "VulkanSwapchain.cpp"
-    "VulkanRenderer.hpp"
-    "VulkanRenderer.cpp"
-    "VulkanPipeline.hpp" 
-    "VulkanPipeline.cpp"    
-    "VulkanModel.hpp"
-    "VulkanModel.cpp"
-    "ObjLoader.hpp"
-    "ObjLoader.cpp"
-    "Camera.hpp"
-    "Camera.cpp"
-    "GameObject.hpp"
-    "config/scene.txt"
-    "VulkanTexture.hpp"
-    "VulkanTexture.cpp")
+    #"VulkanDevice.hpp" 
+    #"VulkanDevice.cpp"
+    #"VulkanSwapchain.hpp"
+    #"VulkanSwapchain.cpp"
+    #"VulkanRenderer.hpp"
+    #"VulkanRenderer.cpp"
+    #"VulkanPipeline.hpp" 
+    #"VulkanPipeline.cpp"    
+    #"VulkanModel.hpp"
+    #"VulkanModel.cpp"
+    #"ObjLoader.hpp"
+    #"ObjLoader.cpp"
+    #"Camera.hpp"
+    #"Camera.cpp"
+    #"GameObject.hpp"
+    #"config/scene.txt"
+    #"VulkanTexture.hpp"
+    #"VulkanTexture.cpp"
+    )
 
 # --- Automate Runtime Asset Synchronization (POST-BUILD) ---
 # This ensures that the 'config' directory is always copied to the build output directory after building the executable.

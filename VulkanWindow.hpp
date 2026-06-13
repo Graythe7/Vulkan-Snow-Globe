@@ -8,10 +8,11 @@
 #define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
 
-#include <stdexcept>
+//#include <stdexcept>
 #include <string>
-#include <vector>
+//#include <vector>
 
+namespace rtg {
 class VulkanWindow {
 public:
   
@@ -22,27 +23,29 @@ public:
     VulkanWindow& operator=(const VulkanWindow&) = delete;
 
     // Checks if the window is still open
-    bool shouldClose();
+    bool shouldClose() { return glfwWindowShouldClose(window); }
 
     // Helper to create the Vulkan Surface (Decouples Window logic from Renderer)
-    void createSurface(VkInstance instance, VkSurfaceKHR* surface);
+    // void createSurface(VkInstance instance, VkSurfaceKHR* surface);
 
     // Get the required extensions for this specific OS
-    void getFramebufferSize(int& width, int& height);
+    // void getFramebufferSize(int& width, int& height);
 
     // Accessor for the raw window handle (only if strictly needed)
-    GLFWwindow* getGLFWWindow() const { return window; }
-    bool wasWindowResized() { return framebufferResized; }
-    void resetWindowResizedFlag() { framebufferResized = false; }
+    // GLFWwindow* getGLFWWindow() const { return window; }
+    // bool wasWindowResized() { return framebufferResized; }
+    // void resetWindowResizedFlag() { framebufferResized = false; }
 
 private:
     void initWindow();
-    static void framebufferResizeCallback(GLFWwindow* window, int width, int height);
+    //static void framebufferResizeCallback(GLFWwindow* window, int width, int height);
 
-    GLFWwindow* window;
     int width;
     int height;
+
+    GLFWwindow* window;
     std::string windowName;
 
-    bool framebufferResized = false;
+    //bool framebufferResized = false;
 };
+} // namespace rtg
