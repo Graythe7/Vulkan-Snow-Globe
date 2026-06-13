@@ -13,6 +13,12 @@ class VulkanApp {
 
  private:
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
-    VulkanPipeline pipeline{"shaders/simple_shader.vert.spv", "shaders/simple_shader.frag.spv"};
+    VulkanDevice device{window};
+    VulkanPipeline pipeline{
+        device,
+        "shaders/simple_shader.vert.spv", 
+        "shaders/simple_shader.frag.spv",
+        VulkanPipeline::defaultPipelineConfigInfo(WIDTH, HEIGHT)
+    };
 };
 }

@@ -36,6 +36,9 @@ public:
     // bool wasWindowResized() { return framebufferResized; }
     // void resetWindowResizedFlag() { framebufferResized = false; }
 
+    void createWindowSurface(VkInstance instance, VkSurfaceKHR* surface);
+
+
 private:
     void initWindow();
     //static void framebufferResizeCallback(GLFWwindow* window, int width, int height);

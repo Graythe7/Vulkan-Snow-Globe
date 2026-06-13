@@ -31,6 +31,12 @@ void VulkanWindow::initWindow() {
     // glfwSetFramebufferSizeCallback(window, framebufferResizeCallback);
 }
 
+void VulkanWindow::createWindowSurface(VkInstance instance, VkSurfaceKHR* surface) {
+    if (glfwCreateWindowSurface(instance, window, nullptr, surface) != VK_SUCCESS) {
+        throw std::runtime_error("Failed to create window surface!");
+    }
+}
+
 // bool VulkanWindow::shouldClose() {
 //     return glfwWindowShouldClose(window);
 // }
