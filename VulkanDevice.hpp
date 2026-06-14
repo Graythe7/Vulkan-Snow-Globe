@@ -13,7 +13,6 @@
 #include <optional>
 
 namespace rtg {
-
 struct SwapChainSupportDetails {
   VkSurfaceCapabilitiesKHR capabilities;
   std::vector<VkSurfaceFormatKHR> formats;

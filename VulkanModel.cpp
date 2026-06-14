@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <cassert>
 
+namespace rtg {
 // Configure how Vulkan reads our Vertex Struct
 std::vector<VkVertexInputBindingDescription> VulkanModel::Vertex::getBindingDescriptions() {
     std::vector<VkVertexInputBindingDescription> bindingDescriptions(1);
@@ -212,3 +213,4 @@ void VulkanModel::draw(VkCommandBuffer commandBuffer) {
         vkCmdDraw(commandBuffer, vertexCount, 1, 0, 0);
     }
 }
+}  // namespace rtg

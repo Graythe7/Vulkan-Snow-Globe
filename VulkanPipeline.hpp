@@ -12,7 +12,6 @@
 #include <vector>
 
 namespace rtg {
-
 struct PipelineConfigInfo {
     VkViewport viewport;
     VkRect2D scissor;

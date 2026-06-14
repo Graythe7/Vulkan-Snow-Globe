@@ -15,6 +15,7 @@
 
 #include <vector>
 
+namespace rtg {
 class VulkanModel {
 public:
     struct Vertex {
@@ -62,3 +63,5 @@ private:
     uint32_t indexCount;
     bool hasIndexBuffer{ false }; // High cohesive flag to safely allow unindexed models if needed
 };
+
+} // namespace rtg

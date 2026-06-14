@@ -7,7 +7,6 @@
 #include <unordered_set>
 
 namespace rtg {
-
 // local callback functions
 static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
     VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
