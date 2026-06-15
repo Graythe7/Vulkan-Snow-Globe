@@ -5,25 +5,31 @@ classDiagram
         +main() int
     }
 
-    class VulkanApp {
+   class VulkanApp {
         +static constexpr int WIDTH = 800
         +static constexpr int HEIGHT = 600
         -window : VulkanWindow
         -device : VulkanDevice
-        -pipeline : VulkanPipeline
+        -vulkanSwapChain : VulkanSwapchain
+        -vulkanPipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        -commandBuffers : vector~VkCommandBuffer~
+        +VulkanApp()
+        +~VulkanApp()
         +run() void
+        -createPipelineLayout() void
+        -createPipeline() void
+        -createCommandBuffers() void
+        -drawFrame() void
     }
 
-    class VulkanWindow {
+  class VulkanWindow {
         -width : int
         -height : int
-        -windowName : string
         -window : GLFWwindow*
         +VulkanWindow(width: int, height: int, name: string)
-        +~VulkanWindow()
         +shouldClose() bool
         +createWindowSurface(instance: VkInstance, surface: VkSurfaceKHR*) void
-        -initWindow() void
     }
 
     class VulkanDevice {
@@ -33,11 +39,25 @@ classDiagram
         -surface : VkSurfaceKHR
         -window : VulkanWindow&
         +VulkanDevice(window: VulkanWindow&)
-        +~VulkanDevice()
         +getDevice() VkDevice
         +getSurface() VkSurfaceKHR
         -createInstance() void
         -createSurface() void
+    }
+
+    class VulkanSwapchain {
+        +static constexpr int MAX_FRAMES_IN_FLIGHT = 2
+        -device : VulkanDevice&
+        -swapChain : VkSwapchainKHR
+        -renderPass : VkRenderPass
+        -swapChainFramebuffers : vector~VkFramebuffer~
+        -swapChainImages : vector~VkImage~
+        -swapChainImageViews : vector~VkImageView~
+        +VulkanSwapchain(deviceRef: VulkanDevice&, windowExtent: VkExtent2D)
+        +getFrameBuffer(index: int) VkFramebuffer
+        +getRenderPass() VkRenderPass
+        +acquireNextImage(imageIndex: uint32_t*) VkResult
+        +submitCommandBuffers(buffers: const VkCommandBuffer*, imageIndex: uint32_t*) VkResult
     }
 
     class VulkanPipeline {
@@ -55,7 +75,9 @@ classDiagram
     main ..> VulkanApp : instantiates & runs
     VulkanApp *-- VulkanWindow : contains (Composition)
     VulkanApp *-- VulkanDevice : contains (Composition)
+    VulkanApp *-- VulkanSwapchain : contains (Composition)
     VulkanApp *-- VulkanPipeline : contains (Composition)
     
     VulkanDevice --> VulkanWindow : references (Dependency)
+    VulkanSwapchain --> VulkanDevice : references (Dependency)
     VulkanPipeline --> VulkanDevice : references (Dependency)

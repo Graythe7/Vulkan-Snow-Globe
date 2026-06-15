@@ -24,6 +24,7 @@ public:
 
     // Checks if the window is still open
     bool shouldClose() { return glfwWindowShouldClose(window); }
+    VkExtent2D getExtent() { return {static_cast<uint32_t>(width), static_cast<uint32_t>(height)}; }
 
     // Helper to create the Vulkan Surface (Decouples Window logic from Renderer)
     // void createSurface(VkInstance instance, VkSurfaceKHR* surface);

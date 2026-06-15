@@ -53,7 +53,7 @@ public:
     static PipelineConfigInfo defaultPipelineConfigInfo(uint32_t width, uint32_t height);
 
     // Binds the pipeline for use in a command buffer
-    // void bind(VkCommandBuffer commandBuffer);
+    void bind(VkCommandBuffer commandBuffer);
 
     // Static helper function to pre-populate common pipeline configurations
     // static void defaultPipelineConfigInfo(PipelineConfigInfo& configInfo);

@@ -1,7 +1,12 @@
 #pragma once
 
+#include "VulkanDevice.hpp"
 #include "VulkanPipeline.hpp"
+#include "VulkanSwapchain.hpp"
 #include "VulkanWindow.hpp"
+
+#include <memory>
+#include <vector>
 
 namespace rtg{
 class VulkanApp {
@@ -9,16 +14,26 @@ class VulkanApp {
   static constexpr int WIDTH = 800;
   static constexpr int HEIGHT = 600;
 
+  VulkanApp();
+  ~VulkanApp();
+
+  VulkanApp(const VulkanApp &) = delete;
+  VulkanApp &operator=(const VulkanApp &) = delete;
+
   void run();
 
  private:
+    void createPipelineLayout();
+    void createPipeline();
+    void createCommandBuffers();
+    void drawFrame();
+
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
     VulkanDevice device{window};
-    VulkanPipeline pipeline{
-        device,
-        "shaders/simple_shader.vert.spv", 
-        "shaders/simple_shader.frag.spv",
-        VulkanPipeline::defaultPipelineConfigInfo(WIDTH, HEIGHT)
-    };
+
+    VulkanSwapchain vulkanSwapChain{device, window.getExtent()};
+    std::unique_ptr<VulkanPipeline> vulkanPipeline;
+    VkPipelineLayout pipelineLayout;
+    std::vector<VkCommandBuffer> commandBuffers;
 };
 }
