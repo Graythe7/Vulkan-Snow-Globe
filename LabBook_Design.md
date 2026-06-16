@@ -61,6 +61,7 @@ classDiagram
     }
 
     class VulkanPipeline {
+        -device : VulkanDevice&
         +VulkanPipeline(vertFilepath: string, fragFilepath: string)
         -graphicsPipeline : VkPipeline
         -vertShaderModule : VkShaderModule
@@ -70,6 +71,23 @@ classDiagram
         +static defaultPipelineConfigInfo(width: uint32_t, height: uint32_t) PipelineConfigInfo
         -readFile(filepath: string) std::vector~char~
         -createGraphicsPipeline(vertFilepath: string, fragFilepath: string) void
+        +bind(commandBuffer: VkCommandBuffer) void
+    }
+
+    class VulkanModel {
+        -device : VulkanDevice&
+        -vertexBuffer : VkBuffer
+        -vertexBufferMemory : VkDeviceMemory
+        -vertexCount : uint32_t
+        +VulkanModel(device: VulkanDevice&, vertices: const vector~Vertex~&)
+        +bind(commandBuffer: VkCommandBuffer) void
+        +draw(commandBuffer: VkCommandBuffer) void
+    }
+
+    class Vertex {
+        +position : glm::vec2
+        +static getBindingDescriptions() vector~VkVertexInputBindingDescription~
+        +static getAttributeDescriptions() vector~VkVertexInputAttributeDescription~
     }
 
     main ..> VulkanApp : instantiates & runs
@@ -77,7 +95,11 @@ classDiagram
     VulkanApp *-- VulkanDevice : contains (Composition)
     VulkanApp *-- VulkanSwapchain : contains (Composition)
     VulkanApp *-- VulkanPipeline : contains (Composition)
+    VulkanApp *-- VulkanModel : contains (Composition)
     
+    VulkanModel *-- Vertex : Nested Struct
     VulkanDevice --> VulkanWindow : references (Dependency)
     VulkanSwapchain --> VulkanDevice : references (Dependency)
     VulkanPipeline --> VulkanDevice : references (Dependency)
+    VulkanModel --> VulkanDevice : references (Dependency)
+    VulkanPipeline ..> Vertex : queries descriptions (Dependency)

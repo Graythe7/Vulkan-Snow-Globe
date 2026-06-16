@@ -1,6 +1,7 @@
 #pragma once
 
 #include "VulkanDevice.hpp"
+#include "VulkanModel.hpp"
 #include "VulkanPipeline.hpp"
 #include "VulkanSwapchain.hpp"
 #include "VulkanWindow.hpp"
@@ -23,6 +24,7 @@ class VulkanApp {
   void run();
 
  private:
+    void loadModels();
     void createPipelineLayout();
     void createPipeline();
     void createCommandBuffers();
@@ -35,5 +37,6 @@ class VulkanApp {
     std::unique_ptr<VulkanPipeline> vulkanPipeline;
     VkPipelineLayout pipelineLayout;
     std::vector<VkCommandBuffer> commandBuffers;
+    std::unique_ptr<VulkanModel> model;
 };
 }

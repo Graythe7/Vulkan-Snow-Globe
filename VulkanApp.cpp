@@ -6,9 +6,10 @@
 namespace rtg{
 
 VulkanApp::VulkanApp() {
-  createPipelineLayout();
-  createPipeline();
-  createCommandBuffers();
+    loadModels();
+    createPipelineLayout();
+    createPipeline();
+    createCommandBuffers();
 }
 
 VulkanApp::~VulkanApp() { vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr); }
@@ -20,6 +21,11 @@ void VulkanApp::run() {
     }
 
     vkDeviceWaitIdle(device.getDevice());
+}
+
+void VulkanApp::loadModels() {
+    std::vector<VulkanModel::Vertex> vertices{{{0.0f, -0.5f}}, {{0.5f, 0.5f}}, {{-0.5f, 0.5f}}};
+    model = std::make_unique<VulkanModel>(device, vertices);
 }
 
 void VulkanApp::createPipelineLayout() {
@@ -86,7 +92,8 @@ void VulkanApp::createCommandBuffers() {
     vkCmdBeginRenderPass(commandBuffers[i], &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
 
     vulkanPipeline->bind(commandBuffers[i]);
-    vkCmdDraw(commandBuffers[i], 3, 1, 0, 0);
+    model->bind(commandBuffers[i]);
+    model->draw(commandBuffers[i]);
 
     vkCmdEndRenderPass(commandBuffers[i]);
     if (vkEndCommandBuffer(commandBuffers[i]) != VK_SUCCESS) {

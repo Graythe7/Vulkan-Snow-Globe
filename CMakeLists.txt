@@ -49,8 +49,8 @@ add_executable(
     #"VulkanRenderer.cpp"
     "VulkanPipeline.hpp" 
     "VulkanPipeline.cpp"    
-    #"VulkanModel.hpp"
-    #"VulkanModel.cpp"
+    "VulkanModel.hpp"
+    "VulkanModel.cpp"
     #"ObjLoader.hpp"
     #"ObjLoader.cpp"
     #"Camera.hpp"
@@ -71,6 +71,7 @@ add_custom_command(TARGET VulkanApp POST_BUILD
         "${CMAKE_CURRENT_SOURCE_DIR}/models"
         "$<TARGET_FILE_DIR:VulkanApp>/models"
     COMMENT "Syncing runtime assets (config & models) to build output directory..."
+    
 )
 
 # --- 4. Link Libraries ---

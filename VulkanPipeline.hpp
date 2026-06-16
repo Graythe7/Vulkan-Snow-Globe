@@ -7,6 +7,7 @@
 //***********************************
 
 #include "VulkanDevice.hpp"
+#include "VulkanModel.hpp"
 
 #include <string>
 #include <vector>
