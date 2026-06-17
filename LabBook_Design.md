@@ -14,22 +14,25 @@ classDiagram
         -vulkanPipeline : unique_ptr~VulkanPipeline~
         -pipelineLayout : VkPipelineLayout
         -commandBuffers : vector~VkCommandBuffer~
+        -gameObjects : vector~GameObject~
         +VulkanApp()
         +~VulkanApp()
         +run() void
+        -loadGameObjects() void
         -createPipelineLayout() void
         -createPipeline() void
         -createCommandBuffers() void
         -drawFrame() void
+        -recreateSwapChain() void
+        -recordCommandBuffer(imageIndex: int) void
+        -renderGameObjects(commandBuffer: VkCommandBuffer) void
     }
 
   class VulkanWindow {
         -width : int
         -height : int
         -window : GLFWwindow*
-        +VulkanWindow(width: int, height: int, name: string)
         +shouldClose() bool
-        +createWindowSurface(instance: VkInstance, surface: VkSurfaceKHR*) void
     }
 
     class VulkanDevice {
@@ -84,22 +87,33 @@ classDiagram
         +draw(commandBuffer: VkCommandBuffer) void
     }
 
-    class Vertex {
-        +position : glm::vec2
-        +static getBindingDescriptions() vector~VkVertexInputBindingDescription~
-        +static getAttributeDescriptions() vector~VkVertexInputAttributeDescription~
-    }
+    class GameObject {
+        +model : shared_ptr~VulkanModel~
+        +color : glm::vec3
+        +transform2d : Transform2dComponent
+        -id : id_t
+        +static createGameObject() GameObject
+        +getId() id_t
+        }
+
+    class Transform2dComponent {
+        +translation : glm::vec2
+        +scale : glm::vec2
+        +rotation : float
+        +mat2() glm::mat2
+        }
 
     main ..> VulkanApp : instantiates & runs
     VulkanApp *-- VulkanWindow : contains (Composition)
     VulkanApp *-- VulkanDevice : contains (Composition)
     VulkanApp *-- VulkanSwapchain : contains (Composition)
     VulkanApp *-- VulkanPipeline : contains (Composition)
-    VulkanApp *-- VulkanModel : contains (Composition)
-    
-    VulkanModel *-- Vertex : Nested Struct
+    VulkanApp *-- GameObject : aggregates (vector)
+
+    GameObject *-- Transform2dComponent : contains
+    GameObject --> VulkanModel : shares asset ownership (shared_ptr)
+
     VulkanDevice --> VulkanWindow : references (Dependency)
     VulkanSwapchain --> VulkanDevice : references (Dependency)
     VulkanPipeline --> VulkanDevice : references (Dependency)
     VulkanModel --> VulkanDevice : references (Dependency)
-    VulkanPipeline ..> Vertex : queries descriptions (Dependency)

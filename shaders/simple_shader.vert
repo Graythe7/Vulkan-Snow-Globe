@@ -4,8 +4,9 @@ layout(location = 0) in vec2 position;
 layout(location = 1) in vec3 color;
 
 layout(push_constant) uniform Push {
-  vec2 offset;
-  vec3 color;
+    mat2 transform;
+    vec2 offset;
+    vec3 color;
 } push;
 
 /*
@@ -23,8 +24,7 @@ layout(push_constant) uniform Push {
 */
 
 void main() {
-
-      gl_Position = vec4(position + push.offset, 0.0, 1.0);
+    gl_Position = vec4(push.transform * position + push.offset, 0.0, 1.0);
 
     // Correct Matrix Order: ViewProjection * ModelMatrix * Position
     //gl_Position = push.viewProj * push.modelMatrix * vec4(position, 1.0);

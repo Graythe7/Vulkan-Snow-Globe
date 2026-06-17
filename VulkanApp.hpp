@@ -1,7 +1,8 @@
 #pragma once
 
 #include "VulkanDevice.hpp"
-#include "VulkanModel.hpp"
+//#include "VulkanModel.hpp"
+#include "GameObject.hpp"
 #include "VulkanPipeline.hpp"
 #include "VulkanSwapchain.hpp"
 #include "VulkanWindow.hpp"
@@ -24,7 +25,8 @@ class VulkanApp {
   void run();
 
  private:
-    void loadModels();
+    //void loadModels();
+    void loadGameObjects();
     void createPipelineLayout();
     void createPipeline();
     void createCommandBuffers();
@@ -32,6 +34,7 @@ class VulkanApp {
     void drawFrame();
     void recreateSwapChain();
     void recordCommandBuffer(int imageIndex);
+    void renderGameObjects(VkCommandBuffer commandBuffer);
 
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
     VulkanDevice device{window};
@@ -41,6 +44,7 @@ class VulkanApp {
     std::unique_ptr<VulkanPipeline> vulkanPipeline;
     VkPipelineLayout pipelineLayout;
     std::vector<VkCommandBuffer> commandBuffers;
-    std::unique_ptr<VulkanModel> model;
+    //std::unique_ptr<VulkanModel> model;
+    std::vector<GameObject> gameObjects;
 };
-}
+} // namespace rtg
