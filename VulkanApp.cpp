@@ -1,6 +1,7 @@
 #include "VulkanApp.hpp"
 
 #include <array>
+#include <cassert>
 #include <stdexcept>
 
 namespace rtg{
@@ -8,7 +9,8 @@ namespace rtg{
 VulkanApp::VulkanApp() {
     loadModels();
     createPipelineLayout();
-    createPipeline();
+    //createPipeline();
+    recreateSwapChain();
     createCommandBuffers();
 }
 
@@ -44,10 +46,34 @@ void VulkanApp::createPipelineLayout() {
   }
 }
 
+void VulkanApp::recreateSwapChain() {
+  auto extent = window.getExtent();
+  while (extent.width == 0 || extent.height == 0) {
+    extent = window.getExtent();
+    glfwWaitEvents();
+  }
+  vkDeviceWaitIdle(device.getDevice());
+
+  if (vulkanSwapChain == nullptr) {
+    vulkanSwapChain = std::make_unique<VulkanSwapchain>(device, extent);
+  } else {
+    vulkanSwapChain = std::make_unique<VulkanSwapchain>(device, extent, std::move(vulkanSwapChain));
+    if (vulkanSwapChain->imageCount() != commandBuffers.size()) {
+      freeCommandBuffers();
+      createCommandBuffers();
+    }
+  }
+
+  createPipeline();
+}
+
 void VulkanApp::createPipeline() {
-  auto pipelineConfig =
-      VulkanPipeline::defaultPipelineConfigInfo(vulkanSwapChain.width(), vulkanSwapChain.height());
-  pipelineConfig.renderPass = vulkanSwapChain.getRenderPass();
+  assert(vulkanSwapChain != nullptr && "Cannot create pipeline before swap chain");
+  assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
+
+  PipelineConfigInfo pipelineConfig{};
+  VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);
+  pipelineConfig.renderPass = vulkanSwapChain->getRenderPass();
   pipelineConfig.pipelineLayout = pipelineLayout;
   vulkanPipeline = std::make_unique<VulkanPipeline>(
       device,
@@ -57,7 +83,7 @@ void VulkanApp::createPipeline() {
 }
 
 void VulkanApp::createCommandBuffers() {
-  commandBuffers.resize(vulkanSwapChain.imageCount());
+  commandBuffers.resize(vulkanSwapChain->imageCount());
 
   VkCommandBufferAllocateInfo allocInfo{};
   allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
@@ -69,53 +95,88 @@ void VulkanApp::createCommandBuffers() {
       VK_SUCCESS) {
     throw std::runtime_error("failed to allocate command buffers!");
   }
+}
 
-  for (int i = 0; i < commandBuffers.size(); i++) {
-    VkCommandBufferBeginInfo beginInfo{};
-    beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+void VulkanApp::freeCommandBuffers() {
+  vkFreeCommandBuffers(
+      device.getDevice(),
+      device.getCommandPool(),
+      static_cast<uint32_t>(commandBuffers.size()),
+      commandBuffers.data());
+  commandBuffers.clear();
+}
 
-    if (vkBeginCommandBuffer(commandBuffers[i], &beginInfo) != VK_SUCCESS) {
-      throw std::runtime_error("failed to begin recording command buffer!");
-    }
+void VulkanApp::recordCommandBuffer(int imageIndex) {
+  VkCommandBufferBeginInfo beginInfo{};
+  beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
 
-    VkRenderPassBeginInfo renderPassInfo{};
-    renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
-    renderPassInfo.renderPass = vulkanSwapChain.getRenderPass();
-    renderPassInfo.framebuffer = vulkanSwapChain.getFrameBuffer(i);
-
-    renderPassInfo.renderArea.offset = {0, 0};
-    renderPassInfo.renderArea.extent = vulkanSwapChain.getSwapChainExtent();
-
-    std::array<VkClearValue, 2> clearValues{};
-    clearValues[0].color = {0.1f, 0.1f, 0.1f, 1.0f};
-    clearValues[1].depthStencil = {1.0f, 0};
-    renderPassInfo.clearValueCount = static_cast<uint32_t>(clearValues.size());
-    renderPassInfo.pClearValues = clearValues.data();
-
-    vkCmdBeginRenderPass(commandBuffers[i], &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
-
-    vulkanPipeline->bind(commandBuffers[i]);
-    model->bind(commandBuffers[i]);
-    model->draw(commandBuffers[i]);
-
-    vkCmdEndRenderPass(commandBuffers[i]);
-    if (vkEndCommandBuffer(commandBuffers[i]) != VK_SUCCESS) {
-      throw std::runtime_error("failed to record command buffer!");
-    }
+  if (vkBeginCommandBuffer(commandBuffers[imageIndex], &beginInfo) != VK_SUCCESS) {
+    throw std::runtime_error("failed to begin recording command buffer!");
   }
+
+  VkRenderPassBeginInfo renderPassInfo{};
+  renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
+  renderPassInfo.renderPass = vulkanSwapChain->getRenderPass();
+  renderPassInfo.framebuffer = vulkanSwapChain->getFrameBuffer(imageIndex);
+
+  renderPassInfo.renderArea.offset = {0, 0};
+  renderPassInfo.renderArea.extent = vulkanSwapChain->getSwapChainExtent();
+
+  std::array<VkClearValue, 2> clearValues{};
+  clearValues[0].color = {0.1f, 0.1f, 0.1f, 1.0f};
+  clearValues[1].depthStencil = {1.0f, 0};
+  renderPassInfo.clearValueCount = static_cast<uint32_t>(clearValues.size());
+  renderPassInfo.pClearValues = clearValues.data();
+
+  vkCmdBeginRenderPass(commandBuffers[imageIndex], &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
+
+
+  VkViewport viewport{};
+  viewport.x = 0.0f;
+  viewport.y = 0.0f;
+  viewport.width = static_cast<float>(vulkanSwapChain->getSwapChainExtent().width);
+  viewport.height = static_cast<float>(vulkanSwapChain->getSwapChainExtent().height);
+  viewport.minDepth = 0.0f;
+  viewport.maxDepth = 1.0f;
+  VkRect2D scissor{{0, 0}, vulkanSwapChain->getSwapChainExtent()};
+  vkCmdSetViewport(commandBuffers[imageIndex], 0, 1, &viewport);
+  vkCmdSetScissor(commandBuffers[imageIndex], 0, 1, &scissor);
+
+  vulkanPipeline->bind(commandBuffers[imageIndex]);
+  model->bind(commandBuffers[imageIndex]);
+  model->draw(commandBuffers[imageIndex]);
+
+  vkCmdEndRenderPass(commandBuffers[imageIndex]);
+  if (vkEndCommandBuffer(commandBuffers[imageIndex]) != VK_SUCCESS) {
+    throw std::runtime_error("failed to record command buffer!");
+  }
+
 }
 
 void VulkanApp::drawFrame() {
   uint32_t imageIndex;
-  auto result = vulkanSwapChain.acquireNextImage(&imageIndex);
+  auto result = vulkanSwapChain->acquireNextImage(&imageIndex);
+
+  if (result == VK_ERROR_OUT_OF_DATE_KHR) {
+    recreateSwapChain();
+    return;
+  }
+
   if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR) {
     throw std::runtime_error("failed to acquire swap chain image!");
   }
 
-  result = vulkanSwapChain.submitCommandBuffers(&commandBuffers[imageIndex], &imageIndex);
-  if (result != VK_SUCCESS) {
+  recordCommandBuffer(imageIndex);
+  result = vulkanSwapChain->submitCommandBuffers(&commandBuffers[imageIndex], &imageIndex);
+  if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR ||
+      window.wasWindowResized()) {
+    window.resetWindowResizedFlag();
+    recreateSwapChain();
+    return;
+  } else if (result != VK_SUCCESS) {
     throw std::runtime_error("failed to present swap chain image!");
   }
+
 }
 
 }

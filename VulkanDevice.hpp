@@ -39,7 +39,7 @@ public:
 
     //No copy or move semantics for this class (Resource Management)
     VulkanDevice(const VulkanDevice&) = delete;
-    void operator=(const VulkanDevice&) = delete;
+    VulkanDevice& operator=(const VulkanDevice&) = delete;
     VulkanDevice(VulkanDevice&&) = delete;
     VulkanDevice& operator=(VulkanDevice&&) = delete;
 

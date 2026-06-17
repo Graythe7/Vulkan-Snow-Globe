@@ -3,11 +3,11 @@
 //***********************************
 // VulkanSwapchain.hpp
 // A class to encapsulate Vulkan Swapchain setup and management
-// Handles swapchain creation, image views, and related configurations
 //***********************************
 
 #include "VulkanDevice.hpp"
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -23,6 +23,8 @@ public:
     static constexpr int MAX_FRAMES_IN_FLIGHT = 2;
 
     VulkanSwapchain(VulkanDevice& deviceRef, VkExtent2D windowExtent);
+    VulkanSwapchain(
+        VulkanDevice& deviceRef, VkExtent2D windowExtent, std::shared_ptr<VulkanSwapchain> previous);
     ~VulkanSwapchain();
 
     // Delete copy constructors (Safety)
@@ -51,6 +53,7 @@ public:
     VkResult submitCommandBuffers(const VkCommandBuffer *buffers, uint32_t *imageIndex);
 
 private:
+    void init();
     void createSwapChain();
     void createImageViews();
     void createDepthResources();
@@ -81,6 +84,7 @@ private:
     VkExtent2D windowExtent;
 
     VkSwapchainKHR swapChain;
+    std::shared_ptr<VulkanSwapchain> oldSwapChain;
 
     std::vector<VkSemaphore> imageAvailableSemaphores;
     std::vector<VkSemaphore> renderFinishedSemaphores;

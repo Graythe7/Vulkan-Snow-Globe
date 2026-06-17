@@ -28,12 +28,16 @@ class VulkanApp {
     void createPipelineLayout();
     void createPipeline();
     void createCommandBuffers();
+    void freeCommandBuffers();
     void drawFrame();
+    void recreateSwapChain();
+    void recordCommandBuffer(int imageIndex);
 
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
     VulkanDevice device{window};
 
-    VulkanSwapchain vulkanSwapChain{device, window.getExtent()};
+    std::unique_ptr<VulkanSwapchain> vulkanSwapChain;
+    //VulkanSwapchain vulkanSwapChain{device, window.getExtent()};
     std::unique_ptr<VulkanPipeline> vulkanPipeline;
     VkPipelineLayout pipelineLayout;
     std::vector<VkCommandBuffer> commandBuffers;
