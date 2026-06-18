@@ -11,7 +11,6 @@ classDiagram
         -window : VulkanWindow
         -device : VulkanDevice
         -vulkanRenderer : VulkanRenderer
-        -renderSystem : unique_ptr~RenderSystem~
         -gameObjects : vector~GameObject~
         +VulkanApp()
         +~VulkanApp()
@@ -111,37 +110,46 @@ classDiagram
         +draw(commandBuffer: VkCommandBuffer) void
     }
 
+    class Vertex {
+        +position : glm::vec3
+        +color : glm::vec3
+        +static getBindingDescriptions() vector~VkVertexInputBindingDescription~
+        +static getAttributeDescriptions() vector~VkVertexInputAttributeDescription~
+    }
+
     class GameObject {
         +model : shared_ptr~VulkanModel~
         +color : glm::vec3
-        +transform2d : Transform2dComponent
+        +transform : TransformComponent
         -id : id_t
         +static createGameObject() GameObject
         +getId() id_t
-        }
+    }
 
-    class Transform2dComponent {
-        +translation : glm::vec2
-        +scale : glm::vec2
-        +rotation : float
-        +mat2() glm::mat2
-        }
+    class TransformComponent {
+        +translation : glm::vec3
+        +scale : glm::vec3
+        +rotation : glm::vec3
+        +mat4() glm::mat4
+    }
 
     main ..> VulkanApp : instantiates & runs
     VulkanApp *-- VulkanWindow : contains (Composition)
     VulkanApp *-- VulkanDevice : contains (Composition)
     VulkanApp *-- VulkanRenderer : contains
-    VulkanApp *-- RenderSystem : contains (unique_ptr)
     VulkanApp *-- GameObject : aggregates (vector)
 
-    VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
-    RenderSystem *-- VulkanPipeline : contains (unique_ptr)
-
-    GameObject *-- Transform2dComponent : contains
+    GameObject *-- TransformComponent : contains
     GameObject --> VulkanModel : shares asset ownership (shared_ptr)
+    VulkanModel *-- Vertex : Nested Struct
 
-    RenderSystem ..> GameObject : reads transforms / binds models (Dependency)
-    VulkanRenderer ..> VulkanDevice : queries capabilities
+    RenderSystem ..> GameObject : processes and draws (Dependency)
+    RenderSystem *-- VulkanPipeline : contains (unique_ptr)
+    VulkanRenderer ..> VulkanDevice : references
+    VulkanModel --> VulkanDevice : references
+    VulkanPipeline ..> Vertex : queries matrix layout descriptions
+    VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
+
     VulkanDevice --> VulkanWindow : references (Dependency)
     VulkanSwapchain --> VulkanDevice : references (Dependency)
     VulkanPipeline --> VulkanDevice : references (Dependency)

@@ -17,18 +17,8 @@ namespace rtg {
 class VulkanModel {
 public:
     struct Vertex {
-        glm::vec2 position;
-        glm::vec3 color;
-        // glm::vec3 normal;
-        // glm::vec2 uv;
-
-        // Custom Equality Operator to resolve key collisions in std::unordered_map
-        // bool operator==(const Vertex& other) const {
-        //     return position == other.position &&
-        //         color == other.color &&
-        //         normal == other.normal &&
-        //         uv == other.uv;
-        // }
+        glm::vec3 position{};
+        glm::vec3 color{};
 
         static std::vector<VkVertexInputBindingDescription> getBindingDescriptions();
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
