@@ -1,10 +1,5 @@
 #pragma once
 
-//***********************************
-// VulkanRenderer.hpp
-
-//***********************************   
-
 #include "VulkanDevice.hpp"
 #include "VulkanSwapchain.hpp"
 #include "VulkanWindow.hpp"
@@ -23,6 +18,7 @@ public:
     VulkanRenderer& operator=(const VulkanRenderer&) = delete;
 
     VkRenderPass getSwapChainRenderPass() const { return swapchain->getRenderPass(); }
+    float getAspectRatio() const { return swapchain->extentAspectRatio(); }
     bool isFrameInProgress() const { return isFrameStarted; }
 
     VkCommandBuffer getCurrentCommandBuffer() const {

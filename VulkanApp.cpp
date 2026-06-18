@@ -1,4 +1,5 @@
 #include "VulkanApp.hpp"
+#include "Camera.hpp"
 #include "RenderSystem.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -21,13 +22,17 @@ VulkanApp::~VulkanApp() {}
 
 void VulkanApp::run() {
     RenderSystem renderSystem{device, vulkanRenderer.getSwapChainRenderPass()};
+    Camera camera{};
     
     while (!window.shouldClose()) {
         glfwPollEvents();
-        //drawFrame();
+
+        float aspect = vulkanRenderer.getAspectRatio();
+        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 10.f);
+
         if (auto commandBuffer = vulkanRenderer.beginFrame()) {
         vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
-        renderSystem.renderGameObjects(commandBuffer, gameObjects);
+        renderSystem.renderGameObjects(commandBuffer, gameObjects, camera);
         vulkanRenderer.endSwapChainRenderPass(commandBuffer);
         vulkanRenderer.endFrame();
     }
@@ -98,7 +103,7 @@ void VulkanApp::loadGameObjects() {
   std::shared_ptr<VulkanModel> vulkanModel = createCubeModel(device, {.0f, .0f, .0f});
   auto cube = GameObject::createGameObject();
   cube.model = vulkanModel;
-  cube.transform.translation = {.0f, .0f, .5f};
+  cube.transform.translation = {.0f, .0f, 4.5f};
   cube.transform.scale = {.5f, .5f, .5f};
   gameObjects.push_back(std::move(cube));
 

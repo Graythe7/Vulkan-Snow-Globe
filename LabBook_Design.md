@@ -40,6 +40,13 @@ classDiagram
         -recreateSwapchain() void
     }
 
+    class Camera {
+        -projectionMatrix : glm::mat4
+        +setOrthographicProjection(left: float, right: float, top: float, bottom: float, near: float, far: float) void
+        +setPerspectiveProjection(fovy: float, aspect: float, near: float, far: float) void
+        +getProjection() const glm::mat4&
+    }
+
     class RenderSystem {
         -device : VulkanDevice&
         -pipeline : unique_ptr~VulkanPipeline~
@@ -138,11 +145,14 @@ classDiagram
     VulkanApp *-- VulkanDevice : contains (Composition)
     VulkanApp *-- VulkanRenderer : contains
     VulkanApp *-- GameObject : aggregates (vector)
+    VulkanApp ..> Camera : creates on stack & calculates projection
+    VulkanApp ..> RenderSystem : instantiates inside loop execution scope
 
     GameObject *-- TransformComponent : contains
-    GameObject --> VulkanModel : shares asset ownership (shared_ptr)
+    GameObject --> VulkanModel : references shared geometry
     VulkanModel *-- Vertex : Nested Struct
 
+    RenderSystem ..> Camera : reads projection matrix (Dependency)
     RenderSystem ..> GameObject : processes and draws (Dependency)
     RenderSystem *-- VulkanPipeline : contains (unique_ptr)
     VulkanRenderer ..> VulkanDevice : references
