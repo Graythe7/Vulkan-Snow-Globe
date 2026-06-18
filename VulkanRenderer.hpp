@@ -2,18 +2,18 @@
 
 //***********************************
 // VulkanRenderer.hpp
-// A class to encapsulate Vulkan rendering setup and management
-// Manages the swap chain, command buffers, and drawing functionality
+
 //***********************************   
 
 #include "VulkanDevice.hpp"
-#include "VulkanWindow.hpp"
 #include "VulkanSwapchain.hpp"
+#include "VulkanWindow.hpp"
 
+#include <cassert>
 #include <vector>
 #include <memory>
-#include <cassert>
 
+namespace rtg{
 class VulkanRenderer {
 public:
     VulkanRenderer(VulkanWindow& window, VulkanDevice& device);
@@ -22,10 +22,10 @@ public:
     VulkanRenderer(const VulkanRenderer&) = delete;
     VulkanRenderer& operator=(const VulkanRenderer&) = delete;
 
-    VkRenderPass getSwapChainRenderPass() const { return VulkanSwapchain->getRenderPass(); }
+    VkRenderPass getSwapChainRenderPass() const { return swapchain->getRenderPass(); }
     bool isFrameInProgress() const { return isFrameStarted; }
 
-    VKCommandBuffer getCurrentCommandBuffer() const {
+    VkCommandBuffer getCurrentCommandBuffer() const {
         assert(isFrameStarted && "Cannot get command buffer when frame not in progress");
         return commandBuffers[currentFrameIndex];
     }
@@ -48,14 +48,12 @@ private:
 
     VulkanWindow& window;
     VulkanDevice& device;
-    std::unique_ptr<VulkanSwapchain> VulkanSwapchain;
+    std::unique_ptr<VulkanSwapchain> swapchain;
     std::vector<VkCommandBuffer> commandBuffers;
-    
-    // Limits how many frames the CPU can submit before blocking
-    //const int MAX_FRAMES_IN_FLIGHT = 2;
     
     uint32_t currentImageIndex = 0;
     int currentFrameIndex = 0;
 
     bool isFrameStarted = false;
 };
+}   // namespace rtg

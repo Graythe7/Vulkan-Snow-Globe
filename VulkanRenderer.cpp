@@ -4,6 +4,7 @@
 #include <cassert>
 #include <stdexcept>
 
+namespace rtg {
 VulkanRenderer::VulkanRenderer(VulkanWindow& window, VulkanDevice& device)
     : window(window), device(device) {
     recreateSwapchain();
@@ -15,32 +16,30 @@ VulkanRenderer::~VulkanRenderer() {
 }
 
 void VulkanRenderer::recreateSwapchain() {
-    auto extent = window.getFramebufferSize();
+    auto extent = window.getExtent();
     int width = 0, height = 0;
-    //window.getFramebufferSize(width, height);
-    
-    while (width == 0 || height == 0) {
-        window.getFramebufferSize(width, height);
-        glfwWaitEvents();
-    }
 
+    while (extent.width == 0 || extent.height == 0) {
+    extent = window.getExtent();
+    glfwWaitEvents();
+    }
     vkDeviceWaitIdle(device.getDevice());
 
-    if (VulkanSwapchain == nullptr) {
-        VulkanSwapchain = std::make_unique<VulkanSwapchain>(device, extent);
+    if (swapchain == nullptr) {
+        swapchain = std::make_unique<VulkanSwapchain>(device, extent);
     }
     else {
-        std::shared_ptr<VulkanSwapchain> oldSwapchain = std::move(VulkanSwapchain);
-        VulkanSwapchain = std::make_unique<VulkanSwapchain>(device, extent, oldSwapchain);
+        std::shared_ptr<VulkanSwapchain> oldSwapchain = std::move(swapchain);
+        swapchain = std::make_unique<VulkanSwapchain>(device, extent, oldSwapchain);
         
-        if (!oldSwapchain->compareSwapFormats(*VulkanSwapchain.get())) {
+        if (!oldSwapchain->compareSwapFormats(*swapchain.get())) {
             throw std::runtime_error("Swap chain image format has changed!");
         }
     }
 }
 
 void VulkanRenderer::createCommandBuffers() {
-    commandBuffers.resize(swapchain.getImageViews().size());
+    commandBuffers.resize(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
 
     VkCommandBufferAllocateInfo allocInfo{};
     allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
@@ -66,8 +65,7 @@ void VulkanRenderer::freeCommandBuffers() {
 VkCommandBuffer VulkanRenderer::beginFrame() {
     assert(!isFrameStarted && "Can't call beginFrame while already in progress");
 
-    auto result = VulkanSwapchain->acquireNextImage(&currentImageIndex);
-
+    auto result = swapchain->acquireNextImage(&currentImageIndex);
     if (result == VK_ERROR_OUT_OF_DATE_KHR) {
         recreateSwapchain();
         return nullptr;
@@ -100,10 +98,11 @@ void VulkanRenderer::endFrame() {
         throw std::runtime_error("failed to record command buffer!");
     }
 
-    auto result = VulkanSwapchain->submitCommandBuffers(&commandBuffer, &currentImageIndex);
-    if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR || window.wasWindowResized()) {
-        recreateSwapchain();
+    auto result = swapchain->submitCommandBuffers(&commandBuffer, &currentImageIndex);
+    if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR || 
+        window.wasWindowResized()) {
         window.resetWindowResizedFlag();
+        recreateSwapchain();
     } else if (result != VK_SUCCESS) {
         throw std::runtime_error("failed to present swap chain image!");
     }
@@ -121,13 +120,13 @@ void VulkanRenderer::beginSwapChainRenderPass(VkCommandBuffer commandBuffer) {
 
     VkRenderPassBeginInfo renderPassInfo{};
     renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
-    renderPassInfo.renderPass = VulkanSwapchain->getRenderPass();
-    renderPassInfo.framebuffer = VulkanSwapchain->getFrameBuffer(currentImageIndex);
+    renderPassInfo.renderPass = swapchain->getRenderPass();
+    renderPassInfo.framebuffer = swapchain->getFrameBuffer(currentImageIndex);
 
     renderPassInfo.renderArea.offset = {0, 0};
-    renderPassInfo.renderArea.extent = VulkanSwapchain->getSwapchainExtent();
+    renderPassInfo.renderArea.extent = swapchain->getSwapChainExtent();
 
-    static std::array<VkClearValue, 2> clearValues{};
+    std::array<VkClearValue, 2> clearValues{};
     clearValues[0].color = {0.01f, 0.01f, 0.01f, 1.0f};
     clearValues[1].depthStencil = {1.0f, 0};
     renderPassInfo.clearValueCount = static_cast<uint32_t>(clearValues.size());
@@ -139,11 +138,11 @@ void VulkanRenderer::beginSwapChainRenderPass(VkCommandBuffer commandBuffer) {
     VkViewport viewport{};
     viewport.x = 0.0f;
     viewport.y = 0.0f;
-    viewport.width = static_cast<float>(VulkanSwapchain->getSwapchainExtent().width);
-    viewport.height = static_cast<float>(VulkanSwapchain->getSwapchainExtent().height);
+    viewport.width = static_cast<float>(swapchain->getSwapChainExtent().width);
+    viewport.height = static_cast<float>(swapchain->getSwapChainExtent().height);
     viewport.minDepth = 0.0f;
     viewport.maxDepth = 1.0f;
-    VkRect2D scissor{{0, 0}, VulkanSwapchain->getSwapchainExtent()};
+    VkRect2D scissor{{0, 0}, swapchain->getSwapChainExtent()};
     vkCmdSetViewport(commandBuffer, 0, 1, &viewport);
     vkCmdSetScissor(commandBuffer, 0, 1, &scissor);
 }
@@ -153,4 +152,6 @@ void VulkanRenderer::endSwapChainRenderPass(VkCommandBuffer commandBuffer) {
     assert(
         commandBuffer == getCurrentCommandBuffer() && 
         "Can't end render pass on command buffer from a different frame");
+    vkCmdEndRenderPass(commandBuffer);
 }
+} // namespace rtg

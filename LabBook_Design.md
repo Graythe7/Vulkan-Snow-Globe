@@ -10,25 +10,49 @@ classDiagram
         +static constexpr int HEIGHT = 600
         -window : VulkanWindow
         -device : VulkanDevice
-        -vulkanSwapChain : VulkanSwapchain
-        -vulkanPipeline : unique_ptr~VulkanPipeline~
-        -pipelineLayout : VkPipelineLayout
-        -commandBuffers : vector~VkCommandBuffer~
+        -vulkanRenderer : VulkanRenderer
+        -renderSystem : unique_ptr~RenderSystem~
         -gameObjects : vector~GameObject~
         +VulkanApp()
         +~VulkanApp()
         +run() void
         -loadGameObjects() void
-        -createPipelineLayout() void
-        -createPipeline() void
+    }
+    class VulkanRenderer {
+        -window : VulkanWindow&
+        -device : VulkanDevice&
+        -swapchain : unique_ptr~VulkanSwapchain~
+        -commandBuffers : vector~VkCommandBuffer~
+        -currentImageIndex : uint32_t
+        -currentFrameIndex : int
+        -isFrameStarted : bool
+        +VulkanRenderer(window: VulkanWindow&, device: VulkanDevice&)
+        +~VulkanRenderer()
+        +getSwapChainRenderPass() VkRenderPass
+        +isFrameInProgress() bool
+        +getCurrentCommandBuffer() VkCommandBuffer
+        +getFrameIndex() int
+        +beginFrame() VkCommandBuffer
+        +endFrame() void
+        +beginSwapChainRenderPass(commandBuffer: VkCommandBuffer) void
+        +endSwapChainRenderPass(commandBuffer: VkCommandBuffer) void
         -createCommandBuffers() void
-        -drawFrame() void
-        -recreateSwapChain() void
-        -recordCommandBuffer(imageIndex: int) void
-        -renderGameObjects(commandBuffer: VkCommandBuffer) void
+        -freeCommandBuffers() void
+        -recreateSwapchain() void
     }
 
-  class VulkanWindow {
+    class RenderSystem {
+        -device : VulkanDevice&
+        -pipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        +RenderSystem(device: VulkanDevice&, renderPass: VkRenderPass)
+        +~RenderSystem()
+        +renderGameObjects(commandBuffer: VkCommandBuffer, gameObjects: vector~GameObject~&) void
+        -createPipelineLayout() void
+        -createPipeline(renderPass: VkRenderPass) void
+    }
+
+    class VulkanWindow {
         -width : int
         -height : int
         -window : GLFWwindow*
@@ -106,13 +130,18 @@ classDiagram
     main ..> VulkanApp : instantiates & runs
     VulkanApp *-- VulkanWindow : contains (Composition)
     VulkanApp *-- VulkanDevice : contains (Composition)
-    VulkanApp *-- VulkanSwapchain : contains (Composition)
-    VulkanApp *-- VulkanPipeline : contains (Composition)
+    VulkanApp *-- VulkanRenderer : contains
+    VulkanApp *-- RenderSystem : contains (unique_ptr)
     VulkanApp *-- GameObject : aggregates (vector)
+
+    VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
+    RenderSystem *-- VulkanPipeline : contains (unique_ptr)
 
     GameObject *-- Transform2dComponent : contains
     GameObject --> VulkanModel : shares asset ownership (shared_ptr)
 
+    RenderSystem ..> GameObject : reads transforms / binds models (Dependency)
+    VulkanRenderer ..> VulkanDevice : queries capabilities
     VulkanDevice --> VulkanWindow : references (Dependency)
     VulkanSwapchain --> VulkanDevice : references (Dependency)
     VulkanPipeline --> VulkanDevice : references (Dependency)
