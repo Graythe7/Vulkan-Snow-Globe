@@ -23,6 +23,8 @@ VulkanApp::~VulkanApp() {}
 void VulkanApp::run() {
     RenderSystem renderSystem{device, vulkanRenderer.getSwapChainRenderPass()};
     Camera camera{};
+
+    camera.setViewTarget(glm::vec3(-1.f, -2.f, -2.f), glm::vec3(0.f, 0.f, .5f));
     
     while (!window.shouldClose()) {
         glfwPollEvents();
