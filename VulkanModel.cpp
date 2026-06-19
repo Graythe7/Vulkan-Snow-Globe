@@ -6,20 +6,20 @@
 
 namespace rtg {
 
-VulkanModel::VulkanModel(VulkanDevice& device, const std::vector<Vertex>& vertices)
+VulkanModel::VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder)
     : device(device) {
-    createVertexBuffers(vertices);
-    //createIndexBuffers(indices); // Allocate the secondary layout map
+    createVertexBuffers(builder.vertices);
+    createIndexBuffers(builder.indices); 
 }
 
 VulkanModel::~VulkanModel() {
     vkDestroyBuffer(device.getDevice(), vertexBuffer, nullptr);
     vkFreeMemory(device.getDevice(), vertexBufferMemory, nullptr);
 
-    // if (hasIndexBuffer) {
-    //     vkDestroyBuffer(device.getDevice(), indexBuffer, nullptr);
-    //     vkFreeMemory(device.getDevice(), indexBufferMemory, nullptr);
-    // }
+    if (hasIndexBuffer) {
+        vkDestroyBuffer(device.getDevice(), indexBuffer, nullptr);
+        vkFreeMemory(device.getDevice(), indexBufferMemory, nullptr);
+    }
 }
 
 // Helper utility to handle hardware buffer generation properties on the device context
@@ -81,95 +81,91 @@ void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
     assert(vertexCount >= 3 && "Vertex count must be at least 3");
     VkDeviceSize bufferSize = sizeof(vertices[0]) * vertexCount;
 
-    // Allocate host-visible staging memory block via your upgraded device interface
-    //VkBuffer stagingBuffer;
-    //VkDeviceMemory stagingBufferMemory;
+
+    VkBuffer stagingBuffer;
+    VkDeviceMemory stagingBufferMemory;
     device.createBuffer(
         bufferSize,
         VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
         VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
-        vertexBuffer,
-        vertexBufferMemory
-        //stagingBuffer,
-        //stagingBufferMemory
+        stagingBuffer,
+        stagingBufferMemory
     );
 
     // Map CPU pointer and copy vertex parameters up into the staging layer
     void* data;
-    vkMapMemory(device.getDevice(), vertexBufferMemory, 0, bufferSize, 0, &data);
-    memcpy(data, vertices.data(), (size_t)bufferSize);
-    vkUnmapMemory(device.getDevice(), vertexBufferMemory);
+    vkMapMemory(device.getDevice(), stagingBufferMemory, 0, bufferSize, 0, &data);
+    memcpy(data, vertices.data(), static_cast<size_t>(bufferSize));
+    vkUnmapMemory(device.getDevice(), stagingBufferMemory);
 
-    // Allocate high-performance, GPU-private target space
-    // device.createBuffer(
-    //     bufferSize,
-    //     VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-    //     VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
-    //     vertexBuffer,
-    //     vertexBufferMemory
-    // );
+    device.createBuffer(
+        bufferSize,
+        VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+        vertexBuffer,
+        vertexBufferMemory
+    );
 
-    // // Flash data content across hardware channels into Private VRAM
-    // device.copyBuffer(stagingBuffer, vertexBuffer, bufferSize);
+    // Flash data content across hardware channels into Private VRAM
+    device.copyBuffer(stagingBuffer, vertexBuffer, bufferSize);
 
     // // Immediate cleanup of temporary host variables
-    // vkDestroyBuffer(device.getDevice(), stagingBuffer, nullptr);
-    // vkFreeMemory(device.getDevice(), stagingBufferMemory, nullptr);
+    vkDestroyBuffer(device.getDevice(), stagingBuffer, nullptr);
+    vkFreeMemory(device.getDevice(), stagingBufferMemory, nullptr);
 }
 
 
-// void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
-//     indexCount = static_cast<uint32_t>(indices.size());
-//     hasIndexBuffer = indexCount > 0;
+void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
+    indexCount = static_cast<uint32_t>(indices.size());
+    hasIndexBuffer = indexCount > 0;
 
-//     if (!hasIndexBuffer) return;
+    if (!hasIndexBuffer) { 
+        return;
+    }
 
-//     VkDeviceSize bufferSize = sizeof(indices[0]) * indexCount;
+    VkDeviceSize bufferSize = sizeof(indices[0]) * indexCount;
 
-//     // Allocate host-visible space for staging index attributes
-//     VkBuffer stagingBuffer;
-//     VkDeviceMemory stagingBufferMemory;
-//     device.createBuffer(
-//         bufferSize,
-//         VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-//         VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
-//         stagingBuffer,
-//         stagingBufferMemory
-//     );
+    VkBuffer stagingBuffer;
+    VkDeviceMemory stagingBufferMemory;
+    device.createBuffer(
+        bufferSize,
+        VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
+        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
+        stagingBuffer,
+        stagingBufferMemory
+    );
 
-//     // Stream elements out into mapped visibility pages
-//     void* data;
-//     vkMapMemory(device.getDevice(), stagingBufferMemory, 0, bufferSize, 0, &data);
-//     memcpy(data, indices.data(), (size_t)bufferSize);
-//     vkUnmapMemory(device.getDevice(), stagingBufferMemory);
+    // Stream elements out into mapped visibility pages
+    void* data;
+    vkMapMemory(device.getDevice(), stagingBufferMemory, 0, bufferSize, 0, &data);
+    memcpy(data, indices.data(), static_cast<size_t>(bufferSize));
+    vkUnmapMemory(device.getDevice(), stagingBufferMemory);
 
-//     // Allocate device-local index VRAM storage space
-//     device.createBuffer(
-//         bufferSize,
-//         VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-//         VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
-//         indexBuffer,
-//         indexBufferMemory
-//     );
+    // Allocate device-local index VRAM storage space
+    device.createBuffer(
+        bufferSize,
+        VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
+        indexBuffer,
+        indexBufferMemory
+    );
 
-//     // Transfer index buffers into private graphics VRAM channels
-//     device.copyBuffer(stagingBuffer, indexBuffer, bufferSize);
+    // Transfer index buffers into private graphics VRAM channels
+    device.copyBuffer(stagingBuffer, indexBuffer, bufferSize);
 
-//     // Free local staging allocations completely
-//     vkDestroyBuffer(device.getDevice(), stagingBuffer, nullptr);
-//     vkFreeMemory(device.getDevice(), stagingBufferMemory, nullptr);
-// }
+    // Free local staging allocations completely
+    vkDestroyBuffer(device.getDevice(), stagingBuffer, nullptr);
+    vkFreeMemory(device.getDevice(), stagingBufferMemory, nullptr);
+}
 
 
 void VulkanModel::draw(VkCommandBuffer commandBuffer) {
-    vkCmdDraw(commandBuffer, vertexCount, 1, 0, 0);
-
-    // if (hasIndexBuffer) {
-    //     vkCmdDrawIndexed(commandBuffer, indexCount, 1, 0, 0, 0);
-    // }
-    // else {
-    //     vkCmdDraw(commandBuffer, vertexCount, 1, 0, 0);
-    // }
+    if (hasIndexBuffer) {
+        vkCmdDrawIndexed(commandBuffer, indexCount, 1, 0, 0, 0);
+    }
+    else {
+        vkCmdDraw(commandBuffer, vertexCount, 1, 0, 0);
+    }
 }
 
 void VulkanModel::bind(VkCommandBuffer commandBuffer) {
@@ -177,9 +173,9 @@ void VulkanModel::bind(VkCommandBuffer commandBuffer) {
     VkDeviceSize offsets[] = { 0 };
     vkCmdBindVertexBuffers(commandBuffer, 0, 1, buffers, offsets);
 
-    // if (hasIndexBuffer) {
-    //     vkCmdBindIndexBuffer(commandBuffer, indexBuffer, 0, VK_INDEX_TYPE_UINT32);
-    // }
+    if (hasIndexBuffer) {
+        vkCmdBindIndexBuffer(commandBuffer, indexBuffer, 0, VK_INDEX_TYPE_UINT32);
+    }
 }
 
 // Configure how Vulkan reads our Vertex Struct

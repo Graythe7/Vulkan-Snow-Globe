@@ -24,7 +24,12 @@ public:
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
     };
 
-    VulkanModel(VulkanDevice& device, const std::vector<Vertex>& verticees);
+    struct Builder {
+        std::vector<Vertex> vertices{};
+        std::vector<uint32_t> indices{};
+    };
+
+    VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder);
     ~VulkanModel();
 
     VulkanModel(const VulkanModel&) = delete;
@@ -36,7 +41,7 @@ public:
 
 private:
     void createVertexBuffers(const std::vector<Vertex>& vertices);
-    //void createIndexBuffers(const std::vector<uint32_t>& indices); 
+    void createIndexBuffers(const std::vector<uint32_t> &indices);
 
     VulkanDevice& device;
 
@@ -46,10 +51,10 @@ private:
     uint32_t vertexCount;
 
     // Index Buffer Handles
-    // VkBuffer indexBuffer;
-    // VkDeviceMemory indexBufferMemory;
-    // uint32_t indexCount;
-    // bool hasIndexBuffer{ false }; // High cohesive flag to safely allow unindexed models if needed
+    bool hasIndexBuffer = false;
+    VkBuffer indexBuffer;
+    VkDeviceMemory indexBufferMemory;
+    uint32_t indexCount;
 };
 
 } // namespace rtg
