@@ -57,6 +57,8 @@ add_executable(
     #"ObjLoader.cpp"
     "Camera.hpp"
     "Camera.cpp"
+    "MovementController.hpp"
+    "MovementController.cpp"
     "GameObject.hpp"
     #"config/scene.txt"
     #"VulkanTexture.hpp"

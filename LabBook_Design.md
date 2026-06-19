@@ -47,6 +47,13 @@ classDiagram
         +getProjection() const glm::mat4&
     }
 
+    class MovementController {
+        +keys : KeyMappings
+        +moveSpeed : float
+        +lookSpeed : float
+        +moveInPlaneXZ(window: GLFWwindow*, dt: float, gameObject: GameObject&) void
+    }
+
     class RenderSystem {
         -device : VulkanDevice&
         -pipeline : unique_ptr~VulkanPipeline~
@@ -145,8 +152,13 @@ classDiagram
     VulkanApp *-- VulkanDevice : contains (Composition)
     VulkanApp *-- VulkanRenderer : contains
     VulkanApp *-- GameObject : aggregates (vector)
+
     VulkanApp ..> Camera : creates on stack & calculates projection
+    VulkanApp ..> MovementController : creates on stack
+    VulkanApp ..> GameObject : creates viewerObject instance on stack
     VulkanApp ..> RenderSystem : instantiates inside loop execution scope
+
+    MovementController ..> GameObject : mutates transform (Dependency)
 
     GameObject *-- TransformComponent : contains
     GameObject --> VulkanModel : references shared geometry

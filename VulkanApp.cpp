@@ -1,4 +1,6 @@
 #include "VulkanApp.hpp"
+
+#include "MovementController.hpp"
 #include "Camera.hpp"
 #include "RenderSystem.hpp"
 
@@ -9,6 +11,7 @@
 
 #include <array>
 #include <cassert>
+#include <chrono>
 #include <stdexcept>
 
 namespace rtg{
@@ -24,10 +27,21 @@ void VulkanApp::run() {
     RenderSystem renderSystem{device, vulkanRenderer.getSwapChainRenderPass()};
     Camera camera{};
 
-    camera.setViewTarget(glm::vec3(-1.f, -2.f, -2.f), glm::vec3(0.f, 0.f, .5f));
+    auto viewerObject = GameObject::createGameObject();
+    MovementController cameraController{};
+
+    auto currentTime = std::chrono::high_resolution_clock::now();
     
     while (!window.shouldClose()) {
         glfwPollEvents();
+
+        auto newTime = std::chrono::high_resolution_clock::now();
+        float frameTime =
+              std::chrono::duration<float, std::chrono::seconds::period>(newTime - currentTime).count();
+        currentTime = newTime;
+
+        cameraController.moveInPlaneXZ(window.getGLFWwindow(), frameTime, viewerObject);
+        camera.setViewYXZ(viewerObject.transform.translation, viewerObject.transform.rotation);
 
         float aspect = vulkanRenderer.getAspectRatio();
         camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 10.f);
