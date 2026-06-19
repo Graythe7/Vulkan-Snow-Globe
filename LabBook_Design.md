@@ -124,6 +124,21 @@ classDiagram
         +draw(commandBuffer: VkCommandBuffer) void
     }
 
+    class Builder {
+        +vertices : vector~Vertex~
+        +indices : vector~uint32_t~
+        +loadModel(filepath: string) void
+    }
+
+    class ObjLoader {
+        +static loadModel(filepath: string, outData: ObjModelData&, outError: string&) bool
+    }
+
+    class ObjModelData {
+        +vertices : vector~Vertex~
+        +indices : vector~uint32_t~
+    }
+
     class Vertex {
         +position : glm::vec3
         +color : glm::vec3
@@ -167,10 +182,17 @@ classDiagram
     RenderSystem ..> Camera : reads projection matrix (Dependency)
     RenderSystem ..> GameObject : processes and draws (Dependency)
     RenderSystem *-- VulkanPipeline : contains (unique_ptr)
+
     VulkanRenderer ..> VulkanDevice : references
-    VulkanModel --> VulkanDevice : references
-    VulkanPipeline ..> Vertex : queries matrix layout descriptions
     VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
+
+    VulkanModel --> VulkanDevice : references
+    VulkanModel *-- Builder : Nested Struct/Helper
+    VulkanModel ..> Builder : constructed via
+    Builder ..> ObjLoader : calls for asset processing
+    ObjLoader ..> ObjModelData : populates structural outputs
+
+    VulkanPipeline ..> Vertex : queries matrix layout descriptions
 
     VulkanDevice --> VulkanWindow : references (Dependency)
     VulkanSwapchain --> VulkanDevice : references (Dependency)

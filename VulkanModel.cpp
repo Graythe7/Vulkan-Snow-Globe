@@ -1,8 +1,11 @@
 #include "VulkanModel.hpp"
+#include "ObjLoader.hpp"
 
 #include <cstring>
 #include <stdexcept>
 #include <cassert>
+#include <unordered_map>
+#include <iostream>
 
 namespace rtg {
 
@@ -22,59 +25,12 @@ VulkanModel::~VulkanModel() {
     }
 }
 
-// Helper utility to handle hardware buffer generation properties on the device context
-// (Injected locally to maintain high internal class cohesion and remove duplicate code blocks)
-// static void createHardwareBuffer(
-//     VkDevice logicalDevice,
-//     VkPhysicalDevice physicalDevice,
-//     VkDeviceSize size,
-//     VkBufferUsageFlags usage,
-//     VkMemoryPropertyFlags properties,
-//     VkBuffer& buffer,
-//     VkDeviceMemory& bufferMemory
-// ) {
-//     VkBufferCreateInfo bufferInfo{};
-//     bufferInfo.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
-//     bufferInfo.size = size;
-//     bufferInfo.usage = usage;
-//     bufferInfo.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
-
-//     if (vkCreateBuffer(logicalDevice, &bufferInfo, nullptr, &buffer) != VK_SUCCESS) {
-//         throw std::runtime_error("failed to create graphics hardware buffer!");
-//     }
-
-//     VkMemoryRequirements memRequirements;
-//     vkGetBufferMemoryRequirements(logicalDevice, buffer, &memRequirements);
-
-//     VkPhysicalDeviceMemoryProperties memProperties;
-//     vkGetPhysicalDeviceMemoryProperties(physicalDevice, &memProperties);
-
-//     uint32_t memoryTypeIndex = 0;
-//     bool found = false;
-//     for (uint32_t i = 0; i < memProperties.memoryTypeCount; i++) {
-//         if ((memRequirements.memoryTypeBits & (1 << i)) &&
-//             (memProperties.memoryTypes[i].propertyFlags & properties) == properties) {
-//             memoryTypeIndex = i;
-//             found = true;
-//             break;
-//         }
-//     }
-
-//     if (!found) {
-//         throw std::runtime_error("failed to find suitable graphics card memory type page!");
-//     }
-
-//     VkMemoryAllocateInfo allocInfo{};
-//     allocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
-//     allocInfo.allocationSize = memRequirements.size;
-//     allocInfo.memoryTypeIndex = memoryTypeIndex;
-
-//     if (vkAllocateMemory(logicalDevice, &allocInfo, nullptr, &bufferMemory) != VK_SUCCESS) {
-//         throw std::runtime_error("failed to allocate graphics memory segment!");
-//     }
-
-//     vkBindBufferMemory(logicalDevice, buffer, bufferMemory, 0);
-// }
+std::unique_ptr<VulkanModel> VulkanModel::createModelFromFile(
+    VulkanDevice &device, const std::string &filepath) {
+  Builder builder{};
+  builder.loadModel(filepath);
+  return std::make_unique<VulkanModel>(device, builder);
+}
 
 void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
     vertexCount = static_cast<uint32_t>(vertices.size());
@@ -211,5 +167,31 @@ std::vector<VkVertexInputAttributeDescription> VulkanModel::Vertex::getAttribute
     // attributeDescriptions[3].offset = offsetof(Vertex, uv);
 
     return attributeDescriptions;
+}
+
+void VulkanModel::Builder::loadModel(const std::string &filepath) {
+    rtg::ObjModelData loadedData;
+    std::string errorMsg;
+
+    if (!rtg::ObjLoader::loadModel(filepath, loadedData, errorMsg)) {
+        std::cerr << "ObjLoader Error: " << errorMsg << std::endl;
+        return;
+    }
+
+    // Transfer the data over directly into your Vulkan Model Builder buffers
+    vertices.clear();
+    indices.clear();
+
+    for (const auto& loadedVertex : loadedData.vertices) {
+        // Convert to your local Vertex type
+        VulkanModel::Vertex vertex{};
+        vertex.position = loadedVertex.position;
+        vertex.color = loadedVertex.color;
+        vertex.normal = loadedVertex.normal;
+        vertex.uv = loadedVertex.uv;
+        vertices.push_back(vertex);
+    }
+    
+    indices = loadedData.indices;
 }
 } // namespace rtg

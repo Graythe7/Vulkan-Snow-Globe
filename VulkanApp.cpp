@@ -57,86 +57,15 @@ void VulkanApp::run() {
     vkDeviceWaitIdle(device.getDevice());
 }
 
-// temporary helper function, creates a 1x1x1 cube centered at offset with an index buffer
-std::unique_ptr<VulkanModel> createCubeModel(VulkanDevice& device, glm::vec3 offset) {
-  VulkanModel::Builder modelBuilder{};
-  modelBuilder.vertices = {
-      // left face (white)
-      {{-.5f, -.5f, -.5f}, {.9f, .9f, .9f}},
-      {{-.5f, .5f, .5f}, {.9f, .9f, .9f}},
-      {{-.5f, -.5f, .5f}, {.9f, .9f, .9f}},
-      
-      {{-.5f, .5f, -.5f}, {.9f, .9f, .9f}},
-      
 
-      // right face (yellow)
-      {{.5f, -.5f, -.5f}, {.8f, .8f, .1f}},
-      {{.5f, .5f, .5f}, {.8f, .8f, .1f}},
-      {{.5f, -.5f, .5f}, {.8f, .8f, .1f}},
-      
-      {{.5f, .5f, -.5f}, {.8f, .8f, .1f}},
-      
-
-      // top face (orange, remember y axis points down)
-      {{-.5f, -.5f, -.5f}, {.9f, .6f, .1f}},
-      {{.5f, -.5f, .5f}, {.9f, .6f, .1f}},
-      {{-.5f, -.5f, .5f}, {.9f, .6f, .1f}},
-      
-      {{.5f, -.5f, -.5f}, {.9f, .6f, .1f}},
-      
-
-      // bottom face (red)
-      {{-.5f, .5f, -.5f}, {.8f, .1f, .1f}},
-      {{.5f, .5f, .5f}, {.8f, .1f, .1f}},
-      {{-.5f, .5f, .5f}, {.8f, .1f, .1f}},
-      
-      {{.5f, .5f, -.5f}, {.8f, .1f, .1f}},
-      
-
-      // nose face (blue)
-      {{-.5f, -.5f, 0.5f}, {.1f, .1f, .8f}},
-      {{.5f, .5f, 0.5f}, {.1f, .1f, .8f}},
-      {{-.5f, .5f, 0.5f}, {.1f, .1f, .8f}},
-      
-      {{.5f, -.5f, 0.5f}, {.1f, .1f, .8f}},
-      
-
-      // tail face (green)
-      {{-.5f, -.5f, -0.5f}, {.1f, .8f, .1f}},
-      {{.5f, .5f, -0.5f}, {.1f, .8f, .1f}},
-      {{-.5f, .5f, -0.5f}, {.1f, .8f, .1f}},
-      
-      {{.5f, -.5f, -0.5f}, {.1f, .8f, .1f}},
-      
-  };
-
-  for (auto& v : modelBuilder.vertices) {
-    v.position += offset;
-  }
-  modelBuilder.indices = {0,  1,  2,  0,  3,  1,  4,  5,  6,  4,  7,  5,  8,  9,  10, 8,  11, 9,
-                          12, 13, 14, 12, 15, 13, 16, 17, 18, 16, 19, 17, 20, 21, 22, 20, 23, 21};
-
-  return std::make_unique<VulkanModel>(device, modelBuilder);
-}
 
 void VulkanApp::loadGameObjects() {
-  std::shared_ptr<VulkanModel> vulkanModel = createCubeModel(device, {.0f, .0f, .0f});
-  auto cube = GameObject::createGameObject();
-  cube.model = vulkanModel;
-  cube.transform.translation = {.0f, .0f, 4.5f};
-  cube.transform.scale = {.5f, .5f, .5f};
-  gameObjects.push_back(std::move(cube));
+  std::shared_ptr<VulkanModel> vulkanModel = VulkanModel::createModelFromFile(device, "models/tree.obj");
+  auto gameObj = GameObject::createGameObject();
+  gameObj.model = vulkanModel;
+  gameObj.transform.translation = {.0f, .0f, 4.5f};
+  gameObj.transform.scale = {.1f, .1f, .1f};
+  gameObjects.push_back(std::move(gameObj));
 
-      
-//   auto model = std::make_shared<VulkanModel>(device, vertices);
-
-//   auto triangle = GameObject::createGameObject();
-//   triangle.model = model;
-//   triangle.color = {.1f, .8f, .1f};
-//   triangle.transform2d.translation.x = .2f;
-//   triangle.transform2d.scale = {2.f, .5f};
-//   triangle.transform2d.rotation = .25f * glm::two_pi<float>();
-
-//   gameObjects.push_back(std::move(triangle));
 }
 } // namespace rtg
