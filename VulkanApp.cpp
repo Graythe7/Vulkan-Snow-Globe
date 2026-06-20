@@ -57,14 +57,12 @@ void VulkanApp::run() {
     vkDeviceWaitIdle(device.getDevice());
 }
 
-
-
 void VulkanApp::loadGameObjects() {
   std::shared_ptr<VulkanModel> vulkanModel = VulkanModel::createModelFromFile(device, "models/tree.obj");
   auto gameObj = GameObject::createGameObject();
   gameObj.model = vulkanModel;
   gameObj.transform.translation = {.0f, .0f, 4.5f};
-  gameObj.transform.scale = {.1f, .1f, .1f};
+  gameObj.transform.scale = {.05f, .05f, .05f};
   gameObjects.push_back(std::move(gameObj));
 
 }
