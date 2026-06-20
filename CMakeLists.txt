@@ -35,7 +35,10 @@ find_package(Vulkan REQUIRED)
 
 # --- 3. Define the Executable ---
 add_executable(
-    VulkanApp main.cpp 
+    VulkanApp 
+    main.cpp 
+    "VulkanApp.hpp"
+    "VulkanApp.cpp"
     "VulkanWindow.hpp" 
     "VulkanWindow.cpp" 
     "VulkanDevice.hpp" 
@@ -44,6 +47,8 @@ add_executable(
     "VulkanSwapchain.cpp"
     "VulkanRenderer.hpp"
     "VulkanRenderer.cpp"
+    "RenderSystem.hpp"
+    "RenderSystem.cpp"
     "VulkanPipeline.hpp" 
     "VulkanPipeline.cpp"    
     "VulkanModel.hpp"
@@ -52,10 +57,13 @@ add_executable(
     "ObjLoader.cpp"
     "Camera.hpp"
     "Camera.cpp"
+    "MovementController.hpp"
+    "MovementController.cpp"
     "GameObject.hpp"
-    "config/scene.txt"
-    "VulkanTexture.hpp"
-    "VulkanTexture.cpp")
+    #"config/scene.txt"
+    #"VulkanTexture.hpp"
+    #"VulkanTexture.cpp"
+    )
 
 # --- Automate Runtime Asset Synchronization (POST-BUILD) ---
 # This ensures that the 'config' directory is always copied to the build output directory after building the executable.
@@ -67,6 +75,7 @@ add_custom_command(TARGET VulkanApp POST_BUILD
         "${CMAKE_CURRENT_SOURCE_DIR}/models"
         "$<TARGET_FILE_DIR:VulkanApp>/models"
     COMMENT "Syncing runtime assets (config & models) to build output directory..."
+    
 )
 
 # --- 4. Link Libraries ---

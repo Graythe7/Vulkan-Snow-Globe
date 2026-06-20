@@ -1,44 +1,200 @@
 ```mermaid
 
 classDiagram
-    direction TB
-
-    %% 1. Core Engine App
-    class VulkanApp {
-        +run() void
+    class main {
+        +main() int
     }
 
-    %% 2. Window & Hardware Framework
-    class VulkanWindow
-    class VulkanDevice
-    class VulkanSwapchain
-    class VulkanRenderer
-    class VulkanPipeline
+   class VulkanApp {
+        +static constexpr int WIDTH = 800
+        +static constexpr int HEIGHT = 600
+        -window : VulkanWindow
+        -device : VulkanDevice
+        -vulkanRenderer : VulkanRenderer
+        -gameObjects : vector~GameObject~
+        +VulkanApp()
+        +~VulkanApp()
+        +run() void
+        -loadGameObjects() void
+    }
+    class VulkanRenderer {
+        -window : VulkanWindow&
+        -device : VulkanDevice&
+        -swapchain : unique_ptr~VulkanSwapchain~
+        -commandBuffers : vector~VkCommandBuffer~
+        -currentImageIndex : uint32_t
+        -currentFrameIndex : int
+        -isFrameStarted : bool
+        +VulkanRenderer(window: VulkanWindow&, device: VulkanDevice&)
+        +~VulkanRenderer()
+        +getSwapChainRenderPass() VkRenderPass
+        +isFrameInProgress() bool
+        +getCurrentCommandBuffer() VkCommandBuffer
+        +getFrameIndex() int
+        +beginFrame() VkCommandBuffer
+        +endFrame() void
+        +beginSwapChainRenderPass(commandBuffer: VkCommandBuffer) void
+        +endSwapChainRenderPass(commandBuffer: VkCommandBuffer) void
+        -createCommandBuffers() void
+        -freeCommandBuffers() void
+        -recreateSwapchain() void
+    }
 
-    %% 3. Scene Objects & Asset Management
-    class GameObject
-    class Camera
-    class VulkanModel
-    class ObjLoader
+    class Camera {
+        -projectionMatrix : glm::mat4
+        +setOrthographicProjection(left: float, right: float, top: float, bottom: float, near: float, far: float) void
+        +setPerspectiveProjection(fovy: float, aspect: float, near: float, far: float) void
+        +getProjection() const glm::mat4&
+    }
 
- %% Ownership Relationships
-    VulkanApp *-- VulkanWindow
-    VulkanApp *-- VulkanDevice
-    VulkanApp *-- VulkanSwapchain
-    VulkanApp *-- VulkanRenderer
-    VulkanApp *-- VulkanPipeline
-    VulkanApp o-- GameObject
-    VulkanApp *-- Camera
+    class MovementController {
+        +keys : KeyMappings
+        +moveSpeed : float
+        +lookSpeed : float
+        +moveInPlaneXZ(window: GLFWwindow*, dt: float, gameObject: GameObject&) void
+    }
 
-%% Hardware & Pipeline Dependencies
-    VulkanSwapchain --> VulkanDevice : Created from / Recreated on
-    VulkanPipeline --> VulkanDevice : Creates Graphics Pipeline On
-    VulkanRenderer --> VulkanDevice : Submits Command Buffers To
-    VulkanRenderer --> VulkanSwapchain : Acquires / Outputs Images To
-    VulkanRenderer --> VulkanPipeline : Binds Graphics Pipeline State
+    class RenderSystem {
+        -device : VulkanDevice&
+        -pipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        +RenderSystem(device: VulkanDevice&, renderPass: VkRenderPass)
+        +~RenderSystem()
+        +renderGameObjects(commandBuffer: VkCommandBuffer, gameObjects: vector~GameObject~&) void
+        -createPipelineLayout() void
+        -createPipeline(renderPass: VkRenderPass) void
+    }
 
-    %% Asset Loading & Scene Management
-    VulkanModel --> VulkanDevice : Allocates Memory Buffers On
-    GameObject --> VulkanModel : Holds Reference to Mesh
-    ObjLoader ..> VulkanModel : Parses files to construct
-    VulkanApp ..> ObjLoader : Triggers Asset Loads
+    class VulkanWindow {
+        -width : int
+        -height : int
+        -window : GLFWwindow*
+        +shouldClose() bool
+    }
+
+    class VulkanDevice {
+        +enableValidationLayers : bool
+        -instance : VkInstance
+        -device : VkDevice
+        -surface : VkSurfaceKHR
+        -window : VulkanWindow&
+        +VulkanDevice(window: VulkanWindow&)
+        +getDevice() VkDevice
+        +getSurface() VkSurfaceKHR
+        -createInstance() void
+        -createSurface() void
+    }
+
+    class VulkanSwapchain {
+        +static constexpr int MAX_FRAMES_IN_FLIGHT = 2
+        -device : VulkanDevice&
+        -swapChain : VkSwapchainKHR
+        -renderPass : VkRenderPass
+        -swapChainFramebuffers : vector~VkFramebuffer~
+        -swapChainImages : vector~VkImage~
+        -swapChainImageViews : vector~VkImageView~
+        +VulkanSwapchain(deviceRef: VulkanDevice&, windowExtent: VkExtent2D)
+        +getFrameBuffer(index: int) VkFramebuffer
+        +getRenderPass() VkRenderPass
+        +acquireNextImage(imageIndex: uint32_t*) VkResult
+        +submitCommandBuffers(buffers: const VkCommandBuffer*, imageIndex: uint32_t*) VkResult
+    }
+
+    class VulkanPipeline {
+        -device : VulkanDevice&
+        +VulkanPipeline(vertFilepath: string, fragFilepath: string)
+        -graphicsPipeline : VkPipeline
+        -vertShaderModule : VkShaderModule
+        -fragShaderModule : VkShaderModule
+        +VulkanPipeline(device: VulkanDevice&, vert: string, frag: string, config: PipelineConfigInfo)
+        +~VulkanPipeline()
+        +static defaultPipelineConfigInfo(width: uint32_t, height: uint32_t) PipelineConfigInfo
+        -readFile(filepath: string) std::vector~char~
+        -createGraphicsPipeline(vertFilepath: string, fragFilepath: string) void
+        +bind(commandBuffer: VkCommandBuffer) void
+    }
+
+    class VulkanModel {
+        -device : VulkanDevice&
+        -vertexBuffer : VkBuffer
+        -vertexBufferMemory : VkDeviceMemory
+        -vertexCount : uint32_t
+        +VulkanModel(device: VulkanDevice&, vertices: const vector~Vertex~&)
+        +bind(commandBuffer: VkCommandBuffer) void
+        +draw(commandBuffer: VkCommandBuffer) void
+    }
+
+    class Builder {
+        +vertices : vector~Vertex~
+        +indices : vector~uint32_t~
+        +loadModel(filepath: string) void
+    }
+
+    class ObjLoader {
+        +static loadModel(filepath: string, outData: ObjModelData&, outError: string&) bool
+    }
+
+    class ObjModelData {
+        +vertices : vector~Vertex~
+        +indices : vector~uint32_t~
+    }
+
+    class Vertex {
+        +position : glm::vec3
+        +color : glm::vec3
+        +static getBindingDescriptions() vector~VkVertexInputBindingDescription~
+        +static getAttributeDescriptions() vector~VkVertexInputAttributeDescription~
+    }
+
+    class GameObject {
+        +model : shared_ptr~VulkanModel~
+        +color : glm::vec3
+        +transform : TransformComponent
+        -id : id_t
+        +static createGameObject() GameObject
+        +getId() id_t
+    }
+
+    class TransformComponent {
+        +translation : glm::vec3
+        +scale : glm::vec3
+        +rotation : glm::vec3
+        +mat4() glm::mat4
+    }
+
+    main ..> VulkanApp : instantiates & runs
+    VulkanApp *-- VulkanWindow : contains (Composition)
+    VulkanApp *-- VulkanDevice : contains (Composition)
+    VulkanApp *-- VulkanRenderer : contains
+    VulkanApp *-- GameObject : aggregates (vector)
+
+    VulkanApp ..> Camera : creates on stack & calculates projection
+    VulkanApp ..> MovementController : creates on stack
+    VulkanApp ..> GameObject : creates viewerObject instance on stack
+    VulkanApp ..> RenderSystem : instantiates inside loop execution scope
+
+    MovementController ..> GameObject : mutates transform (Dependency)
+
+    GameObject *-- TransformComponent : contains
+    GameObject --> VulkanModel : references shared geometry
+    VulkanModel *-- Vertex : Nested Struct
+
+    RenderSystem ..> Camera : reads projection matrix (Dependency)
+    RenderSystem ..> GameObject : processes and draws (Dependency)
+    RenderSystem *-- VulkanPipeline : contains (unique_ptr)
+
+    VulkanRenderer ..> VulkanDevice : references
+    VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
+
+    VulkanModel --> VulkanDevice : references
+    VulkanModel *-- Builder : Nested Struct/Helper
+    VulkanModel ..> Builder : constructed via
+    Builder ..> ObjLoader : calls for asset processing
+    ObjLoader ..> ObjModelData : populates structural outputs
+
+    VulkanPipeline ..> Vertex : queries matrix layout descriptions
+
+    VulkanDevice --> VulkanWindow : references (Dependency)
+    VulkanSwapchain --> VulkanDevice : references (Dependency)
+    VulkanPipeline --> VulkanDevice : references (Dependency)
+    VulkanModel --> VulkanDevice : references (Dependency)

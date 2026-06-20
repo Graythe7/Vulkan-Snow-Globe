@@ -1,45 +1,47 @@
 #pragma once
 
-//***********************************
-// VulkanModel.hpp
-// A class to represent a 3D model in Vulkan
-// Contains vertex data and manages Vulkan buffers for rendering
-// Binds and draws itself using provided command buffers
-//***********************************
-
 #include "VulkanDevice.hpp"
 
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include <glm/glm.hpp>
 
+#include <memory>
 #include <vector>
 
+namespace rtg {
 class VulkanModel {
 public:
     struct Vertex {
-        glm::vec3 position;
-        glm::vec3 color;
-        glm::vec3 normal;
-        glm::vec2 uv;
-
-        // Custom Equality Operator to resolve key collisions in std::unordered_map
-        bool operator==(const Vertex& other) const {
-            return position == other.position &&
-                color == other.color &&
-                normal == other.normal &&
-                uv == other.uv;
-        }
+        glm::vec3 position{};
+        glm::vec3 color{};
+        glm::vec3 normal{};
+        glm::vec2 uv{};
 
         static std::vector<VkVertexInputBindingDescription> getBindingDescriptions();
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
+
+        bool operator==(const Vertex &other) const {
+            return position == other.position && color == other.color && normal == other.normal &&
+                uv == other.uv;
+        }
     };
 
-    VulkanModel(VulkanDevice& device, const std::vector<Vertex>& vertices, const std::vector<uint32_t>& indices);
+    struct Builder {
+        std::vector<Vertex> vertices{};
+        std::vector<uint32_t> indices{};
+
+        void loadModel(const std::string &filepath);
+    };
+
+    VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder);
     ~VulkanModel();
 
     VulkanModel(const VulkanModel&) = delete;
     VulkanModel& operator=(const VulkanModel&) = delete;
+
+    static std::unique_ptr<VulkanModel> createModelFromFile(
+    VulkanDevice &device, const std::string &filepath);
 
     // Binds the model's vertex and index buffers to the provided command buffer
     void bind(VkCommandBuffer commandBuffer);
@@ -47,7 +49,7 @@ public:
 
 private:
     void createVertexBuffers(const std::vector<Vertex>& vertices);
-    void createIndexBuffers(const std::vector<uint32_t>& indices); 
+    void createIndexBuffers(const std::vector<uint32_t> &indices);
 
     VulkanDevice& device;
 
@@ -57,8 +59,10 @@ private:
     uint32_t vertexCount;
 
     // Index Buffer Handles
+    bool hasIndexBuffer = false;
     VkBuffer indexBuffer;
     VkDeviceMemory indexBufferMemory;
     uint32_t indexCount;
-    bool hasIndexBuffer{ false }; // High cohesive flag to safely allow unindexed models if needed
 };
+
+} // namespace rtg

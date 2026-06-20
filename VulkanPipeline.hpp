@@ -7,23 +7,22 @@
 //***********************************
 
 #include "VulkanDevice.hpp"
+#include "VulkanModel.hpp"
 
 #include <string>
 #include <vector>
 
-// Used to decouple the pipeline setup from the swapchain and easily configure different pipelines.
+namespace rtg {
 struct PipelineConfigInfo {
-    VkPipelineViewportStateCreateInfo viewportInfo{};
-    VkPipelineInputAssemblyStateCreateInfo inputAssemblyInfo{};
-    VkPipelineRasterizationStateCreateInfo rasterizationInfo{};
-    VkPipelineMultisampleStateCreateInfo multisampleInfo{};
-    VkPipelineColorBlendAttachmentState colorBlendAttachment{};
-    VkPipelineColorBlendStateCreateInfo colorBlendInfo{};
-    VkPipelineDepthStencilStateCreateInfo depthStencilInfo{};
-    
+    VkPipelineViewportStateCreateInfo viewportInfo;
+    VkPipelineInputAssemblyStateCreateInfo inputAssemblyInfo;
+    VkPipelineRasterizationStateCreateInfo rasterizationInfo;
+    VkPipelineMultisampleStateCreateInfo multisampleInfo;
+    VkPipelineColorBlendAttachmentState colorBlendAttachment;
+    VkPipelineColorBlendStateCreateInfo colorBlendInfo;
+    VkPipelineDepthStencilStateCreateInfo depthStencilInfo;
     std::vector<VkDynamicState> dynamicStateEnables;
-    VkPipelineDynamicStateCreateInfo dynamicStateInfo{};
-    
+    VkPipelineDynamicStateCreateInfo dynamicStateInfo;
     VkPipelineLayout pipelineLayout = nullptr;
     VkRenderPass renderPass = nullptr;
     uint32_t subpass = 0;
@@ -35,7 +34,8 @@ public:
         VulkanDevice& device,
         const std::string& vertFilepath,
         const std::string& fragFilepath,
-        const PipelineConfigInfo& configInfo);
+        const PipelineConfigInfo& configInfo
+        );
     
     ~VulkanPipeline();
 
@@ -46,12 +46,15 @@ public:
     // Binds the pipeline for use in a command buffer
     void bind(VkCommandBuffer commandBuffer);
 
-    // Static helper function to pre-populate common pipeline configurations
     static void defaultPipelineConfigInfo(PipelineConfigInfo& configInfo);
 
 private:
     static std::vector<char> readFile(const std::string& filepath);
-    void createGraphicsPipeline(const std::string& vertFilepath, const std::string& fragFilepath, const PipelineConfigInfo& configInfo);
+    void createGraphicsPipeline(
+        const std::string& vertFilepath, 
+        const std::string& fragFilepath, 
+        const PipelineConfigInfo& configInfo);
+
     void createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule);
 
     VulkanDevice& device;
@@ -59,3 +62,4 @@ private:
     VkShaderModule vertShaderModule;
     VkShaderModule fragShaderModule;
 };
+} // namespace rtg
