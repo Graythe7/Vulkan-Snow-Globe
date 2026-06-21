@@ -58,12 +58,26 @@ void VulkanApp::run() {
 }
 
 void VulkanApp::loadGameObjects() {
-  std::shared_ptr<VulkanModel> vulkanModel = VulkanModel::createModelFromFile(device, "models/tree.obj");
-  auto gameObj = GameObject::createGameObject();
-  gameObj.model = vulkanModel;
-  gameObj.transform.translation = {.0f, .0f, 4.5f};
-  gameObj.transform.scale = {.05f, .05f, .05f};
-  gameObjects.push_back(std::move(gameObj));
+  std::shared_ptr<VulkanModel> vulkanModel = 
+    VulkanModel::createModelFromFile(device, "models/tree.obj");
+  auto tree = GameObject::createGameObject();
+  tree.model = vulkanModel;
+  tree.transform.translation = {.2f, .0f, 4.5f};
+  tree.transform.scale = {.05f, .05f, .05f};
+  gameObjects.push_back(std::move(tree));
 
+  vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
+  auto coloredCube = GameObject::createGameObject();
+  coloredCube.model = vulkanModel;
+  coloredCube.transform.translation = {1.5f, 0.7f, 4.5f};
+  coloredCube.transform.scale = {.1f, .1f, .1f};
+  gameObjects.push_back(std::move(coloredCube));
+
+  vulkanModel = VulkanModel::createModelFromFile(device, "models/ground.obj");
+  auto ground = GameObject::createGameObject();
+  ground.model = vulkanModel;
+  ground.transform.translation = {.0f, .0f, 0.0f};
+  ground.transform.scale = {.1f, .1f, .1f};
+  gameObjects.push_back(std::move(ground));
 }
 } // namespace rtg

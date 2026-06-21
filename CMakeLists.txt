@@ -60,6 +60,7 @@ add_executable(
     "MovementController.hpp"
     "MovementController.cpp"
     "GameObject.hpp"
+    "GameObject.cpp"
     #"config/scene.txt"
     #"VulkanTexture.hpp"
     #"VulkanTexture.cpp"
