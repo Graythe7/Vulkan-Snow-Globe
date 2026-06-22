@@ -64,6 +64,8 @@ add_executable(
     "Buffer.hpp"
     "Buffer.cpp"
     "FrameInfo.hpp"
+    "Descriptors.hpp"
+    "Descriptors.cpp"
     #"config/scene.txt"
     #"VulkanTexture.hpp"
     #"VulkanTexture.cpp"

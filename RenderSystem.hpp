@@ -12,7 +12,7 @@
 namespace rtg {
 class RenderSystem{
 public:
-    RenderSystem(VulkanDevice &device, VkRenderPass renderPass);
+    RenderSystem(VulkanDevice &device, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);
     ~RenderSystem();
 
     RenderSystem(const RenderSystem &) = delete;
@@ -21,11 +21,10 @@ public:
     void renderGameObjects(FrameInfo &frameInfo, std::vector<GameObject> &gameObjects);
 
 private:
-    void createPipelineLayout();
+    void createPipelineLayout(VkDescriptorSetLayout globalSetLayout);
     void createPipeline(VkRenderPass renderPass);
 
     VulkanDevice &device;
-
     std::unique_ptr<VulkanPipeline> pipeline;
     VkPipelineLayout pipelineLayout;
 };

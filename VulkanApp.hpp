@@ -1,10 +1,8 @@
 #pragma once
 
+#include "Descriptors.hpp"
 #include "VulkanDevice.hpp"
-//#include "VulkanModel.hpp"
 #include "GameObject.hpp"
-// #include "VulkanPipeline.hpp"
-// #include "VulkanSwapchain.hpp"
 #include "VulkanRenderer.hpp"
 #include "VulkanWindow.hpp"
 
@@ -32,6 +30,9 @@ class VulkanApp {
     VulkanDevice device{window};
 
     VulkanRenderer vulkanRenderer{window, device};
+
+    // order of declarations matters
+    std::unique_ptr<DescriptorPool> globalPool{};
     std::vector<GameObject> gameObjects;
 };
 } // namespace rtg

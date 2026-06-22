@@ -11,6 +11,7 @@ classDiagram
         -window : VulkanWindow
         -device : VulkanDevice
         -vulkanRenderer : VulkanRenderer
+        -globalPool : unique_ptr~DescriptorPool~
         -gameObjects : vector~GameObject~
         +VulkanApp()
         +~VulkanApp()
@@ -58,7 +59,7 @@ classDiagram
         -device : VulkanDevice&
         -pipeline : unique_ptr~VulkanPipeline~
         -pipelineLayout : VkPipelineLayout
-        +RenderSystem(device: VulkanDevice&, renderPass: VkRenderPass)
+        +RenderSystem(device: VulkanDevice&, renderPass: VkRenderPass, globalSetLayout: VkDescriptorSetLayout)
         +~RenderSystem()
         +renderGameObjects(frameInfo: FrameInfo&, gameObjects: vector~GameObject~&) void
         -createPipelineLayout() void
@@ -186,11 +187,37 @@ classDiagram
         +frameTime : float
         +commandBuffer : VkCommandBuffer
         +camera : Camera&
+        +globalDescriptorSet : VkDescriptorSet
     }
 
     class GlobalUbo {
         +projectionView : glm::mat4
         +lightDirection : glm::vec3
+    }
+
+    class DescriptorSetLayout {
+        -device : VulkanDevice&
+        -descriptorSetLayout : VkDescriptorSetLayout
+        +getDescriptorSetLayout() VkDescriptorSetLayout
+    }
+
+    class DescriptorPool {
+        -device : VulkanDevice&
+        -descriptorPool : VkDescriptorPool
+        +allocateDescriptor(layout: VkDescriptorSetLayout, descriptor: VkDescriptorSet&) bool
+        +freeDescriptors(descriptors: vector~VkDescriptorSet~&) void
+        +resetPool() void
+    }
+
+    class DescriptorWriter {
+        -setLayout : DescriptorSetLayout&
+        -pool : DescriptorPool&
+        -writes : vector~VkWriteDescriptorSet~
+        +DescriptorWriter(setLayout: DescriptorSetLayout&, pool: DescriptorPool&)
+        +writeBuffer(binding: uint32_t, bufferInfo: VkDescriptorBufferInfo*) DescriptorWriter&
+        +writeImage(binding: uint32_t, imageInfo: VkDescriptorImageInfo*) DescriptorWriter&
+        +build(set: VkDescriptorSet&) bool
+        +overwrite(set: VkDescriptorSet&) void
     }
 
     main ..> VulkanApp : instantiates & runs
@@ -207,6 +234,9 @@ classDiagram
     VulkanApp *-- Buffer : allocates globalUboBuffer (Uniform Buffer Layer)
     VulkanApp ..> FrameInfo : constructs packet on stack per iteration
     VulkanApp ..> GlobalUbo : structures CPU frame memory
+    VulkanApp *-- DescriptorPool : owns context resources (unique_ptr)
+    VulkanApp ..> DescriptorSetLayout : defines layout topologies using Builder
+    VulkanApp ..> DescriptorWriter : handles variable data registration sequences
 
     MovementController ..> GameObject : mutates transform (Dependency)
 
@@ -218,6 +248,7 @@ classDiagram
     RenderSystem ..> GameObject : processes and draws (Dependency)
     RenderSystem *-- VulkanPipeline : contains (unique_ptr)
     RenderSystem ..> FrameInfo : consumes transformation pipelines (Dependency)
+    RenderSystem ..> DescriptorSetLayout : pipeline layout definitions (Dependency)
 
     VulkanRenderer ..> VulkanDevice : references
     VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
@@ -237,3 +268,8 @@ classDiagram
     VulkanModel --> VulkanDevice : references (Dependency)
 
     Buffer --> VulkanDevice : targets memory pages
+
+    DescriptorWriter --> DescriptorSetLayout : references rules
+    DescriptorWriter --> DescriptorPool : targets allocations
+    DescriptorSetLayout --> VulkanDevice : references
+    DescriptorPool --> VulkanDevice : references
