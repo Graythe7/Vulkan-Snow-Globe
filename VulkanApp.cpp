@@ -19,7 +19,9 @@ namespace rtg{
 
 struct GlobalUbo {
   glm::mat4 projectionView{1.f};
-  glm::vec3 lightDirection = glm::normalize(glm::vec3{1.f, -3.f, -1.f});
+  glm::vec4 ambientLightColor{1.f, 1.f, 1.f, .02f};  // w is intensity
+  glm::vec3 lightPosition{-1.f};
+  alignas(16) glm::vec4 lightColor{1.f};  // w is light intensity
 };
 
 VulkanApp::VulkanApp() {
@@ -67,6 +69,7 @@ void VulkanApp::run() {
     Camera camera{};
 
     auto viewerObject = GameObject::createGameObject();
+    viewerObject.transform.translation.z = -2.5f;
     MovementController cameraController{};
 
     auto currentTime = std::chrono::high_resolution_clock::now();
@@ -83,7 +86,7 @@ void VulkanApp::run() {
         camera.setViewYXZ(viewerObject.transform.translation, viewerObject.transform.rotation);
 
         float aspect = vulkanRenderer.getAspectRatio();
-        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 10.f);
+        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 100.f);
 
         if (auto commandBuffer = vulkanRenderer.beginFrame()) {
           int frameIndex = vulkanRenderer.getFrameIndex();
@@ -116,21 +119,21 @@ void VulkanApp::loadGameObjects() {
     VulkanModel::createModelFromFile(device, "models/tree.obj");
   auto tree = GameObject::createGameObject();
   tree.model = vulkanModel;
-  tree.transform.translation = {.2f, .0f, 4.5f};
+  tree.transform.translation = {.2f, .0f, .0f};
   tree.transform.scale = {.05f, .05f, .05f};
   gameObjects.push_back(std::move(tree));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
   auto coloredCube = GameObject::createGameObject();
   coloredCube.model = vulkanModel;
-  coloredCube.transform.translation = {1.5f, 0.7f, 4.5f};
+  coloredCube.transform.translation = {1.5f, 0.7f, .0f};
   coloredCube.transform.scale = {.1f, .1f, .1f};
   gameObjects.push_back(std::move(coloredCube));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/ground.obj");
   auto ground = GameObject::createGameObject();
   ground.model = vulkanModel;
-  ground.transform.translation = {.0f, .0f, 4.5f};
+  ground.transform.translation = {.0f, .0f, .0f};
   ground.transform.scale = {.025f, .025f, .025f};
   gameObjects.push_back(std::move(ground));
 }
