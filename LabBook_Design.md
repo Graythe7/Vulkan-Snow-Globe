@@ -60,7 +60,7 @@ classDiagram
         -pipelineLayout : VkPipelineLayout
         +RenderSystem(device: VulkanDevice&, renderPass: VkRenderPass)
         +~RenderSystem()
-        +renderGameObjects(commandBuffer: VkCommandBuffer, gameObjects: vector~GameObject~&) void
+        +renderGameObjects(frameInfo: FrameInfo&, gameObjects: vector~GameObject~&) void
         -createPipelineLayout() void
         -createPipeline(renderPass: VkRenderPass) void
     }
@@ -116,10 +116,13 @@ classDiagram
 
     class VulkanModel {
         -device : VulkanDevice&
-        -vertexBuffer : VkBuffer
-        -vertexBufferMemory : VkDeviceMemory
+        -vertexBuffer : unique_ptr~Buffer~
+        -indexBuffer : unique_ptr~Buffer~
         -vertexCount : uint32_t
+        -indexCount : uint32_t
+        -hasIndexBuffer : bool
         +VulkanModel(device: VulkanDevice&, vertices: const vector~Vertex~&)
+        +static createModelFromFile(device: VulkanDevice&, filepath: string) unique_ptr~VulkanModel~
         +bind(commandBuffer: VkCommandBuffer) void
         +draw(commandBuffer: VkCommandBuffer) void
     }
@@ -162,16 +165,48 @@ classDiagram
         +mat4() glm::mat4
     }
 
+    class Buffer {
+        -device : VulkanDevice&
+        -mapped : void*
+        -buffer : VkBuffer
+        -memory : VkDeviceMemory
+        -bufferSize : VkDeviceSize
+        -instanceCount : uint32_t
+        -instanceSize : VkDeviceSize
+        +Buffer(device: VulkanDevice&, instanceSize: VkDeviceSize, count: uint32_t, usage: VkBufferUsageFlags, properties: VkMemoryPropertyFlags, alignment: VkDeviceSize)
+        +map(size: VkDeviceSize, offset: VkDeviceSize) VkResult
+        +unmap() void
+        +writeToIndex(data: void*, index: int) void
+        +flushIndex(index: int) VkResult
+        +getBuffer() const VkBuffer
+    }
+
+    class FrameInfo {
+        +frameIndex : int
+        +frameTime : float
+        +commandBuffer : VkCommandBuffer
+        +camera : Camera&
+    }
+
+    class GlobalUbo {
+        +projectionView : glm::mat4
+        +lightDirection : glm::vec3
+    }
+
     main ..> VulkanApp : instantiates & runs
     VulkanApp *-- VulkanWindow : contains (Composition)
     VulkanApp *-- VulkanDevice : contains (Composition)
     VulkanApp *-- VulkanRenderer : contains
-    VulkanApp *-- GameObject : aggregates (vector)
+    VulkanApp *-- GameObject : aggregates asset list (vector)
 
     VulkanApp ..> Camera : creates on stack & calculates projection
     VulkanApp ..> MovementController : creates on stack
     VulkanApp ..> GameObject : creates viewerObject instance on stack
     VulkanApp ..> RenderSystem : instantiates inside loop execution scope
+
+    VulkanApp *-- Buffer : allocates globalUboBuffer (Uniform Buffer Layer)
+    VulkanApp ..> FrameInfo : constructs packet on stack per iteration
+    VulkanApp ..> GlobalUbo : structures CPU frame memory
 
     MovementController ..> GameObject : mutates transform (Dependency)
 
@@ -182,6 +217,7 @@ classDiagram
     RenderSystem ..> Camera : reads projection matrix (Dependency)
     RenderSystem ..> GameObject : processes and draws (Dependency)
     RenderSystem *-- VulkanPipeline : contains (unique_ptr)
+    RenderSystem ..> FrameInfo : consumes transformation pipelines (Dependency)
 
     VulkanRenderer ..> VulkanDevice : references
     VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
@@ -189,6 +225,7 @@ classDiagram
     VulkanModel --> VulkanDevice : references
     VulkanModel *-- Builder : Nested Struct/Helper
     VulkanModel ..> Builder : constructed via
+    VulkanModel *-- Buffer : wraps vertexBuffer & indexBuffer (Composition)
     Builder ..> ObjLoader : calls for asset processing
     ObjLoader ..> ObjModelData : populates structural outputs
 
@@ -198,3 +235,5 @@ classDiagram
     VulkanSwapchain --> VulkanDevice : references (Dependency)
     VulkanPipeline --> VulkanDevice : references (Dependency)
     VulkanModel --> VulkanDevice : references (Dependency)
+
+    Buffer --> VulkanDevice : targets memory pages

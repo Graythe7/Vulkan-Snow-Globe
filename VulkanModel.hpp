@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Buffer.hpp"
 #include "VulkanDevice.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -54,14 +55,12 @@ private:
     VulkanDevice& device;
 
     // Vertex Buffer Handles
-    VkBuffer vertexBuffer;
-    VkDeviceMemory vertexBufferMemory;
+    std::unique_ptr<Buffer> vertexBuffer;
     uint32_t vertexCount;
 
     // Index Buffer Handles
     bool hasIndexBuffer = false;
-    VkBuffer indexBuffer;
-    VkDeviceMemory indexBufferMemory;
+    std::unique_ptr<Buffer> indexBuffer;
     uint32_t indexCount;
 };
 

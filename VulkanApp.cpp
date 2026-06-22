@@ -1,6 +1,7 @@
 #include "VulkanApp.hpp"
 
 #include "MovementController.hpp"
+#include "Buffer.hpp"
 #include "Camera.hpp"
 #include "RenderSystem.hpp"
 
@@ -16,6 +17,10 @@
 
 namespace rtg{
 
+struct GlobalUbo {
+  glm::mat4 projectionView{1.f};
+  glm::vec3 lightDirection = glm::normalize(glm::vec3{1.f, -3.f, -1.f});
+};
 
 VulkanApp::VulkanApp() {
   loadGameObjects();
@@ -24,6 +29,16 @@ VulkanApp::VulkanApp() {
 VulkanApp::~VulkanApp() {}
 
 void VulkanApp::run() {
+    Buffer globalUboBuffer{
+      device,
+      sizeof(GlobalUbo),
+      VulkanSwapchain::MAX_FRAMES_IN_FLIGHT,
+      VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT,
+      VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT,
+      device.properties.limits.minUniformBufferOffsetAlignment,
+    };
+    globalUboBuffer.map();
+
     RenderSystem renderSystem{device, vulkanRenderer.getSwapChainRenderPass()};
     Camera camera{};
 
@@ -47,10 +62,21 @@ void VulkanApp::run() {
         camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 10.f);
 
         if (auto commandBuffer = vulkanRenderer.beginFrame()) {
-        vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
-        renderSystem.renderGameObjects(commandBuffer, gameObjects, camera);
-        vulkanRenderer.endSwapChainRenderPass(commandBuffer);
-        vulkanRenderer.endFrame();
+        //vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
+          int frameIndex = vulkanRenderer.getFrameIndex();
+          FrameInfo frameInfo{frameIndex, frameTime, commandBuffer, camera};
+
+          // update
+          GlobalUbo ubo{};
+          ubo.projectionView = camera.getProjection() * camera.getView();
+          globalUboBuffer.writeToIndex(&ubo, frameIndex);
+          globalUboBuffer.flushIndex(frameIndex);
+
+          // render
+          vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
+          renderSystem.renderGameObjects(frameInfo, gameObjects);
+          vulkanRenderer.endSwapChainRenderPass(commandBuffer);
+          vulkanRenderer.endFrame();
     }
     }
 
@@ -76,8 +102,8 @@ void VulkanApp::loadGameObjects() {
   vulkanModel = VulkanModel::createModelFromFile(device, "models/ground.obj");
   auto ground = GameObject::createGameObject();
   ground.model = vulkanModel;
-  ground.transform.translation = {.0f, .0f, 0.0f};
-  ground.transform.scale = {.1f, .1f, .1f};
+  ground.transform.translation = {.0f, .0f, 4.5f};
+  ground.transform.scale = {.025f, .025f, .025f};
   gameObjects.push_back(std::move(ground));
 }
 } // namespace rtg
