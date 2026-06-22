@@ -50,7 +50,7 @@ void VulkanApp::run() {
     //RenderSystem renderSystem{device, vulkanRenderer.getSwapChainRenderPass()};
     auto globalSetLayout =
       DescriptorSetLayout::Builder(device)
-          .addBinding(0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VK_SHADER_STAGE_VERTEX_BIT)
+          .addBinding(0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VK_SHADER_STAGE_ALL_GRAPHICS)
           .build();
 
       std::vector<VkDescriptorSet> globalDescriptorSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
@@ -95,7 +95,8 @@ void VulkanApp::run() {
             frameTime,
             commandBuffer,
             camera,
-            globalDescriptorSets[frameIndex]};
+            globalDescriptorSets[frameIndex],
+            gameObjects};
 
           // update
           GlobalUbo ubo{};
@@ -105,7 +106,7 @@ void VulkanApp::run() {
 
           // render
           vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
-          renderSystem.renderGameObjects(frameInfo, gameObjects);
+          renderSystem.renderGameObjects(frameInfo);
           vulkanRenderer.endSwapChainRenderPass(commandBuffer);
           vulkanRenderer.endFrame();
     }
@@ -121,20 +122,20 @@ void VulkanApp::loadGameObjects() {
   tree.model = vulkanModel;
   tree.transform.translation = {.2f, .0f, .0f};
   tree.transform.scale = {.05f, .05f, .05f};
-  gameObjects.push_back(std::move(tree));
+  gameObjects.emplace(tree.getId(), std::move(tree));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
   auto coloredCube = GameObject::createGameObject();
   coloredCube.model = vulkanModel;
   coloredCube.transform.translation = {1.5f, 0.7f, .0f};
   coloredCube.transform.scale = {.1f, .1f, .1f};
-  gameObjects.push_back(std::move(coloredCube));
+  gameObjects.emplace(coloredCube.getId(), std::move(coloredCube));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/ground.obj");
   auto ground = GameObject::createGameObject();
   ground.model = vulkanModel;
   ground.transform.translation = {.0f, .0f, .0f};
   ground.transform.scale = {.025f, .025f, .025f};
-  gameObjects.push_back(std::move(ground));
+  gameObjects.emplace(ground.getId(), std::move(ground));
 }
 } // namespace rtg

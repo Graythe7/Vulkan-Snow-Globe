@@ -11,7 +11,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 #include <memory>
-// #include <string>
+#include <unordered_map>
 
 namespace rtg {
 
@@ -26,6 +26,7 @@ struct TransformComponent {
 class GameObject {
 public:
     using id_t = unsigned int;
+    using Map = std::unordered_map<id_t, GameObject>;
 
     static GameObject createGameObject() {
         static id_t currentId = 0;

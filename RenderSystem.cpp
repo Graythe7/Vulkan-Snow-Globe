@@ -64,7 +64,7 @@ void RenderSystem::createPipeline(VkRenderPass renderPass) {
 }
 
 void RenderSystem::renderGameObjects(
-        FrameInfo &frameInfo, std::vector<GameObject> &gameObjects) {
+        FrameInfo &frameInfo) {
     pipeline->bind(frameInfo.commandBuffer);
 
     //auto projectionView = frameInfo.camera.getProjection() * frameInfo.camera.getView();
@@ -78,24 +78,26 @@ void RenderSystem::renderGameObjects(
         0,
         nullptr);
 
-    for (auto& obj : gameObjects) {
-    // obj.transform.rotation.y = glm::mod(obj.transform.rotation.y + 0.01f, glm::two_pi<float>());
-    // obj.transform.rotation.x = glm::mod(obj.transform.rotation.x + 0.005f, glm::two_pi<float>());
+    for (auto& kv : frameInfo.gameObjects) {
+        auto& obj = kv.second;
+        if (obj.model == nullptr) continue;
+        // obj.transform.rotation.y = glm::mod(obj.transform.rotation.y + 0.01f, glm::two_pi<float>());
+        // obj.transform.rotation.x = glm::mod(obj.transform.rotation.x + 0.005f, glm::two_pi<float>());
 
-    SimplePushConstantData push{};
-    auto modelMatrix = obj.transform.mat4();
-    push.modelMatrix = modelMatrix;
-    push.normalMatrix = obj.transform.normalMatrix();
+        SimplePushConstantData push{};
+        auto modelMatrix = obj.transform.mat4();
+        push.modelMatrix = modelMatrix;
+        push.normalMatrix = obj.transform.normalMatrix();
 
-    vkCmdPushConstants(
+        vkCmdPushConstants(
         frameInfo.commandBuffer,
         pipelineLayout,
         VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
         0,
         sizeof(SimplePushConstantData),
         &push);
-    obj.model->bind(frameInfo.commandBuffer);
-    obj.model->draw(frameInfo.commandBuffer);
+        obj.model->bind(frameInfo.commandBuffer);
+        obj.model->draw(frameInfo.commandBuffer);
     }
 }
 } // namespace rtg
