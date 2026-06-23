@@ -1,1 +1,6 @@
 GameObject.cpp
+"C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp", line 56: error:
+          "m_usageFlags" has already been declared in the current scope
+      VkBufferUsageFlags m_usageFlags;
+                         ^
+

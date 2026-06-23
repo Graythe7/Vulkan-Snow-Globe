@@ -270,16 +270,6 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'VulkanDevice' allowing conversion should be made explicit
-<l>37
-<k>5
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
 <c>OPT-33
 <b>Returned value from function 'getSwapChainSupport' is passed by value
 <l>55

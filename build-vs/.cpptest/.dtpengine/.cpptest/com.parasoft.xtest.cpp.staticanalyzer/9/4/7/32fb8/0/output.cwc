@@ -9,16 +9,6 @@
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\PointLightSystem.cpp
-<c>EXCEPT-01
-<b>Destructor '~PointLightSystem' should not call function 'getDevice' that is not in try context
-<l>21
-<k>27
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
 <c>OPT-14
 <b>The parameter 'position' of function 'setViewDirection' is passed by value
@@ -224,16 +214,6 @@
 <b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
 <l>30
 <k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'VulkanDevice' allowing conversion should be made explicit
-<l>37
-<k>5
 <s>false
 <N>
 <f>

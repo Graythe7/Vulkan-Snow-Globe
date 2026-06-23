@@ -25,8 +25,8 @@ Buffer::Buffer(
     VkMemoryPropertyFlags memoryPropertyFlags,
     VkDeviceSize minOffsetAlignment)
     : m_device{ device },
-    m_instanceSize{ instanceSize },
     m_instanceCount{ instanceCount },
+    m_instanceSize{ instanceSize },
     m_usageFlags{ usageFlags },
     m_memoryPropertyFlags{ memoryPropertyFlags } {
     m_alignmentSize = getAlignment(instanceSize, minOffsetAlignment);

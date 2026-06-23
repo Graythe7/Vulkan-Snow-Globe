@@ -159,26 +159,6 @@
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.cpp
-<c>CODSTA-45
-<b>The parameter 'device' hides a member variable declared in class 'VulkanModel'
-<l>12
-<k>40
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.cpp
-<c>CODSTA-45
-<b>The parameter 'device' hides a member variable declared in class 'VulkanModel'
-<l>21
-<k>19
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
 <c>OPT-13
 <b>Members 'indexBuffer' of class 'VulkanModel' are declared in suboptimal order for memory layout
@@ -374,16 +354,6 @@
 <b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
 <l>30
 <k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'VulkanDevice' allowing conversion should be made explicit
-<l>37
-<k>5
 <s>false
 <N>
 <f>

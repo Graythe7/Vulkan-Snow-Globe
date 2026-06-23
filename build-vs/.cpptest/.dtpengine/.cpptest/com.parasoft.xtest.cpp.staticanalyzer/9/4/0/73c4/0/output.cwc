@@ -71,49 +71,9 @@
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
 <c>CODSTA-45
-<b>The parameter 'width' hides a member variable declared in class 'VulkanWindow'
-<l>7
-<k>32
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
-<c>CODSTA-45
-<b>The parameter 'height' hides a member variable declared in class 'VulkanWindow'
-<l>7
-<k>43
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
-<c>CODSTA-45
 <b>The parameter 'window' hides a member variable declared in class 'VulkanWindow'
 <l>35
 <k>58
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
-<c>CODSTA-45
-<b>The parameter 'width' hides a member variable declared in class 'VulkanWindow'
-<l>35
-<k>70
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
-<c>CODSTA-45
-<b>The parameter 'height' hides a member variable declared in class 'VulkanWindow'
-<l>35
-<k>81
 <s>false
 <N>
 <f>

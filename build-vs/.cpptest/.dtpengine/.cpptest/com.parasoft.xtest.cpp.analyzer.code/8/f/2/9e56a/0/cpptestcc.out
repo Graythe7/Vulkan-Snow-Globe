@@ -1,1 +1,15 @@
 VulkanRenderer.cpp
+"C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanRenderer.cpp", line 14:
+          error: function
+          "rtg::VulkanRenderer::VulkanRenderer(rtg::VulkanWindow &,
+          rtg::VulkanDevice &)" has already been defined (previous definition
+          at line 8)
+      VulkanRenderer::VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam)
+                      ^
+
+Internal error: assertion failed: walk_entry_and_subtree: empty source sequence
+          entry (walk_entry.h, line 3826 in operator ())
+
+
+1 error and 1 catastrophic error detected in the compilation of "C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\.cpptest\.dtpengine\.cpptest\com.parasoft.xtest.cpp.analyzer.code\8\f\2\9e56a\0\tmp\ParaSoft.3992.18467\ParaSoft.3992.6334.cpp".
+Compilation aborted.

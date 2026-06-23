@@ -2,7 +2,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>STL-37-DOWNGRADED
 <b>The 'shaderStages' array should not be used
-<l>61
+<l>68
 <k>37
 <s>false
 <N>
@@ -12,8 +12,18 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>CODSTA-CPP-11
 <b>Use a C++-style cast instead of a C-style cast to the 'size_t' type
-<l>33
+<l>40
 <k>23
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'dev' as const
+<l>21
+<k>18
 <s>false
 <N>
 <f>
@@ -22,7 +32,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>OPT-33
 <b>Returned value from function 'readFile' is passed by value
-<l>25
+<l>32
 <k>35
 <s>false
 <N>
@@ -32,7 +42,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>CODSTA-CPP-53
 <b>Declare local variable 'vertCode' as const
-<l>55
+<l>62
 <k>10
 <s>false
 <N>
@@ -42,7 +52,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>CODSTA-CPP-53
 <b>Declare local variable 'fragCode' as const
-<l>56
+<l>63
 <k>10
 <s>false
 <N>
@@ -52,7 +62,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>OPT-24
 <b>Function 'bind' is not inlined
-<l>154
+<l>161
 <k>22
 <s>false
 <N>
@@ -62,7 +72,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>CODSTA-CPP-54
 <b>Member function 'bind' should be declared as const
-<l>154
+<l>161
 <k>22
 <s>false
 <N>
@@ -80,49 +90,9 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
-<c>CODSTA-45
-<b>The parameter 'device' hides a member variable declared in class 'VulkanPipeline'
-<l>11
-<k>19
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
-<c>EXCEPT-01
-<b>Destructor '~VulkanPipeline' should not call function 'getDevice' that is not in try context
-<l>20
-<k>27
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
-<c>EXCEPT-01
-<b>Destructor '~VulkanPipeline' should not call function 'getDevice' that is not in try context
-<l>21
-<k>27
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
-<c>EXCEPT-01
-<b>Destructor '~VulkanPipeline' should not call function 'getDevice' that is not in try context
-<l>22
-<k>23
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
 <c>OPT-24
 <b>Function 'bind' is not inlined
-<l>154
+<l>161
 <k>22
 <s>false
 <N>
@@ -234,16 +204,6 @@
 <b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
 <l>30
 <k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'VulkanDevice' allowing conversion should be made explicit
-<l>37
-<k>5
 <s>false
 <N>
 <f>

@@ -110,16 +110,6 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'Builder' allowing conversion should be made explicit
-<l>15
-<k>9
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
 <l>22
@@ -284,16 +274,6 @@
 <b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
 <l>30
 <k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'VulkanDevice' allowing conversion should be made explicit
-<l>37
-<k>5
 <s>false
 <N>
 <f>
@@ -694,16 +674,6 @@
 <b>Class 'VulkanSwapchain' should be final
 <l>21
 <k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
-<c>CODSTA-45
-<b>The parameter 'swapChain' hides a member variable declared in class 'VulkanSwapchain'
-<l>55
-<k>52
 <s>false
 <N>
 <f>
