@@ -20,14 +20,14 @@ public:
     VkResult map(VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
     void unmap() noexcept;
 
-    void writeToBuffer(void* data, VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
+    void writeToBuffer(const void* data, VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0) const;
     VkResult flush(VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
-    VkDescriptorBufferInfo descriptorInfo(VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
+    VkDescriptorBufferInfo descriptorInfo(VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0) const;
     VkResult invalidate(VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
 
-    void writeToIndex(void* data, int index);
+    void writeToIndex(const void* data, int index) const;
     VkResult flushIndex(int index);
-    VkDescriptorBufferInfo descriptorInfoForIndex(int index);
+    VkDescriptorBufferInfo descriptorInfoForIndex(int index) const;
     VkResult invalidateIndex(int index);
 
     VkBuffer getBuffer() const { return m_buffer; }

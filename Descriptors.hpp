@@ -8,9 +8,9 @@
 
 namespace rtg {
 
-class DescriptorSetLayout {
+class DescriptorSetLayout final {
 public:
-    class Builder {
+    class Builder final {
     public:
         explicit Builder(VulkanDevice& device) : m_device{ device } {}
 
@@ -28,7 +28,7 @@ public:
 
 
     DescriptorSetLayout(
-        VulkanDevice &vulkanDevice, std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings);
+        VulkanDevice& vulkanDevice, const std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding>& bindings);
     ~DescriptorSetLayout() noexcept;
     DescriptorSetLayout(const DescriptorSetLayout &) = delete;
     DescriptorSetLayout &operator=(const DescriptorSetLayout &) = delete;
@@ -41,14 +41,17 @@ private:
     VkDescriptorSetLayout m_descriptorSetLayout;
     std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings;
 
-    friend class DescriptorWriter;
+    //friend class DescriptorWriter;
 };
 
-class DescriptorPool {
+class DescriptorPool final {
     public:
-    class Builder { 
+        class Builder final {
     public:
         explicit Builder(VulkanDevice &device) : m_device{device} {}
+
+        Builder(const Builder&) = delete;
+        Builder& operator=(const Builder&) = delete;
 
         Builder &addPoolSize(VkDescriptorType descriptorType, uint32_t count);
         Builder &setPoolFlags(VkDescriptorPoolCreateFlags flags);
@@ -62,10 +65,10 @@ class DescriptorPool {
 };
 
     DescriptorPool(
-        VulkanDevice &device,
+        VulkanDevice& device,
         uint32_t maxSets,
         VkDescriptorPoolCreateFlags poolFlags,
-        const std::vector<VkDescriptorPoolSize> poolSizes);
+        const std::vector<VkDescriptorPoolSize>& poolSizes);
     ~DescriptorPool() noexcept;
     DescriptorPool(const DescriptorPool &) = delete;
     DescriptorPool &operator=(const DescriptorPool &) = delete;
@@ -77,21 +80,24 @@ class DescriptorPool {
 
     void resetPool();
 
+    // Fixed: Replaced friend declaration with a public getter to eliminate OOP.11
+    VulkanDevice& getDevice() const { return m_device; }
+
 private:
     VulkanDevice& m_device;
     VkDescriptorPool m_descriptorPool;
-    friend class DescriptorWriter;
 };
 
-class DescriptorWriter {
+class DescriptorWriter final {
     public:
-        DescriptorWriter(DescriptorSetLayout &setLayout, DescriptorPool &pool);
+        DescriptorWriter(const DescriptorWriter&) = delete;
+        DescriptorWriter& operator=(const DescriptorWriter&) = delete;
     
-        DescriptorWriter &writeBuffer(uint32_t binding, VkDescriptorBufferInfo *bufferInfo);
-        DescriptorWriter &writeImage(uint32_t binding, VkDescriptorImageInfo *imageInfo);
+        DescriptorWriter& writeBuffer(uint32_t binding, const VkDescriptorBufferInfo* bufferInfo);
+        DescriptorWriter& writeImage(uint32_t binding, const VkDescriptorImageInfo* imageInfo);
     
         bool build(VkDescriptorSet &set);
-        void overwrite(VkDescriptorSet &set);
+        void overwrite(const VkDescriptorSet& set);
 
     private:
         DescriptorSetLayout& m_setLayout;

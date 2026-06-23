@@ -1,0 +1,20 @@
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=jK3qgSVdyX0Wb1xybGhTq84usGvJMe
+StorageVersion: v1
+
+--jK3qgSVdyX0Wb1xybGhTq84usGvJMe
+
+<?xml version='1.0' encoding='UTF-8'?><ResultsList path="VulkanPortable/VulkanApp/Header Files/Camera.hpp"><VersionInfos><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="IExecutionViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="InsureViolation" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.scope" resultId="IScopeProjectInfo" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IMetricsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IDupCodeViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IFlowAnalysisViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="ICodingStandardsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationInfo" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationProjectInfo" ver="2"/></VersionInfos></ResultsList>
+--jK3qgSVdyX0Wb1xybGhTq84usGvJMe
+
+<?xml version='1.0' encoding='UTF-8'?><ResultInfo resultId="ICodingStandardsViolation" ownerId="com.parasoft.xtest.checkers.api.standards" violKeys="null"><StdViol msg="Class 'Camera' should be final" ln="8" sev="3" auth="965098" rule="CODSTA-MCPP-23" tool="c++test" cat="CODSTA-MCPP" lang="cpp" locType="sr" config="1" hash="-1890886435" locStartln="8" locStartPos="6" locEndLn="8" locEndPos="7" locFile="VulkanPortable/VulkanApp/Header Files/Camera.hpp"/></ResultInfo>
+--jK3qgSVdyX0Wb1xybGhTq84usGvJMe
+
+<?xml version='1.0' encoding='UTF-8'?><ResultInfo resultId="ICodingStandardsViolation" ownerId="com.parasoft.xtest.checkers.api.standards" violKeys="null"><StdViol msg="Class 'Camera' should be final" ln="8" sev="3" auth="965098" rule="CODSTA-MCPP-23" tool="c++test" cat="CODSTA-MCPP" lang="cpp" locType="sr" config="1" hash="-1890886435" locStartln="8" locStartPos="6" locEndLn="8" locEndPos="7" locFile="VulkanPortable/VulkanApp/Header Files/Camera.hpp"/></ResultInfo>
+--jK3qgSVdyX0Wb1xybGhTq84usGvJMe
+
+<?xml version='1.0' encoding='UTF-8'?><ResultInfo resultId="ICodingStandardsViolation" ownerId="com.parasoft.xtest.checkers.api.standards" violKeys="null"><StdViol msg="Class 'Camera' should be final" ln="8" sev="3" auth="965098" rule="CODSTA-MCPP-23" tool="c++test" cat="CODSTA-MCPP" lang="cpp" locType="sr" config="1" hash="657110965" locStartln="8" locStartPos="6" locEndLn="8" locEndPos="7" locFile="VulkanPortable/VulkanApp/Header Files/Camera.hpp"/></ResultInfo>
+--jK3qgSVdyX0Wb1xybGhTq84usGvJMe
+
+<?xml version='1.0' encoding='UTF-8'?><ResultInfo resultId="ICodingStandardsViolation" ownerId="com.parasoft.xtest.checkers.api.standards" violKeys="null"><StdViol msg="Class 'Camera' should be final" ln="8" sev="3" auth="965098" rule="CODSTA-MCPP-23" tool="c++test" cat="CODSTA-MCPP" lang="cpp" locType="sr" config="1" hash="-1319346997" locStartln="8" locStartPos="6" locEndLn="8" locEndPos="7" locFile="VulkanPortable/VulkanApp/Header Files/Camera.hpp"/></ResultInfo>
+--jK3qgSVdyX0Wb1xybGhTq84usGvJMe

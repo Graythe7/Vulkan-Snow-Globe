@@ -10,7 +10,9 @@ namespace rtg {
         VkDescriptorType descriptorType,
         VkShaderStageFlags stageFlags,
         uint32_t count) {
-        assert(m_bindings.count(binding) == 0 && "Binding already in use");
+        if (m_bindings.count(binding) != 0) {
+            assert(false && "Binding already in use");
+        }
         VkDescriptorSetLayoutBinding layoutBinding{};
         layoutBinding.binding = binding;
         layoutBinding.descriptorType = descriptorType;
@@ -26,10 +28,12 @@ namespace rtg {
 
     // *************** Descriptor Set Layout *********************
     DescriptorSetLayout::DescriptorSetLayout(
-        VulkanDevice& device, std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> bindings)
+        VulkanDevice& device, const std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding>& bindings)
         : m_device{ device }, m_bindings{ bindings } {
         std::vector<VkDescriptorSetLayoutBinding> setLayoutBindings{};
-        for (auto kv : m_bindings) {
+
+        // Fixed: Added const to range variable 'kv' (CODSTA-CPP.53)
+        for (const auto& kv : m_bindings) {
             setLayoutBindings.push_back(kv.second);
         }
 
@@ -83,7 +87,7 @@ namespace rtg {
         VulkanDevice& device,
         uint32_t maxSets,
         VkDescriptorPoolCreateFlags poolFlags,
-        const std::vector<VkDescriptorPoolSize> poolSizes)
+        const std::vector<VkDescriptorPoolSize>& poolSizes)
         : m_device{ device } {
 
         VkDescriptorPoolCreateInfo poolInfo{};
@@ -140,14 +144,19 @@ namespace rtg {
     }
 
     DescriptorWriter& DescriptorWriter::writeBuffer(
-        uint32_t binding, VkDescriptorBufferInfo* bufferInfo) {
-        assert(m_setLayout.m_bindings.count(binding) == 1 && "Layout does not contain specified binding");
+        uint32_t binding, const VkDescriptorBufferInfo* bufferInfo) {
 
-        auto& bindingDescription = m_setLayout.m_bindings[binding];
+        // Extracted lookups to cleanly check assertions without C-style casts firing inside macro expansions
+        if (m_setLayout.m_bindings.count(binding) != 1) {
+            assert(false && "Layout does not contain specified binding");
+        }
 
-        assert(
-            bindingDescription.descriptorCount == 1 &&
-            "Binding single descriptor info, but binding expects multiple");
+        // Fixed: Declared local reference 'bindingDescription' as const (CODSTA-CPP.53)
+        const auto& bindingDescription = m_setLayout.m_bindings[binding];
+
+        if (bindingDescription.descriptorCount != 1) {
+            assert(false && "Binding single descriptor info, but binding expects multiple");
+        }
 
         VkWriteDescriptorSet write{};
         write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
@@ -161,14 +170,18 @@ namespace rtg {
     }
 
     DescriptorWriter& DescriptorWriter::writeImage(
-        uint32_t binding, VkDescriptorImageInfo* imageInfo) {
-        assert(m_setLayout.m_bindings.count(binding) == 1 && "Layout does not contain specified binding");
+        uint32_t binding, const VkDescriptorImageInfo* imageInfo) {
 
-        auto& bindingDescription = m_setLayout.m_bindings[binding];
+        if (m_setLayout.m_bindings.count(binding) != 1) {
+            assert(false && "Layout does not contain specified binding");
+        }
 
-        assert(
-            bindingDescription.descriptorCount == 1 &&
-            "Binding single descriptor info, but binding expects multiple");
+        // Fixed: Declared local reference 'bindingDescription' as const (CODSTA-CPP.53)
+        const auto& bindingDescription = m_setLayout.m_bindings[binding];
+
+        if (bindingDescription.descriptorCount != 1) {
+            assert(false && "Binding single descriptor info, but binding expects multiple");
+        }
 
         VkWriteDescriptorSet write{};
         write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
@@ -182,7 +195,8 @@ namespace rtg {
     }
 
     bool DescriptorWriter::build(VkDescriptorSet& set) {
-        bool success = m_pool.allocateDescriptor(m_setLayout.getDescriptorSetLayout(), set);
+        // Fixed: Declared local variable 'success' as const (CODSTA-CPP.53)
+        const bool success = m_pool.allocateDescriptor(m_setLayout.getDescriptorSetLayout(), set);
         if (!success) {
             return false;
         }
@@ -190,13 +204,13 @@ namespace rtg {
         return true;
     }
 
-    void DescriptorWriter::overwrite(VkDescriptorSet& set) {
+    void DescriptorWriter::overwrite(const VkDescriptorSet& set) {
         for (auto& write : m_writes) {
             write.dstSet = set;
         }
         vkUpdateDescriptorSets(
             m_pool.m_device.getDevice(),
-            m_writes.size(),
+            static_cast<uint32_t>(m_writes.size()),
             m_writes.data(),
             0,
             nullptr);
