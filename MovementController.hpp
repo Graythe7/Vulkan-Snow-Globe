@@ -21,8 +21,19 @@ public:
 
     void moveInPlaneXZ(GLFWwindow* window, float dt, GameObject& gameObject);
 
+    // Getters and Setters for safe external access
+    const KeyMappings& getKeys() const { return keys; }
+    void setKeys(const KeyMappings& newKeys) { keys = newKeys; }
+
+    float getMoveSpeed() const { return moveSpeed; }
+    void setMoveSpeed(float speed) { moveSpeed = speed; }
+
+    float getLookSpeed() const { return lookSpeed; }
+    void setLookSpeed(float speed) { lookSpeed = speed; }
+
+private:
     KeyMappings keys{};
-    float moveSpeed{3.f};
-    float lookSpeed{1.5f};
+    float moveSpeed{ 3.f };
+    float lookSpeed{ 1.5f };
 };
 } // namespace rtg

@@ -40,13 +40,26 @@ public:
 
     id_t getId() { return id; }
 
-    std::shared_ptr<VulkanModel> model{};
-    glm::vec3 color{};
-    TransformComponent transform{};
+    // Model Accessors
+    std::shared_ptr<VulkanModel> getModel() const { return model; }
+    void setModel(std::shared_ptr<VulkanModel> newModel) { model = newModel; }
+
+    // Color Accessors
+    glm::vec3 getColor() const { return color; }
+    void setColor(const glm::vec3& newColor) { color = newColor; }
+
+    // Transform Accessors
+    // Returns a reference so you can still modify properties directly via chain (e.g., obj.getTransform().translation.x = 5.0f;)
+    TransformComponent& getTransform() { return transform; }
+    const TransformComponent& getTransform() const { return transform; }
 private:
 
     explicit GameObject(id_t objId) : id{objId} {}
     id_t id;
 
+    // Fixed: Moved data members to private to adhere to OOP encapsulation principles
+    std::shared_ptr<VulkanModel> model{};
+    glm::vec3 color{};
+    TransformComponent transform{};
 };
 } // namespace rtg
