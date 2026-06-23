@@ -66,6 +66,14 @@ classDiagram
         -createPipeline(renderPass: VkRenderPass) void
     }
 
+    class PointLightSystem {
+        -vulkanDevice : VulkanDevice&
+        -vulkanPipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        +PointLightSystem(device: VulkanDevice&, renderPass: VkRenderPass, globalSetLayout: VkDescriptorSetLayout)
+        +render(frameInfo: FrameInfo&) void
+    }
+
     class VulkanWindow {
         -width : int
         -height : int
@@ -230,6 +238,7 @@ classDiagram
     VulkanApp ..> MovementController : creates on stack
     VulkanApp ..> GameObject : creates viewerObject instance on stack
     VulkanApp ..> RenderSystem : instantiates inside loop execution scope
+    VulkanApp *-- PointLightSystem : instantiates on stack in run()
 
     VulkanApp *-- Buffer : allocates globalUboBuffer (Uniform Buffer Layer)
     VulkanApp ..> FrameInfo : constructs packet on stack per iteration
@@ -249,6 +258,8 @@ classDiagram
     RenderSystem *-- VulkanPipeline : contains (unique_ptr)
     RenderSystem ..> FrameInfo : consumes transformation pipelines (Dependency)
     RenderSystem ..> DescriptorSetLayout : pipeline layout definitions (Dependency)
+
+    PointLightSystem ..> FrameInfo : additive light billboard pass (Dependency)
 
     VulkanRenderer ..> VulkanDevice : references
     VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)

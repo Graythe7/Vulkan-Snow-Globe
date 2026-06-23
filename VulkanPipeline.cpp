@@ -76,8 +76,8 @@ void VulkanPipeline::createGraphicsPipeline(
     shaderStages[1].pNext = nullptr;
     shaderStages[1].pSpecializationInfo = nullptr;
 
-    auto bindingDescriptions = VulkanModel::Vertex::getBindingDescriptions();
-    auto attributeDescriptions = VulkanModel::Vertex::getAttributeDescriptions();
+    auto& bindingDescriptions = configInfo.bindingDescriptions;
+    auto& attributeDescriptions = configInfo.attributeDescriptions;
 
     // Vertex input state (describes format of vertex data)
     VkPipelineVertexInputStateCreateInfo vertexInputInfo{};
@@ -219,6 +219,9 @@ void VulkanPipeline::defaultPipelineConfigInfo(PipelineConfigInfo& configInfo) {
     configInfo.dynamicStateInfo.dynamicStateCount =
     static_cast<uint32_t>(configInfo.dynamicStateEnables.size());
     configInfo.dynamicStateInfo.flags = 0;
+
+    configInfo.bindingDescriptions = VulkanModel::Vertex::getBindingDescriptions();
+    configInfo.attributeDescriptions = VulkanModel::Vertex::getAttributeDescriptions();
 
     //return configInfo;
 }
