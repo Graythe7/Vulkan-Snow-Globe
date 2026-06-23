@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/glm-populate"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/de2265c952095c75ecf7825ee304e60b/glm-populate.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/14a5cdcee2ac3fba58a82ca70b728f89/glm-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-subbuild/CMakeFiles/be90b9cdc53bb0a60dac893c08c8dcf3/glm-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"glm-populate"
+		],
+		"name" : "glm-populate"
+	}
+}

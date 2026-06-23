@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/glfw-populate"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/6ccd4e7a92b498858a1e9a9951e2be4f/glfw-populate.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/cd97c9784b6b9abadfe45c2f0b2d4cb8/glfw-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"glfw-populate"
+		],
+		"name" : "glfw-populate"
+	}
+}

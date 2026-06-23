@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\CMakeFiles\8f97f283b191ec14df8618bada002f02\update_mappings.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-src\src\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-src\src\mappings.h.in">
+      <Filter>Header Files</Filter>
+    </None>
+    <None Include="C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-src\CMake\GenerateMappings.cmake" />
+    <None Include="C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-build\src\CMakeFiles\update_mappings" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{A01AAC15-E6A2-39E6-B2B1-0F6D2C72405C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{D35F4D0E-01CD-319B-B4D5-3E60E50D3E41}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

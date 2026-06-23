@@ -1,0 +1,480 @@
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>STL-37-DOWNGRADED
+<b>The 'shaderStages' array should not be used
+<l>61
+<k>37
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'size_t' type
+<l>33
+<k>23
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>OPT-33
+<b>Returned value from function 'readFile' is passed by value
+<l>25
+<k>35
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'vertCode' as const
+<l>55
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'fragCode' as const
+<l>56
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>OPT-24
+<b>Function 'bind' is not inlined
+<l>154
+<k>22
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>CODSTA-CPP-54
+<b>Member function 'bind' should be declared as const
+<l>154
+<k>22
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanPipeline' should be final
+<l>36
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>CODSTA-45
+<b>The parameter 'device' hides a member variable declared in class 'VulkanPipeline'
+<l>11
+<k>19
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>EXCEPT-01
+<b>Destructor '~VulkanPipeline' should not call function 'getDevice' that is not in try context
+<l>20
+<k>27
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>EXCEPT-01
+<b>Destructor '~VulkanPipeline' should not call function 'getDevice' that is not in try context
+<l>21
+<k>27
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>EXCEPT-01
+<b>Destructor '~VulkanPipeline' should not call function 'getDevice' that is not in try context
+<l>22
+<k>23
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp
+<c>OPT-24
+<b>Function 'bind' is not inlined
+<l>154
+<k>22
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.hpp
+<c>OPT-33
+<b>Returned value from function 'readFile' is passed by value
+<l>57
+<k>30
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'isComplete' should be declared as const
+<l>27
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getCommandPool' should be declared as const
+<l>47
+<k>19
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getDevice' should be declared as const
+<l>48
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getSurface' should be declared as const
+<l>49
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getGraphicsQueue' should be declared as const
+<l>50
+<k>13
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getPresentQueue' should be declared as const
+<l>51
+<k>13
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanDevice' should be final
+<l>30
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OOP-18
+<b>Data members 'enableValidationLayers' is declared as 'public'
+<l>35
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OOP-18
+<b>Data members 'properties' is declared as 'public'
+<l>83
+<k>32
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-13
+<b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
+<l>30
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-04
+<b>Constructor 'VulkanDevice' allowing conversion should be made explicit
+<l>37
+<k>5
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getSwapChainSupport' is passed by value
+<l>55
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findPhysicalQueueFamilies' is passed by value
+<l>57
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getRequiredExtensions' is passed by value
+<l>109
+<k>31
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findQueueFamilies' is passed by value
+<l>111
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'querySwapChainSupport' is passed by value
+<l>115
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-14
+<b>The parameter 'name' of function 'VulkanWindow' is passed by value
+<l>14
+<k>53
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'shouldClose' should be declared as const
+<l>21
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getExtent' should be declared as const
+<l>22
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'wasWindowResized' should be declared as const
+<l>23
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanWindow' should be final
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'window' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'windowName' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-33
+<b>Returned value from function 'getExtent' is passed by value
+<l>22
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>CODSTA-CPP-30
+<b>Consider declare operator '==' as a non-member function
+<l>25
+<k>22
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanModel' should be final
+<l>14
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-13
+<b>Members 'indexBuffer' of class 'VulkanModel' are declared in suboptimal order for memory layout
+<l>14
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'getBindingDescriptions' is passed by value
+<l>22
+<k>61
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'getAttributeDescriptions' is passed by value
+<l>23
+<k>63
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'createModelFromFile' is passed by value
+<l>44
+<k>41
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Buffer' should be final
+<l>6
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>OPT-13
+<b>Members 'alignmentSize, instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
+<l>6
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>OPT-33
+<b>Returned value from function 'descriptorInfo' is passed by value
+<l>25
+<k>28
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>OPT-33
+<b>Returned value from function 'descriptorInfoForIndex' is passed by value
+<l>30
+<k>28
+<s>false
+<N>
+<f>
+<L>0

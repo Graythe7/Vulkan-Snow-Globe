@@ -1,0 +1,110 @@
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'position' of function 'setViewDirection' is passed by value
+<l>34
+<k>41
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'direction' of function 'setViewDirection' is passed by value
+<l>34
+<k>61
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'up' of function 'setViewDirection' is passed by value
+<l>34
+<k>82
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'position' of function 'setViewTarget' is passed by value
+<l>54
+<k>38
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'target' of function 'setViewTarget' is passed by value
+<l>54
+<k>58
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'up' of function 'setViewTarget' is passed by value
+<l>54
+<k>76
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'position' of function 'setViewYXZ' is passed by value
+<l>58
+<k>35
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp
+<c>OPT-14
+<b>The parameter 'rotation' of function 'setViewYXZ' is passed by value
+<l>58
+<k>55
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Camera' should be final
+<l>8
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getProjection' returns handles to member data: 'projectionMatrix'
+<l>23
+<k>46
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getView' returns handles to member data: 'viewMatrix'
+<l>24
+<k>40
+<s>false
+<N>
+<f>
+<L>0

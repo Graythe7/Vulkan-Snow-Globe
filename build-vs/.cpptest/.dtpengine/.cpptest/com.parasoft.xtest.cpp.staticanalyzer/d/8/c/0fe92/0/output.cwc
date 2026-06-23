@@ -1,0 +1,1090 @@
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp
+<c>CODSTA-CPP-105
+<b>The '~VulkanApp' function should be defined with =default
+<l>38
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'newTime' as const
+<l>87
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'frameTime' as const
+<l>88
+<k>15
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'aspect' as const
+<l>95
+<k>15
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'commandBuffer' as const
+<l>98
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'frameIndex' as const
+<l>99
+<k>15
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanApp' should be final
+<l>13
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp
+<c>INIT-14
+<b>Assignment in constructor 'VulkanApp' found. Use constructor initialization list instead
+<l>30
+<k>3
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.hpp
+<c>CODSTA-CPP-105
+<b>The '~VulkanApp' function should be defined with =default
+<l>19
+<k>3
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OOP-11
+<b>Friend mechanism used for 'DescriptorWriter'
+<l>44
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OOP-11
+<b>Friend mechanism used for 'DescriptorWriter'
+<l>83
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OPT-14
+<b>The parameter 'bindings' of function 'DescriptorSetLayout' is passed by value
+<l>31
+<k>96
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OPT-14
+<b>The parameter 'poolSizes' of function 'DescriptorPool' is passed by value
+<l>68
+<k>49
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-CPP-81
+<b>DescriptorSetLayout: the percentage of getters and setters (100.00) is equal or higher than the threshold (100.00)
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'DescriptorSetLayout' should be final
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OPT-13
+<b>Members 'bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Builder' should be final
+<l>13
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-45
+<b>The parameter 'device' hides a member variable declared in class 'Builder'
+<l>15
+<k>27
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OOP-27
+<b>Class 'Builder' does not have explicitly defined assignment operator
+<l>13
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-CPP-04
+<b>Constructor 'Builder' allowing conversion should be made explicit
+<l>15
+<k>5
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>22
+<k>42
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'DescriptorPool' should be final
+<l>47
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Builder' should be final
+<l>49
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-45
+<b>The parameter 'device' hides a member variable declared in class 'Builder'
+<l>51
+<k>31
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OOP-27
+<b>Class 'Builder' does not have explicitly defined assignment operator
+<l>49
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-CPP-04
+<b>Constructor 'Builder' allowing conversion should be made explicit
+<l>51
+<k>9
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>56
+<k>41
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'DescriptorWriter' should be final
+<l>86
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
+<c>OOP-27
+<b>Class 'DescriptorWriter' does not have explicitly defined assignment operator
+<l>86
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'isComplete' should be declared as const
+<l>27
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getCommandPool' should be declared as const
+<l>47
+<k>19
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getDevice' should be declared as const
+<l>48
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getSurface' should be declared as const
+<l>49
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getGraphicsQueue' should be declared as const
+<l>50
+<k>13
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getPresentQueue' should be declared as const
+<l>51
+<k>13
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanDevice' should be final
+<l>30
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OOP-18
+<b>Data members 'enableValidationLayers' is declared as 'public'
+<l>35
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OOP-18
+<b>Data members 'properties' is declared as 'public'
+<l>83
+<k>32
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-13
+<b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
+<l>30
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>CODSTA-CPP-04
+<b>Constructor 'VulkanDevice' allowing conversion should be made explicit
+<l>37
+<k>5
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getSwapChainSupport' is passed by value
+<l>55
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findPhysicalQueueFamilies' is passed by value
+<l>57
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getRequiredExtensions' is passed by value
+<l>109
+<k>31
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findQueueFamilies' is passed by value
+<l>111
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'querySwapChainSupport' is passed by value
+<l>115
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-14
+<b>The parameter 'name' of function 'VulkanWindow' is passed by value
+<l>14
+<k>53
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'shouldClose' should be declared as const
+<l>21
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getExtent' should be declared as const
+<l>22
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'wasWindowResized' should be declared as const
+<l>23
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanWindow' should be final
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'window' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'windowName' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-33
+<b>Returned value from function 'getExtent' is passed by value
+<l>22
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getId' should be declared as const
+<l>41
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'GameObject' should be final
+<l>26
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
+<c>OOP-18
+<b>Data members 'model' is declared as 'public'
+<l>43
+<k>34
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
+<c>OOP-18
+<b>Data members 'color' is declared as 'public'
+<l>44
+<k>15
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
+<c>OOP-18
+<b>Data members 'transform' is declared as 'public'
+<l>45
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
+<c>OPT-33
+<b>Returned value from function 'createGameObject' is passed by value
+<l>31
+<k>23
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
+<c>CODSTA-CPP-04
+<b>Constructor 'GameObject' allowing conversion should be made explicit
+<l>48
+<k>3
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>CODSTA-CPP-30
+<b>Consider declare operator '==' as a non-member function
+<l>25
+<k>22
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanModel' should be final
+<l>14
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-13
+<b>Members 'indexBuffer' of class 'VulkanModel' are declared in suboptimal order for memory layout
+<l>14
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'getBindingDescriptions' is passed by value
+<l>22
+<k>61
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'getAttributeDescriptions' is passed by value
+<l>23
+<k>63
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'createModelFromFile' is passed by value
+<l>44
+<k>41
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Buffer' should be final
+<l>6
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>OPT-13
+<b>Members 'alignmentSize, instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
+<l>6
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>OPT-33
+<b>Returned value from function 'descriptorInfo' is passed by value
+<l>25
+<k>28
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
+<c>OPT-33
+<b>Returned value from function 'descriptorInfoForIndex' is passed by value
+<l>30
+<k>28
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanRenderer.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanRenderer' should be final
+<l>12
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>OPT-14
+<b>The parameter 'windowExtent' of function 'VulkanSwapchain' is passed by value
+<l>25
+<k>57
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>OPT-14
+<b>The parameter 'windowExtent' of function 'VulkanSwapchain' is passed by value
+<l>27
+<k>45
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>OPT-14
+<b>Returned value from function 'getSwapChainExtent' is passed by value
+<l>39
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getRenderPass' should be declared as const
+<l>35
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'imageCount' should be declared as const
+<l>37
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getSwapChainImageFormat' should be declared as const
+<l>38
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getSwapChainExtent' should be declared as const
+<l>39
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'width' should be declared as const
+<l>40
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'height' should be declared as const
+<l>41
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'extentAspectRatio' should be declared as const
+<l>47
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanSwapchain' should be final
+<l>21
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>CODSTA-45
+<b>The parameter 'swapChain' hides a member variable declared in class 'VulkanSwapchain'
+<l>55
+<k>52
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>OPT-13
+<b>Members 'depthImageMemorys, depthImageViews, depthImages, imageAvailableSemaphores, imagesInFlight, inFlightFences, oldSwapChain, renderFinishedSemaphores, swapChainImageViews, swapChainImages, windowExtent' of class 'VulkanSwapchain' are declared in suboptimal order for memory layout
+<l>21
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>OPT-33
+<b>Returned value from function 'getSwapChainExtent' is passed by value
+<l>39
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>OPT-33
+<b>Returned value from function 'chooseSwapSurfaceFormat' is passed by value
+<l>70
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp
+<c>OPT-33
+<b>Returned value from function 'chooseSwapExtent' is passed by value
+<l>74
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\MovementController.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'MovementController' should be final
+<l>7
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\MovementController.hpp
+<c>OOP-18
+<b>Data members 'keys' is declared as 'public'
+<l>24
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\MovementController.hpp
+<c>OOP-18
+<b>Data members 'moveSpeed' is declared as 'public'
+<l>25
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\MovementController.hpp
+<c>OOP-18
+<b>Data members 'lookSpeed' is declared as 'public'
+<l>26
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'position' of function 'setViewDirection' is passed by value
+<l>17
+<k>19
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'direction' of function 'setViewDirection' is passed by value
+<l>17
+<k>39
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'up' of function 'setViewDirection' is passed by value
+<l>17
+<k>60
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'position' of function 'setViewTarget' is passed by value
+<l>20
+<k>19
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'target' of function 'setViewTarget' is passed by value
+<l>20
+<k>39
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'up' of function 'setViewTarget' is passed by value
+<l>20
+<k>57
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'position' of function 'setViewYXZ' is passed by value
+<l>21
+<k>31
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>OPT-14
+<b>The parameter 'rotation' of function 'setViewYXZ' is passed by value
+<l>21
+<k>51
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Camera' should be final
+<l>8
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getProjection' returns handles to member data: 'projectionMatrix'
+<l>23
+<k>46
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getView' returns handles to member data: 'viewMatrix'
+<l>24
+<k>40
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\RenderSystem.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'RenderSystem' should be final
+<l>13
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\FrameInfo.hpp
+<c>MRM-49
+<b>Class 'FrameInfo' shall declare a copy assignment operator
+<l>9
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\FrameInfo.hpp
+<c>MRM-49
+<b>Class 'FrameInfo' shall declare a copy constructor
+<l>9
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\FrameInfo.hpp
+<c>OPT-13
+<b>Members 'camera, commandBuffer, gameObjects, globalDescriptorSet' of structure 'FrameInfo' are declared in suboptimal order for memory layout
+<l>9
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanPipeline' should be final
+<l>36
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.hpp
+<c>OPT-33
+<b>Returned value from function 'readFile' is passed by value
+<l>57
+<k>30
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\PointLightSystem.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'PointLightSystem' should be final
+<l>13
+<k>7
+<s>false
+<N>
+<f>
+<L>0

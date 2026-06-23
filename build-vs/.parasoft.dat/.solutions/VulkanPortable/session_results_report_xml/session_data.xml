@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<ResultsSession>
+   <SessionData configName="700120 rule set 2024" configPseudoUrl="c++test.user://700120 rule set 2024" enabledAnalysis="Static" enabledHandlers="com.parasoft.xtest.checkers.api.scope.factory;com.parasoft.xtest.checkers.api.standards.factory" hasViols="true" header="??:VulkanApp:??true??false??" runId="" startTime="1782237544493" tool="c++test">
+      <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
+      <Authors>
+         <Author id="dev1" name="965098"/>
+      </Authors>
+      <Selection>
+         <Res id="VulkanPortable/VulkanApp"/>
+      </Selection>
+      <XmlDataFiles file0="C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\.parasoft.dat\.solutions\VulkanPortable\session_results_report_xml\cs_violations.xml"/>
+   </SessionData>
+   <Locations>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.cpp" loc="VulkanPortable/VulkanApp/Source Files/GameObject.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanModel.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.cpp" loc="VulkanPortable/VulkanApp/Source Files/ObjLoader.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp" loc="VulkanPortable/VulkanApp/Header Files/Buffer.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanDevice.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp" loc="VulkanPortable/VulkanApp/Header Files/Descriptors.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanPipeline.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\RenderSystem.cpp" loc="VulkanPortable/VulkanApp/Source Files/RenderSystem.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\main.cpp" loc="VulkanPortable/VulkanApp/Source Files/main.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanApp.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\PointLightSystem.hpp" loc="VulkanPortable/VulkanApp/Header Files/PointLightSystem.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanRenderer.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanRenderer.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanPipeline.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanPipeline.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\PointLightSystem.cpp" loc="VulkanPortable/VulkanApp/Source Files/PointLightSystem.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\RenderSystem.hpp" loc="VulkanPortable/VulkanApp/Header Files/RenderSystem.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\MovementController.cpp" loc="VulkanPortable/VulkanApp/Source Files/MovementController.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanSwapchain.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanModel.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanWindow.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanDevice.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanDevice.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanApp.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanApp.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanSwapchain.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanSwapchain.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.cpp" loc="VulkanPortable/VulkanApp/Source Files/Camera.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanRenderer.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanRenderer.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp" loc="VulkanPortable/VulkanApp/Source Files/Buffer.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\MovementController.hpp" loc="VulkanPortable/VulkanApp/Header Files/MovementController.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.hpp" loc="VulkanPortable/VulkanApp/Header Files/ObjLoader.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.cpp" loc="VulkanPortable/VulkanApp/Source Files/Descriptors.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanWindow.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\Camera.hpp" loc="VulkanPortable/VulkanApp/Header Files/Camera.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp" loc="VulkanPortable/VulkanApp/Header Files/GameObject.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\Graythe7\Final_Lab\FrameInfo.hpp" loc="VulkanPortable/VulkanApp/Header Files/FrameInfo.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+   </Locations>
+   <CodingStandards>
+      <TestedFilesDetails>
+         <Total name="Suppressed / Total" supp="0" total="318">
+            <Project name="VulkanApp" supp="0" total="318">
+               <Res name="Source Files" supp="0" total="205">
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/GameObject.cpp" locType="sr" name="GameObject.cpp" supp="0" total="2"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/ObjLoader.cpp" locType="sr" name="ObjLoader.cpp" supp="0" total="1"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/RenderSystem.cpp" locType="sr" name="RenderSystem.cpp" supp="0" total="3"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/main.cpp" locType="sr" name="main.cpp" supp="0" total="1"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanApp.cpp" locType="sr" name="VulkanApp.cpp" supp="0" total="7"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanPipeline.cpp" locType="sr" name="VulkanPipeline.cpp" supp="0" total="11"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/PointLightSystem.cpp" locType="sr" name="PointLightSystem.cpp" supp="0" total="1"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/MovementController.cpp" locType="sr" name="MovementController.cpp" supp="0" total="2"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanModel.cpp" locType="sr" name="VulkanModel.cpp" supp="0" total="16"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanDevice.cpp" locType="sr" name="VulkanDevice.cpp" supp="0" total="38"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanSwapchain.cpp" locType="sr" name="VulkanSwapchain.cpp" supp="0" total="40"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanRenderer.cpp" locType="sr" name="VulkanRenderer.cpp" supp="0" total="13"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/Camera.cpp" locType="sr" name="Camera.cpp" supp="0" total="9"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/Buffer.cpp" locType="sr" name="Buffer.cpp" supp="0" total="22"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/Descriptors.cpp" locType="sr" name="Descriptors.cpp" supp="0" total="31"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanWindow.cpp" locType="sr" name="VulkanWindow.cpp" supp="0" total="8"/>
+               </Res>
+               <Res name="Header Files" supp="0" total="113">
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanModel.hpp" locType="sr" name="VulkanModel.hpp" supp="0" total="7"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/Buffer.hpp" locType="sr" name="Buffer.hpp" supp="0" total="4"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanDevice.hpp" locType="sr" name="VulkanDevice.hpp" supp="0" total="16"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/Descriptors.hpp" locType="sr" name="Descriptors.hpp" supp="0" total="20"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanPipeline.hpp" locType="sr" name="VulkanPipeline.hpp" supp="0" total="2"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/PointLightSystem.hpp" locType="sr" name="PointLightSystem.hpp" supp="0" total="1"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanRenderer.hpp" locType="sr" name="VulkanRenderer.hpp" supp="0" total="5"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/RenderSystem.hpp" locType="sr" name="RenderSystem.hpp" supp="0" total="1"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanSwapchain.hpp" locType="sr" name="VulkanSwapchain.hpp" supp="0" total="16"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanWindow.hpp" locType="sr" name="VulkanWindow.hpp" supp="0" total="8"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanApp.hpp" locType="sr" name="VulkanApp.hpp" supp="0" total="2"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/MovementController.hpp" locType="sr" name="MovementController.hpp" supp="0" total="4"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/ObjLoader.hpp" locType="sr" name="ObjLoader.hpp" supp="0" total="6"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/Camera.hpp" locType="sr" name="Camera.hpp" supp="0" total="11"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/GameObject.hpp" locType="sr" name="GameObject.hpp" supp="0" total="7"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/FrameInfo.hpp" locType="sr" name="FrameInfo.hpp" supp="0" total="3"/>
+               </Res>
+            </Project>
+         </Total>
+      </TestedFilesDetails>
+   </CodingStandards>
+</ResultsSession>

@@ -1,0 +1,150 @@
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>OPT-14
+<b>The parameter 'name' of function 'VulkanWindow' is passed by value
+<l>7
+<k>63
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'windowPtr' as const
+<l>36
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'shouldClose' should be declared as const
+<l>21
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'getExtent' should be declared as const
+<l>22
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-CPP-54
+<b>Member function 'wasWindowResized' should be declared as const
+<l>23
+<k>10
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>CODSTA-CPP-54
+<b>Member function 'createWindowSurface' should be declared as const
+<l>30
+<k>20
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'VulkanWindow' should be final
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>CODSTA-45
+<b>The parameter 'width' hides a member variable declared in class 'VulkanWindow'
+<l>7
+<k>32
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>CODSTA-45
+<b>The parameter 'height' hides a member variable declared in class 'VulkanWindow'
+<l>7
+<k>43
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>CODSTA-45
+<b>The parameter 'window' hides a member variable declared in class 'VulkanWindow'
+<l>35
+<k>58
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>CODSTA-45
+<b>The parameter 'width' hides a member variable declared in class 'VulkanWindow'
+<l>35
+<k>70
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.cpp
+<c>CODSTA-45
+<b>The parameter 'height' hides a member variable declared in class 'VulkanWindow'
+<l>35
+<k>81
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'window' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'windowName' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>11
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanWindow.hpp
+<c>OPT-33
+<b>Returned value from function 'getExtent' is passed by value
+<l>22
+<k>16
+<s>false
+<N>
+<f>
+<L>0

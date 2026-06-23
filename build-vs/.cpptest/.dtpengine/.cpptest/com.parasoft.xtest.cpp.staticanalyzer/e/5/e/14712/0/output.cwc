@@ -1,0 +1,70 @@
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.cpp
+<c>STL-37-DOWNGRADED
+<b>The 'cornerTokens' array should not be used
+<l>72
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'ObjLoader' should be final
+<l>32
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.hpp
+<c>CODSTA-CPP-95
+<b>The 'std' namespace should not be modified
+<l>41
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.hpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'h1' as const
+<l>45
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.hpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'h2' as const
+<l>46
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.hpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'h3' as const
+<l>47
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\ObjLoader.hpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'h4' as const
+<l>48
+<k>16
+<s>false
+<N>
+<f>
+<L>0

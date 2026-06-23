@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/cmake_install.cmake",
+		"C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-build/cmake_install.cmake",
+		"C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-build/src/cmake_install.cmake",
+		"C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-build/cmake_install.cmake",
+		"C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glm-build/glm/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

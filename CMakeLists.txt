@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.14) # FetchContent requires 3.14+
 
 project(VulkanPortable VERSION 1.0 LANGUAGES CXX C)
 
+# to write down exactly where every header file is located
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -107,8 +110,6 @@ if(APPLE)
     # Note: FetchContent/GLFW handles the Cocoa frameworks automatically!
 endif()
 
-# to write down exactly where every header file is located
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # --- 6. Compile Shaders ---
 find_program(GLSLC glslc PATHS ENV VULKAN_SDK)

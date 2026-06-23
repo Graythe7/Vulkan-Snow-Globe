@@ -1,0 +1,11 @@
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=oUxaul4Va4wF15ys0bnzzV8Mejs5NL
+StorageVersion: v1
+
+--oUxaul4Va4wF15ys0bnzzV8Mejs5NL
+
+<?xml version='1.0' encoding='UTF-8'?><ResultsList path="VulkanPortable/VulkanApp/Source Files/PointLightSystem.cpp"><VersionInfos><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="IExecutionViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="InsureViolation" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.scope" resultId="IScopeProjectInfo" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IMetricsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IDupCodeViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IFlowAnalysisViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="ICodingStandardsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationInfo" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationProjectInfo" ver="2"/></VersionInfos></ResultsList>
+--oUxaul4Va4wF15ys0bnzzV8Mejs5NL
+
+<?xml version='1.0' encoding='UTF-8'?><ResultInfo resultId="ICodingStandardsViolation" ownerId="com.parasoft.xtest.checkers.api.standards" violKeys="null"><StdViol msg="Destructor '~PointLightSystem' should not call function 'getDevice' that is not in try context" ln="21" sev="1" auth="965098" rule="EXCEPT-01" tool="c++test" cat="EXCEPT" lang="cpp" locType="sr" config="1" hash="785838148" locStartln="21" locStartPos="26" locEndLn="21" locEndPos="27" locFile="VulkanPortable/VulkanApp/Source Files/PointLightSystem.cpp"/></ResultInfo>
+--oUxaul4Va4wF15ys0bnzzV8Mejs5NL

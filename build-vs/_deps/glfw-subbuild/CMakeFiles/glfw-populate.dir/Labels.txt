@@ -1,0 +1,14 @@
+# Target labels
+ glfw-populate
+# Source files and their labels
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/glfw-populate
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/6ccd4e7a92b498858a1e9a9951e2be4f/glfw-populate.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/cd97c9784b6b9abadfe45c2f0b2d4cb8/glfw-populate-complete.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-build.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-configure.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-download.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-install.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-mkdir.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-patch.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-test.rule
+C:/Users/965098/source/repos/Graythe7/Final_Lab/build-vs/_deps/glfw-subbuild/CMakeFiles/d34512f9576995061e1e5c88b2ebf9b8/glfw-populate-update.rule
