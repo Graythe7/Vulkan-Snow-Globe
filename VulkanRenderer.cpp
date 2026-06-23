@@ -5,15 +5,17 @@
 #include <stdexcept>
 
 namespace rtg {
-VulkanRenderer::VulkanRenderer(VulkanWindow& window, VulkanDevice& device)
-    : window(window), device(device) {
-    recreateSwapchain();
-    createCommandBuffers();
-}
+    VulkanRenderer::VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam)
+        : window(windowParam), device(deviceParam) {
+        recreateSwapchain();
+        createCommandBuffers();
+    }
 
-VulkanRenderer::~VulkanRenderer() {
-    freeCommandBuffers();
-}
+    VulkanRenderer::VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam)
+        : window(windowParam), device(deviceParam) {
+        recreateSwapchain();
+        createCommandBuffers();
+    }
 
 void VulkanRenderer::recreateSwapchain() {
     auto extent = window.getExtent();

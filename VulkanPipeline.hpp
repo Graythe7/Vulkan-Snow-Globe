@@ -36,7 +36,7 @@ struct PipelineConfigInfo {
 class VulkanPipeline {
 public:
     VulkanPipeline(
-        VulkanDevice& device,
+        VulkanDevice& targetDevice,
         const std::string& vertFilepath,
         const std::string& fragFilepath,
         const PipelineConfigInfo& configInfo

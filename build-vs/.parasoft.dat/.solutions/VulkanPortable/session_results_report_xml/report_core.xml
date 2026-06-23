@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ResultsSession buildId="Default Project-2026-06-23" date="06/23/26 18:59:04" endTime="1970-01-01T01:00:00+01:00" machine="RB-335-09" project="Default Project" tag="700120 rule set 2024" time="2026-06-23T18:59:04+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
+<ResultsSession buildId="Default Project-2026-06-23" date="06/23/26 22:13:49" endTime="1970-01-01T01:00:00+01:00" machine="FENNER-177-12" project="Default Project" tag="700120 rule set 2024" time="2026-06-23T22:13:49+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
    <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
-   <TestConfig machine="RB-335-09" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
+   <TestConfig machine="FENNER-177-12" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
    <Authors>
       <Author id="dev1" name="965098"/>
    </Authors>
@@ -20,12 +20,12 @@
    <mergePnt id="executedTestsDetails"/>
    <Scope>
       <ProjectInformations>
-         <ScopeProjectInfo fltFiles="32" fltLns="3648" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3648"/>
+         <ScopeProjectInfo fltFiles="32" fltLns="3666" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3666"/>
       </ProjectInformations>
    </Scope>
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:41">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:23">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3648" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="318" totFiles="32" totLns="3648"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3666" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="298" totFiles="32" totLns="3666"/>
       </Projects>
       <Rules>
          <RulesList>
@@ -45,7 +45,7 @@
                <Stats authTot="3;" total="3"/>
             </Rule>
             <Rule cat="CODSTA" desc="Parameters should not use the same names as member variables" id="CODSTA-45" sev="1">
-               <Stats authTot="32;" total="32"/>
+               <Stats authTot="19;" total="19"/>
             </Rule>
             <Rule cat="CODSTA" desc="Do not declare the size of an array when the array is passed into a function as a parameter" id="CODSTA-15" sev="2">
                <Stats authTot="0;" total="0"/>
@@ -78,7 +78,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Constructors allowing for conversion should be made explicit" id="CODSTA-CPP-04" sev="1">
-               <Stats authTot="4;" total="4"/>
+               <Stats authTot="2;" total="2"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Do not use user-defined conversion functions" id="CODSTA-CPP-05" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -195,7 +195,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-MCPP" desc="If a public destructor of a class is non-virtual, then the class should be declared final" id="CODSTA-MCPP-23" sev="3">
-               <Stats authTot="19;" total="19"/>
+               <Stats authTot="18;" total="18"/>
             </Rule>
             <Rule cat="CODSTA-MCPP" desc="Consider using 'std::unique_ptr' instead of 'std::shared_ptr' for local objects" id="CODSTA-MCPP-30" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -207,7 +207,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="EXCEPT" desc="Never allow an exception to be thrown from a destructor, deallocation, and swap" id="EXCEPT-01" sev="1">
-               <Stats authTot="22;" total="22"/>
+               <Stats authTot="17;" total="17"/>
             </Rule>
             <Rule cat="EXCEPT" desc="Throw by value, catch by reference" id="EXCEPT-02" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -219,7 +219,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="INIT" desc="All member variables should be initialized in constructor" id="INIT-06" sev="1">
-               <Stats authTot="2;" total="2"/>
+               <Stats authTot="3;" total="3"/>
             </Rule>
             <Rule cat="INIT" desc="Initialize static class members" id="INIT-09" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -579,18 +579,18 @@
                   <Category desc="UNKNOWN" name="CODSTA-CPP-06" total="1">
                      <Stats authTot="2;" total="2"/>
                   </Category>
-                  <Stats authTot="126;" total="126"/>
+                  <Stats authTot="124;" total="124"/>
                </Category>
                <Category desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" total="82">
-                  <Stats authTot="19;" total="19"/>
+                  <Stats authTot="18;" total="18"/>
                </Category>
-               <Stats authTot="37;" total="37"/>
+               <Stats authTot="24;" total="24"/>
             </Category>
             <Category desc="Exceptions" name="EXCEPT" total="27">
-               <Stats authTot="22;" total="22"/>
+               <Stats authTot="17;" total="17"/>
             </Category>
             <Category desc="Initialization" name="INIT" total="25">
-               <Stats authTot="6;" total="6"/>
+               <Stats authTot="7;" total="7"/>
             </Category>
             <Category desc="MISRA C 1998" name="MISRA" total="62">
                <Stats authTot="0;" total="0"/>
@@ -643,13 +643,13 @@
          </CategoriesList>
          <SeverityList>
             <Severity id="1">
-               <Stats authTot="63;" total="63"/>
+               <Stats authTot="44;" total="44"/>
             </Severity>
             <Severity id="2">
                <Stats authTot="8;" total="8"/>
             </Severity>
             <Severity id="3">
-               <Stats authTot="186;" total="186"/>
+               <Stats authTot="185;" total="185"/>
             </Severity>
             <Severity id="4">
                <Stats authTot="17;" total="17"/>

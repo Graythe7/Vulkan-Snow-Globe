@@ -9,19 +9,19 @@
 
 namespace rtg {
 
-VulkanModel::VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder)
-    : device(device) {
-    createVertexBuffers(builder.vertices);
-    createIndexBuffers(builder.indices); 
-}
+    VulkanModel::VulkanModel(VulkanDevice& targetDevice, const VulkanModel::Builder& builder)
+        : device(targetDevice) {
+        createVertexBuffers(builder.vertices);
+        createIndexBuffers(builder.indices);
+    }
 
 VulkanModel::~VulkanModel() {}
 
 std::unique_ptr<VulkanModel> VulkanModel::createModelFromFile(
-    VulkanDevice &device, const std::string &filepath) {
-  Builder builder{};
-  builder.loadModel(filepath);
-  return std::make_unique<VulkanModel>(device, builder);
+    VulkanDevice& targetDevice, const std::string& filepath) {
+    Builder builder{};
+    builder.loadModel(filepath);
+    return std::make_unique<VulkanModel>(targetDevice, builder);
 }
 
 void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {

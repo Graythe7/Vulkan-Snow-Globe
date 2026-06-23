@@ -41,7 +41,7 @@
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
 <c>OPT-14
-<b>The parameter 'bindings' of function 'DescriptorSetLayout' is passed by value
+<b>The parameter 'm_bindings' of function 'DescriptorSetLayout' is passed by value
 <l>31
 <k>96
 <s>false
@@ -81,7 +81,7 @@
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
 <c>OPT-13
-<b>Members 'bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
+<b>Members 'm_bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
 <l>11
 <k>7
 <s>false
@@ -94,16 +94,6 @@
 <b>Class 'Builder' should be final
 <l>13
 <k>11
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
-<c>CODSTA-45
-<b>The parameter 'device' hides a member variable declared in class 'Builder'
-<l>15
-<k>27
 <s>false
 <N>
 <f>
@@ -123,7 +113,7 @@
 <c>CODSTA-CPP-04
 <b>Constructor 'Builder' allowing conversion should be made explicit
 <l>15
-<k>5
+<k>9
 <s>false
 <N>
 <f>
@@ -160,30 +150,10 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
-<c>CODSTA-45
-<b>The parameter 'device' hides a member variable declared in class 'Builder'
-<l>51
-<k>31
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
 <c>OOP-27
 <b>Class 'Builder' does not have explicitly defined assignment operator
 <l>49
 <k>11
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Descriptors.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'Builder' allowing conversion should be made explicit
-<l>51
-<k>9
 <s>false
 <N>
 <f>
@@ -519,16 +489,6 @@
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'GameObject' allowing conversion should be made explicit
-<l>48
-<k>3
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
 <c>CODSTA-CPP-30
 <b>Consider declare operator '==' as a non-member function
@@ -590,18 +550,8 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
-<c>CODSTA-MCPP-23
-<b>Class 'Buffer' should be final
-<l>6
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
 <c>OPT-13
-<b>Members 'alignmentSize, instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
+<b>Members 'm_alignmentSize, m_instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
 <l>6
 <k>7
 <s>false

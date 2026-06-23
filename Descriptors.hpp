@@ -12,7 +12,7 @@ class DescriptorSetLayout {
 public:
     class Builder {
     public:
-    Builder(VulkanDevice &device) : device{device} {}
+        explicit Builder(VulkanDevice& device) : m_device{ device } {}
 
     Builder &addBinding(
         uint32_t binding,
@@ -22,24 +22,24 @@ public:
     std::unique_ptr<DescriptorSetLayout> build() const;
 
     private:
-        VulkanDevice &device;
-        std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> bindings{};
+        VulkanDevice& m_device;
+        std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings{};
     };
 
 
     DescriptorSetLayout(
-        VulkanDevice &vulkanDevice, std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> bindings);
-    ~DescriptorSetLayout();
+        VulkanDevice &vulkanDevice, std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings);
+    ~DescriptorSetLayout() noexcept;
     DescriptorSetLayout(const DescriptorSetLayout &) = delete;
     DescriptorSetLayout &operator=(const DescriptorSetLayout &) = delete;
 
-    VkDescriptorSetLayout getDescriptorSetLayout() const { return descriptorSetLayout; }
+    VkDescriptorSetLayout getDescriptorSetLayout() const { return m_descriptorSetLayout; }
     
 
 private:
-    VulkanDevice &device;
-    VkDescriptorSetLayout descriptorSetLayout;
-    std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> bindings;
+    VulkanDevice &m_device;
+    VkDescriptorSetLayout m_descriptorSetLayout;
+    std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings;
 
     friend class DescriptorWriter;
 };
@@ -48,17 +48,17 @@ class DescriptorPool {
     public:
     class Builder { 
     public:
-        Builder(VulkanDevice &device) : device{device} {}
+        explicit Builder(VulkanDevice &device) : m_device{device} {}
 
         Builder &addPoolSize(VkDescriptorType descriptorType, uint32_t count);
         Builder &setPoolFlags(VkDescriptorPoolCreateFlags flags);
         Builder &setMaxSets(uint32_t count);
         std::unique_ptr<DescriptorPool> build() const;
     private:
-        VulkanDevice &device;
-        std::vector<VkDescriptorPoolSize> poolSizes{};
-        uint32_t maxSets = 1000;
-        VkDescriptorPoolCreateFlags poolFlags = 0;
+        VulkanDevice & m_device;
+        std::vector<VkDescriptorPoolSize> m_poolSizes{};
+        uint32_t m_maxSets = 1000;
+        VkDescriptorPoolCreateFlags m_poolFlags = 0;
 };
 
     DescriptorPool(
@@ -66,7 +66,7 @@ class DescriptorPool {
         uint32_t maxSets,
         VkDescriptorPoolCreateFlags poolFlags,
         const std::vector<VkDescriptorPoolSize> poolSizes);
-    ~DescriptorPool();
+    ~DescriptorPool() noexcept;
     DescriptorPool(const DescriptorPool &) = delete;
     DescriptorPool &operator=(const DescriptorPool &) = delete;
 
@@ -78,24 +78,24 @@ class DescriptorPool {
     void resetPool();
 
 private:
-    VulkanDevice &device;
-    VkDescriptorPool descriptorPool;
+    VulkanDevice& m_device;
+    VkDescriptorPool m_descriptorPool;
     friend class DescriptorWriter;
 };
 
 class DescriptorWriter {
     public:
-    DescriptorWriter(DescriptorSetLayout &setLayout, DescriptorPool &pool);
+        DescriptorWriter(DescriptorSetLayout &setLayout, DescriptorPool &pool);
     
-    DescriptorWriter &writeBuffer(uint32_t binding, VkDescriptorBufferInfo *bufferInfo);
-    DescriptorWriter &writeImage(uint32_t binding, VkDescriptorImageInfo *imageInfo);
+        DescriptorWriter &writeBuffer(uint32_t binding, VkDescriptorBufferInfo *bufferInfo);
+        DescriptorWriter &writeImage(uint32_t binding, VkDescriptorImageInfo *imageInfo);
     
-    bool build(VkDescriptorSet &set);
-    void overwrite(VkDescriptorSet &set);
+        bool build(VkDescriptorSet &set);
+        void overwrite(VkDescriptorSet &set);
 
     private:
-    DescriptorSetLayout &setLayout;
-    DescriptorPool &pool;
-    std::vector<VkWriteDescriptorSet> writes;
+        DescriptorSetLayout& m_setLayout;
+        DescriptorPool& m_pool;
+        std::vector<VkWriteDescriptorSet> m_writes;
 };
 } // namespace rtg

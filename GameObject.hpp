@@ -45,8 +45,8 @@ public:
     TransformComponent transform{};
 private:
 
-  GameObject(id_t objId) : id{objId} {}
-  id_t id;
+    explicit GameObject(id_t objId) : id{objId} {}
+    id_t id;
 
 };
 } // namespace rtg

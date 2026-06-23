@@ -1,0 +1,11 @@
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=Ib3sO5u9P79c3i6aa4pgPVORqHfHRybFh7UC
+StorageVersion: v1
+
+--Ib3sO5u9P79c3i6aa4pgPVORqHfHRybFh7UC
+
+<?xml version='1.0' encoding='UTF-8'?><ResultsList path="VulkanPortable/VulkanApp/Source Files/ObjLoader.cpp"><VersionInfos><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="IExecutionViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="InsureViolation" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.scope" resultId="IScopeProjectInfo" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IMetricsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IDupCodeViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IFlowAnalysisViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="ICodingStandardsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationInfo" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationProjectInfo" ver="2"/></VersionInfos></ResultsList>
+--Ib3sO5u9P79c3i6aa4pgPVORqHfHRybFh7UC
+
+<?xml version='1.0' encoding='UTF-8'?><ResultInfo resultId="ICodingStandardsViolation" ownerId="com.parasoft.xtest.checkers.api.standards" violKeys="null"><StdViol msg="The 'cornerTokens' array should not be used" ln="72" sev="4" auth="965098" rule="STL-37-DOWNGRADED" tool="c++test" cat="STL-37" lang="cpp" locType="sr" config="1" hash="-21142152" locStartln="72" locStartPos="28" locEndLn="72" locEndPos="29" locFile="VulkanPortable/VulkanApp/Source Files/ObjLoader.cpp"/></ResultInfo>
+--Ib3sO5u9P79c3i6aa4pgPVORqHfHRybFh7UC

@@ -52,10 +52,10 @@ public:
     VkResult acquireNextImage(uint32_t *imageIndex);
     VkResult submitCommandBuffers(const VkCommandBuffer *buffers, uint32_t *imageIndex);
 
-    bool compareSwapFormats(const VulkanSwapchain &swapChain) const {
-    return swapChain.swapChainDepthFormat == swapChainDepthFormat &&
-           swapChain.swapChainImageFormat == swapChainImageFormat;
-    } 
+    bool compareSwapFormats(const VulkanSwapchain& other) const {
+        return other.swapChainDepthFormat == swapChainDepthFormat &&
+            other.swapChainImageFormat == swapChainImageFormat;
+    }
 
 private:
     void init();
@@ -78,7 +78,7 @@ private:
     VkExtent2D swapChainExtent;
 
     std::vector<VkFramebuffer> swapChainFramebuffers;
-    VkRenderPass renderPass;
+    VkRenderPass renderPass = VK_NULL_HANDLE;
 
     std::vector<VkImage> depthImages;
     std::vector<VkDeviceMemory> depthImageMemorys;
@@ -89,8 +89,8 @@ private:
     VulkanDevice& device;
     VkExtent2D windowExtent;
 
-    VkSwapchainKHR swapChain;
-    std::shared_ptr<VulkanSwapchain> oldSwapChain;
+    VkSwapchainKHR swapChain = VK_NULL_HANDLE;
+    std::shared_ptr<VulkanSwapchain> oldSwapChain = nullptr;
 
     std::vector<VkSemaphore> imageAvailableSemaphores;
     std::vector<VkSemaphore> renderFinishedSemaphores;

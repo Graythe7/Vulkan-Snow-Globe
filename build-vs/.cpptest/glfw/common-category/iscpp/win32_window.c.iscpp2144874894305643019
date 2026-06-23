@@ -1,0 +1,6 @@
+fileName=C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-src\src\win32_window.c
+isCpp=
+compilerOpts=-I"C:\Program Files\Parasoft\C++test for Visual Studio (x86_64)\10.7\engine\runtime\include" /Zi /W3 /Od /Ob0 /RTC1 /MDd /fp:precise /Gd /GS /I"C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-src\include" /I"C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-src\src" /I"C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-build\src" /D"_UNICODE" /D"UNICODE" /D"WIN32" /D"_WINDOWS" /D"_GLFW_USE_CONFIG_H" /D"UNICODE" /D"_UNICODE" /D"_CRT_SECURE_NO_WARNINGS" /D"CMAKE_INTDIR=\"Debug\"" /WX- /nologo /diagnostics:column -DPARASOFT_CPPTEST -I.
+compilerId=vc_14_3-64
+workingDir=C:\Users\965098\source\repos\Graythe7\Final_Lab\build-vs\_deps\glfw-build\src\
+advancedOptionsHash=0

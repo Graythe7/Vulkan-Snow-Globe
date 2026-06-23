@@ -35,14 +35,14 @@ public:
         void loadModel(const std::string &filepath);
     };
 
-    VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder);
+    VulkanModel(VulkanDevice& targetDevice, const VulkanModel::Builder& builder);
     ~VulkanModel();
 
     VulkanModel(const VulkanModel&) = delete;
     VulkanModel& operator=(const VulkanModel&) = delete;
 
     static std::unique_ptr<VulkanModel> createModelFromFile(
-    VulkanDevice &device, const std::string &filepath);
+        VulkanDevice& targetDevice, const std::string& filepath);
 
     // Binds the model's vertex and index buffers to the provided command buffer
     void bind(VkCommandBuffer commandBuffer);

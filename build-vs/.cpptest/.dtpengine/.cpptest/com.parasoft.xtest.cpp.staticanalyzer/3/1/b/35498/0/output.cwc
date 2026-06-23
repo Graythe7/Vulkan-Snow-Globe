@@ -479,16 +479,6 @@
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\GameObject.hpp
-<c>CODSTA-CPP-04
-<b>Constructor 'GameObject' allowing conversion should be made explicit
-<l>48
-<k>3
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\VulkanModel.hpp
 <c>CODSTA-CPP-30
 <b>Consider declare operator '==' as a non-member function
@@ -550,18 +540,8 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
-<c>CODSTA-MCPP-23
-<b>Class 'Buffer' should be final
-<l>6
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
 <c>OPT-13
-<b>Members 'alignmentSize, instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
+<b>Members 'm_alignmentSize, m_instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
 <l>6
 <k>7
 <s>false

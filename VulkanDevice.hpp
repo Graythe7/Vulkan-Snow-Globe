@@ -34,7 +34,7 @@ public:
 #else
   const bool enableValidationLayers = true;
 #endif
-    VulkanDevice(VulkanWindow& window);
+    explicit VulkanDevice(VulkanWindow& window);
     ~VulkanDevice();
 
     //No copy or move semantics for this class (Resource Management)

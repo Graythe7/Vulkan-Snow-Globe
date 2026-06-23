@@ -18,7 +18,12 @@ PointLightSystem::PointLightSystem(
 }
 
 PointLightSystem::~PointLightSystem() {
-  vkDestroyPipelineLayout(vulkanDevice.getDevice(), pipelineLayout, nullptr);
+    try {
+        vkDestroyPipelineLayout(vulkanDevice.getDevice(), pipelineLayout, nullptr);
+    }
+    catch (...) {
+        // Destructors must not throw exceptions; swallow any potential errors here
+    }
 }
 
 void PointLightSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout) {

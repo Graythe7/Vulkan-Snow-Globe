@@ -2,8 +2,8 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>CODSTA-CPP-11
 <b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>45
-<k>4
+<l>54
+<k>6
 <s>false
 <N>
 <f>
@@ -12,8 +12,8 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>CODSTA-CPP-11
 <b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>45
-<k>67
+<l>54
+<k>73
 <s>false
 <N>
 <f>
@@ -22,8 +22,8 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>CODSTA-CPP-11
 <b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>62
-<k>4
+<l>68
+<k>6
 <s>false
 <N>
 <f>
@@ -32,8 +32,8 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>CODSTA-CPP-11
 <b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>62
-<k>53
+<l>68
+<k>57
 <s>false
 <N>
 <f>
@@ -42,8 +42,8 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>CODSTA-CPP-11
 <b>Use a C++-style cast instead of a C-style cast to the 'char *' type
-<l>67
-<k>23
+<l>74
+<k>27
 <s>false
 <N>
 <f>
@@ -51,7 +51,7 @@
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>INIT-10
-<b>List members in an initialization list should be in the order in which they are declared ['device', 'instanceCount', 'instanceSize', 'usageFlags', 'memoryPropertyFlags']
+<b>List members in an initialization list should be in the order in which they are declared ['m_device', 'm_instanceCount', 'm_instanceSize', 'm_usageFlags', 'm_memoryPropertyFlags']
 <l>20
 <k>9
 <s>false
@@ -62,7 +62,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>MISRA2004-16_7
 <b>Pass parameter "data" with const specifier
-<l>61
+<l>67
 <k>34
 <s>false
 <N>
@@ -72,7 +72,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfo' is passed by value
-<l>94
+<l>101
 <k>32
 <s>false
 <N>
@@ -82,7 +82,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfoForIndex' is passed by value
-<l>111
+<l>118
 <k>32
 <s>false
 <N>
@@ -92,7 +92,7 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>CODSTA-CPP-54
 <b>Member function 'writeToBuffer' should be declared as const
-<l>61
+<l>67
 <k>14
 <s>false
 <N>
@@ -102,108 +102,18 @@
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
 <c>CODSTA-CPP-54
 <b>Member function 'descriptorInfo' should be declared as const
-<l>94
+<l>101
 <k>32
 <s>false
 <N>
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
-<c>CODSTA-MCPP-23
-<b>Class 'Buffer' should be final
-<l>6
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>CODSTA-45
-<b>The parameter 'device' hides a member variable declared in class 'Buffer'
-<l>21
-<k>19
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>CODSTA-45
-<b>The parameter 'instanceSize' hides a member variable declared in class 'Buffer'
-<l>22
-<k>18
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>CODSTA-45
-<b>The parameter 'instanceCount' hides a member variable declared in class 'Buffer'
-<l>23
-<k>14
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>CODSTA-45
-<b>The parameter 'usageFlags' hides a member variable declared in class 'Buffer'
-<l>24
-<k>24
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>CODSTA-45
-<b>The parameter 'memoryPropertyFlags' hides a member variable declared in class 'Buffer'
-<l>25
-<k>27
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>CODSTA-45
-<b>The parameter 'instanceSize' hides a member variable declared in class 'Buffer'
-<l>13
-<k>48
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>EXCEPT-01
-<b>Destructor '~Buffer' should not call function 'unmap' that is not in try context
-<l>38
-<k>3
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>EXCEPT-01
-<b>Destructor '~Buffer' should not call function 'getDevice' that is not in try context
-<l>39
-<k>19
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.cpp
-<c>EXCEPT-01
-<b>Destructor '~Buffer' should not call function 'getDevice' that is not in try context
-<l>40
-<k>16
+<c>INIT-06
+<b>Constructor does not initialize members: 'm_m_usageFlags'
+<l>20
+<k>9
 <s>false
 <N>
 <f>
@@ -213,7 +123,7 @@
 <c>INIT-14
 <b>Assignment in constructor 'Buffer' found. Use constructor initialization list instead
 <l>32
-<k>3
+<k>5
 <s>false
 <N>
 <f>
@@ -223,7 +133,7 @@
 <c>INIT-14
 <b>Assignment in constructor 'Buffer' found. Use constructor initialization list instead
 <l>33
-<k>3
+<k>5
 <s>false
 <N>
 <f>
@@ -231,7 +141,7 @@
 <->
 <F>C:\Users\965098\source\repos\Graythe7\Final_Lab\Buffer.hpp
 <c>OPT-13
-<b>Members 'alignmentSize, instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
+<b>Members 'm_alignmentSize, m_instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
 <l>6
 <k>7
 <s>false

@@ -111,4 +111,7 @@
       <UniqueIdentifier>{6443741A-04D1-32E0-A8D9-49BB87E5BD1C}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
 </Project>

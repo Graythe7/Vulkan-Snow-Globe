@@ -8,18 +8,25 @@
 
 namespace rtg {
 VulkanPipeline::VulkanPipeline(
-    VulkanDevice& device,
+    VulkanDevice& targetDevice,
     const std::string& vertFilepath,
     const std::string& fragFilepath,
     const PipelineConfigInfo& configInfo
-    ) : device(device) {
+    ) : device(targetDevice) {
     createGraphicsPipeline(vertFilepath, fragFilepath, configInfo);
 }
 
 VulkanPipeline::~VulkanPipeline() {
-    vkDestroyShaderModule(device.getDevice(), vertShaderModule, nullptr);
-    vkDestroyShaderModule(device.getDevice(), fragShaderModule, nullptr);
-    vkDestroyPipeline(device.getDevice(), graphicsPipeline, nullptr);
+    try {
+        VkDevice dev = device.getDevice();
+        vkDestroyShaderModule(dev, vertShaderModule, nullptr);
+        vkDestroyShaderModule(dev, fragShaderModule, nullptr);
+        vkDestroyPipeline(dev, graphicsPipeline, nullptr);
+    }
+    catch (...) {
+        // Suppress any exceptions to prevent them from leaving the destructor
+        std::cerr << "Critical: Exception caught in ~VulkanPipeline!\n";
+    }
 }
 
 std::vector<char> VulkanPipeline::readFile(const std::string& filepath) {
