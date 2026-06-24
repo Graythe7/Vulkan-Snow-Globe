@@ -8,18 +8,25 @@
 
 namespace rtg {
 VulkanPipeline::VulkanPipeline(
-    VulkanDevice& device,
+    VulkanDevice& targetDevice,
     const std::string& vertFilepath,
     const std::string& fragFilepath,
     const PipelineConfigInfo& configInfo
-    ) : device(device) {
+    ) : targetDevice(targetDevice) {
     createGraphicsPipeline(vertFilepath, fragFilepath, configInfo);
 }
 
 VulkanPipeline::~VulkanPipeline() {
-    vkDestroyShaderModule(device.getDevice(), vertShaderModule, nullptr);
-    vkDestroyShaderModule(device.getDevice(), fragShaderModule, nullptr);
-    vkDestroyPipeline(device.getDevice(), graphicsPipeline, nullptr);
+    try {
+        VkDevice dev = targetDevice.getDevice();
+        vkDestroyShaderModule(dev, vertShaderModule, nullptr);
+        vkDestroyShaderModule(dev, fragShaderModule, nullptr);
+        vkDestroyPipeline(dev, graphicsPipeline, nullptr);
+    }
+    catch (...) {
+        // Suppress any exceptions to prevent them from leaving the destructor
+        std::cerr << "Critical: Exception caught in ~VulkanPipeline!\n";
+    }
 }
 
 std::vector<char> VulkanPipeline::readFile(const std::string& filepath) {
@@ -117,7 +124,7 @@ void VulkanPipeline::createGraphicsPipeline(
     pipelineInfo.basePipelineHandle = VK_NULL_HANDLE;
 
      if (vkCreateGraphicsPipelines(
-          device.getDevice(),
+          targetDevice.getDevice(),
           VK_NULL_HANDLE,
           1,
           &pipelineInfo,
@@ -125,19 +132,6 @@ void VulkanPipeline::createGraphicsPipeline(
           &graphicsPipeline) != VK_SUCCESS) {
     throw std::runtime_error("failed to create graphics pipeline");
   }
-
-    // auto bindingDescriptions = VulkanModel::Vertex::getBindingDescriptions();
-    // auto attributeDescriptions = VulkanModel::Vertex::getAttributeDescriptions();
-
-    // Vertex input state (describes format of vertex data)
-    // vertexInputInfo.vertexAttributeDescriptionCount = static_cast<uint32_t>(attributeDescriptions.size());
-    // vertexInputInfo.vertexBindingDescriptionCount = static_cast<uint32_t>(bindingDescriptions.size());
-    // vertexInputInfo.pVertexAttributeDescriptions = attributeDescriptions.data();
-    // vertexInputInfo.pVertexBindingDescriptions = bindingDescriptions.data();
-
-    // if (vkCreateGraphicsPipelines(device.getDevice(), VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &graphicsPipeline) != VK_SUCCESS) {
-    //     throw std::runtime_error("failed to create graphics pipeline!");
-    // }
 }
 
 void VulkanPipeline::createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule) {
@@ -146,7 +140,7 @@ void VulkanPipeline::createShaderModule(const std::vector<char>& code, VkShaderM
     createInfo.codeSize = code.size();
     createInfo.pCode = reinterpret_cast<const uint32_t*>(code.data());
 
-    if (vkCreateShaderModule(device.getDevice(), &createInfo, nullptr, shaderModule) != VK_SUCCESS) {
+    if (vkCreateShaderModule(targetDevice.getDevice(), &createInfo, nullptr, shaderModule) != VK_SUCCESS) {
         throw std::runtime_error("failed to create shader module!");
     }
 }
