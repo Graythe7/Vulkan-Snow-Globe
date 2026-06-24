@@ -32,8 +32,8 @@ void VulkanWindow::createWindowSurface(VkInstance instance, VkSurfaceKHR* surfac
         throw std::runtime_error("Failed to create window surface!");
     }
 }
-void VulkanWindow::framebufferResizeCallback(GLFWwindow *window, int width, int height) {
-  auto windowPtr = reinterpret_cast<VulkanWindow*>(glfwGetWindowUserPointer(window));
+void VulkanWindow::framebufferResizeCallback(GLFWwindow *_window, int width, int height) {
+  auto windowPtr = reinterpret_cast<VulkanWindow*>(glfwGetWindowUserPointer(_window));
   windowPtr->framebufferResized = true;
   windowPtr->m_width = width;
   windowPtr->m_height = height;
