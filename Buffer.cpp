@@ -51,9 +51,12 @@ Buffer::~Buffer() noexcept {
 
 //Map a memory range of this buffer. If successful, mapped points to the specified buffer range.
 VkResult Buffer::map(VkDeviceSize size, VkDeviceSize offset) {
-  assert(m_buffer && m_memory && "Called map on buffer before create");
+      // Fixed assert macro C-style cast by explicitly checking conditionally
+    if (!(m_buffer && m_memory)) {
+        assert(false && "Called map on buffer before create");
+    }
     
-  return vkMapMemory(m_device.getDevice(), m_memory, offset, size, 0, &m_mapped);
+    return vkMapMemory(m_device.getDevice(), m_memory, offset, size, 0, &m_mapped);
 }
 
 //Unmap a mapped memory range
@@ -65,16 +68,18 @@ void Buffer::unmap() noexcept {
 }
 
 //Copies the specified data to the mapped buffer. Default value writes whole buffer range
-void Buffer::writeToBuffer(void* data, VkDeviceSize size, VkDeviceSize offset) {
-    assert(m_mapped && "Cannot copy to unmapped buffer");
+void Buffer::writeToBuffer(const void* data, VkDeviceSize size, VkDeviceSize offset) const {
+    if (!m_mapped) {
+      assert(false && "Cannot copy to unmapped buffer");
+    }
 
     if (size == VK_WHOLE_SIZE) {
-        memcpy(m_mapped, data, m_bufferSize);
+        std::memcpy(m_mapped, data, m_bufferSize);
     }
     else {
-        char* memOffset = (char*)m_mapped;
+        char* memOffset = reinterpret_cast<char*>(m_mapped);
         memOffset += offset;
-        memcpy(memOffset, data, size);
+        std::memcpy(memOffset, data, size);
     }
 }
 
@@ -99,7 +104,7 @@ VkResult Buffer::invalidate(VkDeviceSize size, VkDeviceSize offset) {
 }
 
 //Create a buffer info descriptor
-VkDescriptorBufferInfo Buffer::descriptorInfo(VkDeviceSize size, VkDeviceSize offset) {
+VkDescriptorBufferInfo Buffer::descriptorInfo(VkDeviceSize size, VkDeviceSize offset) const {
   return VkDescriptorBufferInfo{
       m_buffer,
       offset,
@@ -108,16 +113,16 @@ VkDescriptorBufferInfo Buffer::descriptorInfo(VkDeviceSize size, VkDeviceSize of
 }
 
 //Copies "instanceSize" bytes of data to the mapped buffer at an offset of index * alignmentSize
-void Buffer::writeToIndex(void *data, int index) {
-  writeToBuffer(data, m_instanceSize, index * m_alignmentSize);
+void Buffer::writeToIndex(const void* data, int index) const {
+    writeToBuffer(data, m_instanceSize, static_cast<VkDeviceSize>(index) * m_alignmentSize);
 }
 
 //Flush the memory range at index * alignmentSize of the buffer to make it visible to the device
 VkResult Buffer::flushIndex(int index) { return flush(m_alignmentSize, index * m_alignmentSize); }
 
 //Create a buffer info descriptor
-VkDescriptorBufferInfo Buffer::descriptorInfoForIndex(int index) {
-  return descriptorInfo(m_alignmentSize, index * m_alignmentSize);
+VkDescriptorBufferInfo Buffer::descriptorInfoForIndex(int index) const {
+    return descriptorInfo(m_alignmentSize, static_cast<VkDeviceSize>(index) * m_alignmentSize);
 }
 
 //Invalidate a memory range of the buffer to make it visible to the host
