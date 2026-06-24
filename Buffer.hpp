@@ -3,7 +3,7 @@
 #include "VulkanDevice.hpp"
 
 namespace rtg {
-class Buffer {
+class Buffer final {
 public:
     Buffer(
         VulkanDevice& device,
@@ -12,13 +12,13 @@ public:
         VkBufferUsageFlags usageFlags,
         VkMemoryPropertyFlags memoryPropertyFlags,
         VkDeviceSize minOffsetAlignment = 1);
-    ~Buffer();
+    ~Buffer() noexcept;
 
     Buffer(const Buffer&) = delete;
     Buffer& operator=(const Buffer&) = delete;
 
     VkResult map(VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
-    void unmap();
+    void unmap() noexcept;
 
     void writeToBuffer(void* data, VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
     VkResult flush(VkDeviceSize size = VK_WHOLE_SIZE, VkDeviceSize offset = 0);
@@ -30,28 +30,29 @@ public:
     VkDescriptorBufferInfo descriptorInfoForIndex(int index);
     VkResult invalidateIndex(int index);
 
-    VkBuffer getBuffer() const { return buffer; }
-    void* getMappedMemory() const { return mapped; }
-    uint32_t getInstanceCount() const { return instanceCount; }
-    VkDeviceSize getInstanceSize() const { return instanceSize; }
-    VkDeviceSize getAlignmentSize() const { return instanceSize; }
-    VkBufferUsageFlags getUsageFlags() const { return usageFlags; }
-    VkMemoryPropertyFlags getMemoryPropertyFlags() const { return memoryPropertyFlags; }
-    VkDeviceSize getBufferSize() const { return bufferSize; }
+    VkBuffer getBuffer() const { return m_buffer; }
+    void* getMappedMemory() const { return m_mapped; }
+    uint32_t getInstanceCount() const { return m_instanceCount; }
+    VkDeviceSize getInstanceSize() const { return m_instanceSize; }
+    VkDeviceSize getAlignmentSize() const { return m_alignmentSize; }
+    VkBufferUsageFlags getUsageFlags() const { return m_usageFlags; }
+    VkMemoryPropertyFlags getMemoryPropertyFlags() const { return m_memoryPropertyFlags; }
+    VkDeviceSize getBufferSize() const { return m_bufferSize; }
 
 private:
-    static VkDeviceSize getAlignment(VkDeviceSize instanceSize, VkDeviceSize minOffsetAlignment);
+    static VkDeviceSize getAlignment(VkDeviceSize size, VkDeviceSize minOffsetAlignment);
 
-    VulkanDevice& device;
-    void* mapped = nullptr;
-    VkBuffer buffer = VK_NULL_HANDLE;
-    VkDeviceMemory memory = VK_NULL_HANDLE;
+    // Member variables prefixed with m_ to prevent shadowing warnings
+    VulkanDevice& m_device;
+    void* m_mapped = nullptr;
+    VkBuffer m_buffer = VK_NULL_HANDLE;
+    VkDeviceMemory m_memory = VK_NULL_HANDLE;
 
-    VkDeviceSize bufferSize;
-    uint32_t instanceCount;
-    VkDeviceSize instanceSize;
-    VkDeviceSize alignmentSize;
-    VkBufferUsageFlags usageFlags;
-    VkMemoryPropertyFlags memoryPropertyFlags;
+    VkDeviceSize m_bufferSize;
+    uint32_t m_instanceCount;
+    VkDeviceSize m_instanceSize;
+    VkDeviceSize m_alignmentSize;
+    VkBufferUsageFlags m_usageFlags; 
+    VkMemoryPropertyFlags m_memoryPropertyFlags;
 };
 } // namespace rtg
