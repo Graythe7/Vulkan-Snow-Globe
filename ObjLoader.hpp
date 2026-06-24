@@ -29,7 +29,7 @@ struct ObjModelData {
     std::vector<uint32_t> indices{};
 };
 
-class ObjLoader {
+class ObjLoader final{
 public:
     // Parses a .obj file and populates the output vertices and indices
     static bool loadModel(const std::string& filepath, ObjModelData& outData, std::string& outError);
@@ -38,15 +38,15 @@ public:
 } // namespace rtg
 
 // Custom hash function to enable fast vertex deduplication using std::unordered_map
-namespace std {
-template <>
+namespace std { // Open std namespace
+template <> // Uncomment template specialization
 struct hash<rtg::ObjModelData::Vertex> {
-    size_t operator()(const rtg::ObjModelData::Vertex& vertex) const {
-        size_t h1 = hash<glm::vec3>()(vertex.position);
-        size_t h2 = hash<glm::vec3>()(vertex.color);
-        size_t h3 = hash<glm::vec3>()(vertex.normal);
-        size_t h4 = hash<glm::vec2>()(vertex.uv);
+    size_t operator()(const rtg::ObjModelData::Vertex& vertex) const { // Add opening brace {
+        const size_t h1 = std::hash<glm::vec3>()(vertex.position);
+        const size_t h2 = std::hash<glm::vec3>()(vertex.color);
+        const size_t h3 = std::hash<glm::vec3>()(vertex.normal);
+        const size_t h4 = std::hash<glm::vec2>()(vertex.uv);
         return ((((h1 ^ (h2 << 1)) >> 1) ^ h3) << 1) ^ h4;
-    }
-};
-} // namespace std
+    } // Add closing brace }
+}; // Uncomment and close struct definition
+} // Close std namespace
