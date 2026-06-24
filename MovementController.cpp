@@ -4,12 +4,14 @@
 
 namespace rtg {
 void MovementController::moveInPlaneXZ(
-        GLFWwindow* window, float dt, GameObject& gameObject) {
+        GLFWwindow* window, float dt, GameObject& gameObject) const {
     glm::vec3 rotate{0};
     if (glfwGetKey(window, keys.lookRight) == GLFW_PRESS) rotate.y += 1.f;
     if (glfwGetKey(window, keys.lookLeft) == GLFW_PRESS) rotate.y -= 1.f;
     if (glfwGetKey(window, keys.lookUp) == GLFW_PRESS) rotate.x += 1.f;
     if (glfwGetKey(window, keys.lookDown) == GLFW_PRESS) rotate.x -= 1.f;
+
+    auto& transform = gameObject.getTransform();
 
     if (glm::dot(rotate, rotate) > std::numeric_limits<float>::epsilon()) {
         gameObject.getTransform().rotation += lookSpeed * dt * glm::normalize(rotate);
@@ -18,7 +20,7 @@ void MovementController::moveInPlaneXZ(
     gameObject.getTransform().rotation.x = glm::clamp(gameObject.getTransform().rotation.x, -1.5f, 1.5f);
     gameObject.getTransform().rotation.y = glm::mod(gameObject.getTransform().rotation.y, glm::two_pi<float>());
 
-    float yaw = gameObject.getTransform().rotation.y;
+    const float yaw = gameObject.getTransform().rotation.y;
     const glm::vec3 forwardDir{sin(yaw), 0.f, cos(yaw)};
     const glm::vec3 rightDir{forwardDir.z, 0.f, -forwardDir.x};
     const glm::vec3 upDir{0.f, -1.f, 0.f};
