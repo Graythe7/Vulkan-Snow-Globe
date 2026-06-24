@@ -10,24 +10,24 @@ DescriptorSetLayout::Builder &DescriptorSetLayout::Builder::addBinding(
     VkDescriptorType descriptorType, 
     VkShaderStageFlags stageFlags, 
     uint32_t count) {
-    assert(bindings.count(binding) == 0 && "Binding already in use");
+    assert(m_bindings.count(binding) == 0 && "Binding already in use");
     VkDescriptorSetLayoutBinding layoutBinding{};
     layoutBinding.binding = binding;
     layoutBinding.descriptorType = descriptorType;
     layoutBinding.descriptorCount = count;
     layoutBinding.stageFlags = stageFlags;
-    bindings[binding] = layoutBinding;
+    m_bindings[binding] = layoutBinding;
     return *this;
 }
 
 std::unique_ptr<DescriptorSetLayout> DescriptorSetLayout::Builder::build() const {
-    return std::make_unique<DescriptorSetLayout>(device, bindings);
+    return std::make_unique<DescriptorSetLayout>(m_device, m_bindings);
 }
 
 // *************** Descriptor Set Layout *********************
 DescriptorSetLayout::DescriptorSetLayout(
     VulkanDevice &device, std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> bindings)
-    : device{device}, bindings{bindings} {
+    : m_device{device}, m_bindings{bindings} {
     std::vector<VkDescriptorSetLayoutBinding> setLayoutBindings{};
     for (auto kv : bindings) {
         setLayoutBindings.push_back(kv.second);
@@ -42,35 +42,40 @@ DescriptorSetLayout::DescriptorSetLayout(
         device.getDevice(), 
         &layoutInfo, 
         nullptr, 
-        &descriptorSetLayout) != VK_SUCCESS) {
+        &m_descriptorSetLayout) != VK_SUCCESS) {
         throw std::runtime_error("failed to create descriptor set layout!");
     }
 }
 
-DescriptorSetLayout::~DescriptorSetLayout() {
-    vkDestroyDescriptorSetLayout(device.getDevice(), descriptorSetLayout, nullptr);
+DescriptorSetLayout::~DescriptorSetLayout() noexcept {
+    try {
+        vkDestroyDescriptorSetLayout(m_device.getDevice(), m_descriptorSetLayout, nullptr);
+    }
+    catch (...) {
+        // Suppress any potential exceptions to remain exception-safe in destructor
+    }
 }
 
 // *************** Descriptor Pool Builder *********************
 DescriptorPool::Builder &DescriptorPool::Builder::addPoolSize(
         VkDescriptorType descriptorType, uint32_t count) {
-    poolSizes.push_back({descriptorType, count});
+    m_poolSizes.push_back({descriptorType, count});
     return *this;
 }
 
 DescriptorPool::Builder &DescriptorPool::Builder::setPoolFlags(
         VkDescriptorPoolCreateFlags flags) {
-    poolFlags = flags;
+    m_poolFlags = flags;
     return *this;
 }
 
 DescriptorPool::Builder &DescriptorPool::Builder::setMaxSets(uint32_t count) {
-    maxSets = count;
+    m_maxSets = count;
     return *this;
 }
 
 std::unique_ptr<DescriptorPool> DescriptorPool::Builder::build() const {
-    return std::make_unique<DescriptorPool>(device, maxSets, poolFlags, poolSizes);
+    return std::make_unique<DescriptorPool>(m_device, m_maxSets, m_poolFlags, m_poolSizes);
 }
 
 // *************** Descriptor Pool *********************
@@ -79,7 +84,7 @@ DescriptorPool::DescriptorPool(
     uint32_t maxSets,
     VkDescriptorPoolCreateFlags poolFlags,
     const std::vector<VkDescriptorPoolSize> poolSizes)
-    : device{device} {
+    : m_device{device} {
         
     VkDescriptorPoolCreateInfo poolInfo{};
     poolInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
@@ -88,13 +93,18 @@ DescriptorPool::DescriptorPool(
     poolInfo.maxSets = maxSets;
     poolInfo.flags = poolFlags;
 
-    if (vkCreateDescriptorPool(device.getDevice(), &poolInfo, nullptr, &descriptorPool) != VK_SUCCESS) {
+    if (vkCreateDescriptorPool(m_device.getDevice(), &poolInfo, nullptr, &m_descriptorPool) != VK_SUCCESS) {
         throw std::runtime_error("failed to create descriptor pool!");
     }
 }
 
-DescriptorPool::~DescriptorPool() {
-    vkDestroyDescriptorPool(device.getDevice(), descriptorPool, nullptr);
+DescriptorPool::~DescriptorPool() noexcept {
+    try {
+        vkDestroyDescriptorPool(m_device.getDevice(), m_descriptorPool, nullptr);
+    }
+    catch (...) {
+        // Suppress any potential exceptions to remain exception-safe in destructor
+    }
 }
 
 bool DescriptorPool::allocateDescriptor(
@@ -102,13 +112,13 @@ bool DescriptorPool::allocateDescriptor(
     
     VkDescriptorSetAllocateInfo allocInfo{};
     allocInfo.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO;
-    allocInfo.descriptorPool = descriptorPool;
+    allocInfo.descriptorPool = m_descriptorPool;
     allocInfo.descriptorSetCount = 1;
     allocInfo.pSetLayouts = &descriptorSetLayout;
 
     // Might want to create a "DescriptorPoolManager" class that handles this case, and builds
     // a new pool whenever an old pool fills up. But this is beyond our current scope
-    if (vkAllocateDescriptorSets(device.getDevice(), &allocInfo, &descriptor) != VK_SUCCESS) {
+    if (vkAllocateDescriptorSets(m_device.getDevice(), &allocInfo, &descriptor) != VK_SUCCESS) {
         return false;
     }
     return true;
@@ -116,25 +126,25 @@ bool DescriptorPool::allocateDescriptor(
 
 void DescriptorPool::freeDescriptors(std::vector<VkDescriptorSet> &descriptors) const {
     vkFreeDescriptorSets(
-        device.getDevice(),
-        descriptorPool,
+        m_device.getDevice(),
+        m_descriptorPool,
         static_cast<uint32_t>(descriptors.size()),
         descriptors.data());
 }
 
 void DescriptorPool::resetPool() {
-    vkResetDescriptorPool(device.getDevice(), descriptorPool, 0);
+    vkResetDescriptorPool(m_device.getDevice(), m_descriptorPool, 0);
 }
 
 // *************** Descriptor Writer *********************
 DescriptorWriter::DescriptorWriter(DescriptorSetLayout &setLayout, DescriptorPool &pool)
-    : setLayout{setLayout}, pool{pool} {}
+    : m_setLayout{setLayout}, m_pool{pool} {}
 
 DescriptorWriter &DescriptorWriter::writeBuffer(
     uint32_t binding, VkDescriptorBufferInfo *bufferInfo) {
-    assert(setLayout.bindings.count(binding) == 1 && "Layout does not contain specified binding");
+    assert(m_setLayout.m_bindings.count(binding) == 1 && "Layout does not contain specified binding");
     
-    auto &bindingDescription = setLayout.bindings[binding];
+    auto &bindingDescription = m_setLayout.m_bindings[binding];
     
     assert(
         bindingDescription.descriptorCount == 1 &&
@@ -147,15 +157,15 @@ DescriptorWriter &DescriptorWriter::writeBuffer(
     write.pBufferInfo = bufferInfo;
     write.descriptorCount = 1;
 
-    writes.push_back(write);
+    m_writes.push_back(write);
     return *this;
 }
 
 DescriptorWriter &DescriptorWriter::writeImage(
     uint32_t binding, VkDescriptorImageInfo *imageInfo) {
-    assert(setLayout.bindings.count(binding) == 1 && "Layout does not contain specified binding");
+    assert(m_setLayout.m_bindings.count(binding) == 1 && "Layout does not contain specified binding");
     
-    auto &bindingDescription = setLayout.bindings[binding];
+    auto &bindingDescription = m_setLayout.m_bindings[binding];
     
     assert(
         bindingDescription.descriptorCount == 1 &&
@@ -168,12 +178,12 @@ DescriptorWriter &DescriptorWriter::writeImage(
     write.pImageInfo = imageInfo;
     write.descriptorCount = 1;
 
-    writes.push_back(write);
+    m_writes.push_back(write);
     return *this;
 }
 
 bool DescriptorWriter::build(VkDescriptorSet &set) {
-    bool success = pool.allocateDescriptor(setLayout.getDescriptorSetLayout(), set);
+    bool success = m_pool.allocateDescriptor(m_setLayout.getDescriptorSetLayout(), set);
     if (!success) {
         return false;
     }
@@ -182,13 +192,13 @@ bool DescriptorWriter::build(VkDescriptorSet &set) {
 }
 
 void DescriptorWriter::overwrite(VkDescriptorSet &set) {
-    for (auto &write : writes) {
+    for (auto &write : m_writes) {
         write.dstSet = set;
     }
     vkUpdateDescriptorSets(
-        pool.device.getDevice(),
-        writes.size(),
-        writes.data(),
+        m_pool.m_device.getDevice(),
+        m_writes.size(),
+        m_writes.data(),
         0,
         nullptr);
 }
