@@ -92,6 +92,8 @@ class DescriptorWriter final {
     public:
         DescriptorWriter(const DescriptorWriter&) = delete;
         DescriptorWriter& operator=(const DescriptorWriter&) = delete;
+
+        DescriptorWriter(DescriptorSetLayout& setLayout, DescriptorPool& pool);
     
         DescriptorWriter& writeBuffer(uint32_t binding, const VkDescriptorBufferInfo* bufferInfo);
         DescriptorWriter& writeImage(uint32_t binding, const VkDescriptorImageInfo* imageInfo);

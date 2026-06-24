@@ -27,15 +27,13 @@ struct GlobalUbo {
 };
 
 VulkanApp::VulkanApp() {
-  globalPool =
-    DescriptorPool::Builder(device)
+    globalPool =
+        DescriptorPool::Builder(device)
         .setMaxSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT)
         .addPoolSize(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VulkanSwapchain::MAX_FRAMES_IN_FLIGHT)
         .build();
-  loadGameObjects();
+    loadGameObjects();
 }
-
-VulkanApp::~VulkanApp() {}
 
 void VulkanApp::run() {
     std::vector<std::unique_ptr<Buffer>> uboBuffers(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
@@ -76,7 +74,7 @@ void VulkanApp::run() {
     Camera camera{};
 
     auto viewerObject = GameObject::createGameObject();
-    viewerObject.transform.translation.z = -2.5f;
+    viewerObject.getTransform().translation.z = -2.5f;
     MovementController cameraController{};
 
     auto currentTime = std::chrono::high_resolution_clock::now();
@@ -84,26 +82,26 @@ void VulkanApp::run() {
     while (!window.shouldClose()) {
         glfwPollEvents();
 
-        auto newTime = std::chrono::high_resolution_clock::now();
-        float frameTime =
-              std::chrono::duration<float, std::chrono::seconds::period>(newTime - currentTime).count();
+        const auto newTime = std::chrono::high_resolution_clock::now();
+        const float frameTime =
+            std::chrono::duration<float, std::chrono::seconds::period>(newTime - currentTime).count();
         currentTime = newTime;
 
         cameraController.moveInPlaneXZ(window.getGLFWwindow(), frameTime, viewerObject);
-        camera.setViewYXZ(viewerObject.transform.translation, viewerObject.transform.rotation);
+        camera.setViewYXZ(viewerObject.getTransform().translation, viewerObject.getTransform().rotation);
 
-        float aspect = vulkanRenderer.getAspectRatio();
+        const float aspect = vulkanRenderer.getAspectRatio();
         camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 100.f);
 
-        if (auto commandBuffer = vulkanRenderer.beginFrame()) {
-          int frameIndex = vulkanRenderer.getFrameIndex();
-          FrameInfo frameInfo{
-            frameIndex,
-            frameTime,
-            commandBuffer,
-            camera,
-            globalDescriptorSets[frameIndex],
-            gameObjects};
+        if (const auto commandBuffer = vulkanRenderer.beginFrame()) {
+            const int frameIndex = vulkanRenderer.getFrameIndex();
+            FrameInfo frameInfo{
+              frameIndex,
+              frameTime,
+              commandBuffer,
+              camera,
+              globalDescriptorSets[frameIndex],
+              gameObjects };
 
           // update
           GlobalUbo ubo{};
@@ -128,23 +126,23 @@ void VulkanApp::loadGameObjects() {
   std::shared_ptr<VulkanModel> vulkanModel = 
     VulkanModel::createModelFromFile(device, "models/tree.obj");
   auto tree = GameObject::createGameObject();
-  tree.model = vulkanModel;
-  tree.transform.translation = {.2f, .0f, .0f};
-  tree.transform.scale = {.05f, .05f, .05f};
+  tree.getModel() = vulkanModel;
+  tree.getTransform().translation = {.2f, .0f, .0f};
+  tree.getTransform().scale = {.05f, .05f, .05f};
   gameObjects.emplace(tree.getId(), std::move(tree));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
   auto coloredCube = GameObject::createGameObject();
-  coloredCube.model = vulkanModel;
-  coloredCube.transform.translation = {1.5f, 0.7f, .0f};
-  coloredCube.transform.scale = {.1f, .1f, .1f};
+  coloredCube.getModel() = vulkanModel;
+  coloredCube.getTransform().translation = {1.5f, 0.7f, .0f};
+  coloredCube.getTransform().scale = {.1f, .1f, .1f};
   gameObjects.emplace(coloredCube.getId(), std::move(coloredCube));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/ground.obj");
   auto ground = GameObject::createGameObject();
-  ground.model = vulkanModel;
-  ground.transform.translation = {.0f, .0f, .0f};
-  ground.transform.scale = {.025f, .025f, .025f};
+  ground.getModel() = vulkanModel;
+  ground.getTransform().translation = {.0f, .0f, .0f};
+  ground.getTransform().scale = {.025f, .025f, .025f};
   gameObjects.emplace(ground.getId(), std::move(ground));
 }
 } // namespace rtg

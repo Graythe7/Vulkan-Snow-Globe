@@ -10,7 +10,7 @@
 #include <vector>
 
 namespace rtg {
-class RenderSystem{
+class RenderSystem final {
 public:
     RenderSystem(VulkanDevice &device, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);
     ~RenderSystem();

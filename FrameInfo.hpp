@@ -14,9 +14,7 @@ namespace rtg {
         VkDescriptorSet globalDescriptorSet;
         GameObject::Map& gameObjects;
 
-    private:
-        // Declared but intentionally left unimplemented to prevent copying
-        FrameInfo(const FrameInfo&);
-        FrameInfo& operator=(const FrameInfo&);
+        FrameInfo(const FrameInfo&) = delete;
+        FrameInfo& operator=(const FrameInfo&) = delete;
     };
 } // namespace rtg
