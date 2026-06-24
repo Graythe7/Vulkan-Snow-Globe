@@ -12,21 +12,29 @@
 namespace rtg {
 
 struct SimplePushConstantData {
-    //glm::mat4 transform{1.f};
     glm::mat4 modelMatrix{1.f};
     glm::mat4 normalMatrix{1.f};
 };
 
 
 RenderSystem::RenderSystem(
-    VulkanDevice &device, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout)
-    : device{device} {
+    VulkanDevice& vulkanDevice, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout)
+    : device{ vulkanDevice } {
     createPipelineLayout(globalSetLayout);
     createPipeline(renderPass);
 }
 
 RenderSystem::~RenderSystem() {
-    vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    try {
+        vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    }
+    catch (const std::exception& e) {
+        // Log the error if you have a logging framework, or leave it to fail silently 
+        // to prevent crashing during cleanup.
+    }
+    catch (...) {
+        // Catch-all to fully guarantee noexcept behavior
+    }
 }
 
 void RenderSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout) {
