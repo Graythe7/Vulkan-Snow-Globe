@@ -88,14 +88,14 @@ void RenderSystem::renderGameObjects(
 
     for (auto& kv : frameInfo.gameObjects) {
         auto& obj = kv.second;
-        if (obj.model == nullptr) continue;
-        // obj.transform.rotation.y = glm::mod(obj.transform.rotation.y + 0.01f, glm::two_pi<float>());
-        // obj.transform.rotation.x = glm::mod(obj.transform.rotation.x + 0.005f, glm::two_pi<float>());
+        if (obj.getModel() == nullptr) continue;
+        // obj.getTransform().rotation.y = glm::mod(obj.getTransform().rotation.y + 0.01f, glm::two_pi<float>());
+        // obj.getTransform().rotation.x = glm::mod(obj.getTransform().rotation.x + 0.005f, glm::two_pi<float>());
 
         SimplePushConstantData push{};
-        auto modelMatrix = obj.transform.mat4();
+        auto modelMatrix = obj.getTransform().mat4();
         push.modelMatrix = modelMatrix;
-        push.normalMatrix = obj.transform.normalMatrix();
+        push.normalMatrix = obj.getTransform().normalMatrix();
 
         vkCmdPushConstants(
         frameInfo.commandBuffer,
@@ -104,8 +104,8 @@ void RenderSystem::renderGameObjects(
         0,
         sizeof(SimplePushConstantData),
         &push);
-        obj.model->bind(frameInfo.commandBuffer);
-        obj.model->draw(frameInfo.commandBuffer);
+        obj.getModel()->bind(frameInfo.commandBuffer);
+        obj.getModel()->draw(frameInfo.commandBuffer);
     }
 }
 } // namespace rtg
