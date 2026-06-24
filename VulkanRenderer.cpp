@@ -12,7 +12,12 @@ VulkanRenderer::VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& devicePa
 }
 
 VulkanRenderer::~VulkanRenderer() {
-    freeCommandBuffers();
+    try {
+        freeCommandBuffers();
+    }
+    catch (...) {
+        // Destructors should never let exceptions escape
+    }
 }
 
 void VulkanRenderer::recreateSwapchain() {
