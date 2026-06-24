@@ -162,7 +162,6 @@ void VulkanSwapchain::createSwapChain() {
   createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
 
   const QueueFamilyIndices indices = device.findPhysicalQueueFamilies();
-  //uint32_t queueFamilyIndices[] = {indices.graphicsFamily, indices.presentFamily};
 
   if (indices.graphicsFamily != indices.presentFamily) {
     const uint32_t queueFamilyIndices[] = { indices.graphicsFamily, indices.presentFamily };
