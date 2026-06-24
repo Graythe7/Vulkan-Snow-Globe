@@ -12,11 +12,6 @@
 #include <vector>
 
 namespace rtg {
-// struct SwapChainSupportDetails {
-//     VkSurfaceCapabilitiesKHR capabilities;
-//     std::vector<VkSurfaceFormatKHR> formats;
-//     std::vector<VkPresentModeKHR> presentModes;
-// };
 
 class VulkanSwapchain {
 public:
@@ -40,10 +35,6 @@ public:
     uint32_t width() { return swapChainExtent.width; }
     uint32_t height() { return swapChainExtent.height; }
 
-    // VkSwapchainKHR getSwapchain() { return swapChain; }
-    // std::vector<VkImageView> getImageViews() { return swapChainImageViews; }
-
-
     float extentAspectRatio() {
     return static_cast<float>(swapChainExtent.width) / static_cast<float>(swapChainExtent.height);
     }
@@ -52,9 +43,9 @@ public:
     VkResult acquireNextImage(uint32_t *imageIndex);
     VkResult submitCommandBuffers(const VkCommandBuffer *buffers, uint32_t *imageIndex);
 
-    bool compareSwapFormats(const VulkanSwapchain &swapChain) const {
-    return swapChain.swapChainDepthFormat == swapChainDepthFormat &&
-           swapChain.swapChainImageFormat == swapChainImageFormat;
+    bool compareSwapFormats(const VulkanSwapchain &_swapChain) const {
+    return _swapChain.swapChainDepthFormat == swapChainDepthFormat &&
+           _swapChain.swapChainImageFormat == swapChainImageFormat;
     } 
 
 private:
@@ -78,7 +69,7 @@ private:
     VkExtent2D swapChainExtent;
 
     std::vector<VkFramebuffer> swapChainFramebuffers;
-    VkRenderPass renderPass;
+    VkRenderPass renderPass = VK_NULL_HANDLE;
 
     std::vector<VkImage> depthImages;
     std::vector<VkDeviceMemory> depthImageMemorys;
@@ -89,17 +80,13 @@ private:
     VulkanDevice& device;
     VkExtent2D windowExtent;
 
-    VkSwapchainKHR swapChain;
-    std::shared_ptr<VulkanSwapchain> oldSwapChain;
+    VkSwapchainKHR swapChain = VK_NULL_HANDLE;
+    std::shared_ptr<VulkanSwapchain> oldSwapChain = nullptr;
 
     std::vector<VkSemaphore> imageAvailableSemaphores;
     std::vector<VkSemaphore> renderFinishedSemaphores;
     std::vector<VkFence> inFlightFences;
     std::vector<VkFence> imagesInFlight;
     size_t currentFrame = 0;
-
-    // VkSurfaceFormatKHR chooseSwapSurfaceFormat(const std::vector<VkSurfaceFormatKHR>& availableFormats);
-    // VkPresentModeKHR chooseSwapPresentMode(const std::vector<VkPresentModeKHR>& availablePresentModes);
-    // SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device);
 };
 } // namespace rtg

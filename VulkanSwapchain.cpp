@@ -32,35 +32,41 @@ void VulkanSwapchain::init() {
 }
 
 VulkanSwapchain::~VulkanSwapchain() {
-    for (auto imageView : swapChainImageViews) {
-        vkDestroyImageView(device.getDevice(), imageView, nullptr);
-    }
-    swapChainImageViews.clear();
+    try {
+        VkDevice dev = device.getDevice(); // Pull it out once safely
 
-    if (swapChain != nullptr) {
-    vkDestroySwapchainKHR(device.getDevice(), swapChain, nullptr);
-    swapChain = nullptr;
-    }
+        for (auto imageView : swapChainImageViews) {
+            vkDestroyImageView(dev, imageView, nullptr);
+        }
+        swapChainImageViews.clear();
 
-    for (int i = 0; i < depthImages.size(); i++) {
-    vkDestroyImageView(device.getDevice(), depthImageViews[i], nullptr);
-    vkDestroyImage(device.getDevice(), depthImages[i], nullptr);
-    vkFreeMemory(device.getDevice(), depthImageMemorys[i], nullptr);
-    }
+        if (swapChain != nullptr) {
+            vkDestroySwapchainKHR(dev, swapChain, nullptr);
+            swapChain = nullptr;
+        }
 
-    for (auto framebuffer : swapChainFramebuffers) {
-    vkDestroyFramebuffer(device.getDevice(), framebuffer, nullptr);
-    }
+        for (size_t i = 0; i < depthImages.size(); i++) {
+            vkDestroyImageView(dev, depthImageViews[i], nullptr);
+            vkDestroyImage(dev, depthImages[i], nullptr);
+            vkFreeMemory(dev, depthImageMemorys[i], nullptr);
+        }
 
-    vkDestroyRenderPass(device.getDevice(), renderPass, nullptr);
+        for (auto framebuffer : swapChainFramebuffers) {
+            vkDestroyFramebuffer(dev, framebuffer, nullptr);
+        }
 
-    // cleanup synchronization objects
-    for (size_t i = 0; i < MAX_FRAMES_IN_FLIGHT; i++) {
-    vkDestroySemaphore(device.getDevice(), renderFinishedSemaphores[i], nullptr);
-    vkDestroySemaphore(device.getDevice(), imageAvailableSemaphores[i], nullptr);
-    vkDestroyFence(device.getDevice(), inFlightFences[i], nullptr);
+        vkDestroyRenderPass(dev, renderPass, nullptr);
+
+        // cleanup synchronization objects
+        for (size_t i = 0; i < MAX_FRAMES_IN_FLIGHT; i++) {
+            vkDestroySemaphore(dev, renderFinishedSemaphores[i], nullptr);
+            vkDestroySemaphore(dev, imageAvailableSemaphores[i], nullptr);
+            vkDestroyFence(dev, inFlightFences[i], nullptr);
+        }
     }
-    //vkDestroySwapchainKHR(device.getDevice(), swapChain, nullptr);
+    catch (...) {
+        std::cerr << "Critical: Exception escaped into VulkanSwapchain destructor!\n";
+    }
 }
 
 VkResult VulkanSwapchain::acquireNextImage(uint32_t *imageIndex) {
@@ -279,15 +285,14 @@ void VulkanSwapchain::createFramebuffers() {
   for (size_t i = 0; i < imageCount(); i++) {
     std::array<VkImageView, 2> attachments = {swapChainImageViews[i], depthImageViews[i]};
 
-    VkExtent2D swapChainExtent = getSwapChainExtent();
-    VkFramebufferCreateInfo framebufferInfo = {};
-    framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
-    framebufferInfo.renderPass = renderPass;
-    framebufferInfo.attachmentCount = static_cast<uint32_t>(attachments.size());
-    framebufferInfo.pAttachments = attachments.data();
-    framebufferInfo.width = swapChainExtent.width;
-    framebufferInfo.height = swapChainExtent.height;
-    framebufferInfo.layers = 1;
+      VkFramebufferCreateInfo framebufferInfo = {};
+      framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
+      framebufferInfo.renderPass = renderPass;
+      framebufferInfo.attachmentCount = static_cast<uint32_t>(attachments.size());
+      framebufferInfo.pAttachments = attachments.data();
+      framebufferInfo.width = swapChainExtent.width;  // Using class member
+      framebufferInfo.height = swapChainExtent.height; // Using class member
+      framebufferInfo.layers = 1;
 
     if (vkCreateFramebuffer(
             device.getDevice(),
@@ -302,7 +307,7 @@ void VulkanSwapchain::createFramebuffers() {
 void VulkanSwapchain::createDepthResources() {
   VkFormat depthFormat = findDepthFormat();
   swapChainDepthFormat = depthFormat;
-  VkExtent2D swapChainExtent = getSwapChainExtent();
+  //VkExtent2D swapChainExtent = getSwapChainExtent();
 
   depthImages.resize(imageCount());
   depthImageMemorys.resize(imageCount());
