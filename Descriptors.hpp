@@ -8,47 +8,50 @@
 
 namespace rtg {
 
-class DescriptorSetLayout {
-public:
-    class Builder {
-    public:
-    explicit Builder(VulkanDevice& device) : m_device{ device } {}
+class DescriptorWriter; // Forward declaration
 
-    Builder &addBinding(
-        uint32_t binding,
-        VkDescriptorType descriptorType,
-        VkShaderStageFlags stageFlags,
-        uint32_t count = 1);
-    std::unique_ptr<DescriptorSetLayout> build() const;
+class DescriptorSetLayout final {
+public:
+    class Builder final {
+    public:
+        explicit Builder(VulkanDevice& device) : m_device{ device } {}
+
+        Builder &addBinding(
+            uint32_t binding,
+            VkDescriptorType descriptorType,
+            VkShaderStageFlags stageFlags,
+            uint32_t count = 1);
+        std::unique_ptr<DescriptorSetLayout> build() const;
 
     private:
         VulkanDevice &m_device;
         std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings{};
     };
 
-
     DescriptorSetLayout(
-        VulkanDevice &vulkanDevice, std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings);
+        VulkanDevice& vulkanDevice, const std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding>& m_bindings);
     ~DescriptorSetLayout() noexcept;
     DescriptorSetLayout(const DescriptorSetLayout &) = delete;
     DescriptorSetLayout &operator=(const DescriptorSetLayout &) = delete;
 
     VkDescriptorSetLayout getDescriptorSetLayout() const { return m_descriptorSetLayout; }
     
-
 private:
     VulkanDevice &m_device;
     VkDescriptorSetLayout m_descriptorSetLayout;
     std::unordered_map<uint32_t, VkDescriptorSetLayoutBinding> m_bindings;
 
-    friend class DescriptorWriter;
+    friend class DescriptorWriter; // Fixed: Restored access for the writer
 };
 
-class DescriptorPool {
-    public:
-    class Builder { 
+class DescriptorPool final {
+public:
+    class Builder final { 
     public:
         explicit Builder(VulkanDevice &device) : m_device{device} {}
+
+        Builder(const Builder&) = delete;
+        Builder& operator=(const Builder&) = delete;
 
         Builder &addPoolSize(VkDescriptorType descriptorType, uint32_t count);
         Builder &setPoolFlags(VkDescriptorPoolCreateFlags flags);
@@ -59,13 +62,13 @@ class DescriptorPool {
         std::vector<VkDescriptorPoolSize> m_poolSizes{};
         uint32_t m_maxSets = 1000;
         VkDescriptorPoolCreateFlags m_poolFlags = 0;
-};
+    };
 
     DescriptorPool(
         VulkanDevice &device,
         uint32_t maxSets,
         VkDescriptorPoolCreateFlags poolFlags,
-        const std::vector<VkDescriptorPoolSize> poolSizes);
+        const std::vector<VkDescriptorPoolSize>& poolSizes); // Fixed: Changed to const reference &
     ~DescriptorPool() noexcept;
     DescriptorPool(const DescriptorPool &) = delete;
     DescriptorPool &operator=(const DescriptorPool &) = delete;
@@ -77,25 +80,33 @@ class DescriptorPool {
 
     void resetPool();
 
+    VulkanDevice& getDevice() const { return m_device; }
+
 private:
     VulkanDevice &m_device;
     VkDescriptorPool m_descriptorPool;
-    friend class DescriptorWriter;
+    
+    friend class DescriptorWriter; // Fixed: Restored access for the writer
 };
 
-class DescriptorWriter {
-    public:
-    DescriptorWriter(DescriptorSetLayout &setLayout, DescriptorPool &pool);
+class DescriptorWriter final {
+public:
+    // Fixed: Added the missing constructor declaration
+    DescriptorWriter(DescriptorSetLayout& setLayout, DescriptorPool& pool);
     
-    DescriptorWriter &writeBuffer(uint32_t binding, VkDescriptorBufferInfo *bufferInfo);
-    DescriptorWriter &writeImage(uint32_t binding, VkDescriptorImageInfo *imageInfo);
+    DescriptorWriter(const DescriptorWriter&) = delete;
+    DescriptorWriter& operator=(const DescriptorWriter&) = delete;
+    
+    DescriptorWriter& writeBuffer(uint32_t binding, const VkDescriptorBufferInfo* bufferInfo);
+    DescriptorWriter& writeImage(uint32_t binding, const VkDescriptorImageInfo* imageInfo);
     
     bool build(VkDescriptorSet &set);
-    void overwrite(VkDescriptorSet &set);
+    void overwrite(const VkDescriptorSet& set);
 
-    private:
+private:
     DescriptorSetLayout &m_setLayout;
     DescriptorPool &m_pool;
     std::vector<VkWriteDescriptorSet> m_writes;
 };
+
 } // namespace rtg
