@@ -9,8 +9,8 @@
 
 namespace rtg {
 
-VulkanModel::VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder)
-    : device(device) {
+VulkanModel::VulkanModel(VulkanDevice& targetDevice, const VulkanModel::Builder& builder)
+    : targetDevice(targetDevice) {
     createVertexBuffers(builder.vertices);
     createIndexBuffers(builder.indices); 
 }
@@ -18,10 +18,10 @@ VulkanModel::VulkanModel(VulkanDevice& device, const VulkanModel::Builder& build
 VulkanModel::~VulkanModel() {}
 
 std::unique_ptr<VulkanModel> VulkanModel::createModelFromFile(
-    VulkanDevice &device, const std::string &filepath) {
+    VulkanDevice &targetDevice, const std::string &filepath) {
   Builder builder{};
   builder.loadModel(filepath);
-  return std::make_unique<VulkanModel>(device, builder);
+  return std::make_unique<VulkanModel>(targetDevice, builder);
 }
 
 void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
@@ -32,7 +32,7 @@ void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
 
 
     Buffer stagingBuffer(
-        device,
+        targetDevice,
         vertexSize,
         vertexCount,
         VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
@@ -43,13 +43,13 @@ void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
     stagingBuffer.writeToBuffer((void *)vertices.data());
 
     vertexBuffer = std::make_unique<Buffer>(
-        device,
+        targetDevice,
         vertexSize,
         vertexCount,
         VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
         VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 
-    device.copyBuffer(stagingBuffer.getBuffer(), vertexBuffer->getBuffer(), bufferSize);
+    targetDevice.copyBuffer(stagingBuffer.getBuffer(), vertexBuffer->getBuffer(), bufferSize);
 }
 
 
@@ -65,7 +65,7 @@ void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
     uint32_t indexSize = sizeof(indices[0]);
 
     Buffer stagingBuffer(
-        device,
+        targetDevice,
         indexSize,
         indexCount,
         VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
@@ -77,13 +77,13 @@ void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
 
 
     indexBuffer = std::make_unique<Buffer>(
-        device,
+        targetDevice,
         indexSize,
         indexCount,
         VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
         VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 
-    device.copyBuffer(stagingBuffer.getBuffer(), indexBuffer->getBuffer(), bufferSize);
+    targetDevice.copyBuffer(stagingBuffer.getBuffer(), indexBuffer->getBuffer(), bufferSize);
 }
 
 
