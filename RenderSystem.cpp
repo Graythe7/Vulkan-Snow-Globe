@@ -93,7 +93,7 @@ void RenderSystem::renderGameObjects(
         // obj.getTransform().rotation.x = glm::mod(obj.getTransform().rotation.x + 0.005f, glm::two_pi<float>());
 
         SimplePushConstantData push{};
-        auto modelMatrix = obj.getTransform().mat4();
+        const auto modelMatrix = obj.getTransform().mat4();
         push.modelMatrix = modelMatrix;
         push.normalMatrix = obj.getTransform().normalMatrix();
 
