@@ -35,8 +35,6 @@ VulkanApp::VulkanApp() {
   loadGameObjects();
 }
 
-VulkanApp::~VulkanApp() {}
-
 void VulkanApp::run() {
     std::vector<std::unique_ptr<Buffer>> uboBuffers(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
       for (int i = 0; i < uboBuffers.size(); i++) {
@@ -84,19 +82,19 @@ void VulkanApp::run() {
     while (!window.shouldClose()) {
         glfwPollEvents();
 
-        auto newTime = std::chrono::high_resolution_clock::now();
-        float frameTime =
+        const auto newTime = std::chrono::high_resolution_clock::now();
+        const float frameTime =
               std::chrono::duration<float, std::chrono::seconds::period>(newTime - currentTime).count();
         currentTime = newTime;
 
         cameraController.moveInPlaneXZ(window.getGLFWwindow(), frameTime, viewerObject);
         camera.setViewYXZ(viewerObject.getTransform().translation, viewerObject.getTransform().rotation);
 
-        float aspect = vulkanRenderer.getAspectRatio();
+        const float aspect = vulkanRenderer.getAspectRatio();
         camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 100.f);
 
-        if (auto commandBuffer = vulkanRenderer.beginFrame()) {
-          int frameIndex = vulkanRenderer.getFrameIndex();
+        if (const auto commandBuffer = vulkanRenderer.beginFrame()) {
+          const int frameIndex = vulkanRenderer.getFrameIndex();
           FrameInfo frameInfo{
             frameIndex,
             frameTime,

@@ -10,13 +10,13 @@
 #include <vector>
 
 namespace rtg{
-class VulkanApp {
+class VulkanApp final {
  public:
   static constexpr int WIDTH = 800;
   static constexpr int HEIGHT = 600;
 
   VulkanApp();
-  ~VulkanApp();
+  ~VulkanApp() = default;
 
   VulkanApp(const VulkanApp &) = delete;
   VulkanApp &operator=(const VulkanApp &) = delete;
