@@ -5,7 +5,7 @@
 namespace rtg {
 
 VulkanWindow::VulkanWindow(int width, int height, std::string name)
-    : width(width), height(height), windowName(name) {
+    : m_width(width), m_height(height), windowName(name) {
     initWindow();
 }
 
@@ -21,7 +21,7 @@ void VulkanWindow::initWindow() {
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API); // Disable OpenGL context
     glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);   
 
-    window = glfwCreateWindow(width, height, windowName.c_str(), nullptr, nullptr);
+    window = glfwCreateWindow(m_width, m_height, windowName.c_str(), nullptr, nullptr);
 
     glfwSetWindowUserPointer(window, this);
     glfwSetFramebufferSizeCallback(window, framebufferResizeCallback);
@@ -35,7 +35,7 @@ void VulkanWindow::createWindowSurface(VkInstance instance, VkSurfaceKHR* surfac
 void VulkanWindow::framebufferResizeCallback(GLFWwindow *window, int width, int height) {
   auto windowPtr = reinterpret_cast<VulkanWindow*>(glfwGetWindowUserPointer(window));
   windowPtr->framebufferResized = true;
-  windowPtr->width = width;
-  windowPtr->height = height;
+  windowPtr->m_width = width;
+  windowPtr->m_height = height;
 }
 } // namespace rtg

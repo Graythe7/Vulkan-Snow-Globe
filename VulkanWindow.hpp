@@ -19,7 +19,7 @@ public:
 
     // Checks if the window is still open
     bool shouldClose() { return glfwWindowShouldClose(window); }
-    VkExtent2D getExtent() { return {static_cast<uint32_t>(width), static_cast<uint32_t>(height)}; }
+    VkExtent2D getExtent() { return {static_cast<uint32_t>(m_width), static_cast<uint32_t>(m_height)}; }
     bool wasWindowResized() { return framebufferResized; }
     void resetWindowResizedFlag() { framebufferResized = false; }
     GLFWwindow *getGLFWwindow() const { return window; }
@@ -31,8 +31,8 @@ private:
     static void framebufferResizeCallback(GLFWwindow* window, int width, int height);
     void initWindow();
 
-    int width;
-    int height;
+    int m_width;
+    int m_height;
 
     GLFWwindow* window;
     std::string windowName;
