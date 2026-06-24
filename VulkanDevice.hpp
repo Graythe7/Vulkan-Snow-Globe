@@ -29,11 +29,6 @@ struct QueueFamilyIndices {
 
 class VulkanDevice {
 public:
-#ifdef NDEBUG
-  const bool enableValidationLayers = false;
-#else
-  const bool enableValidationLayers = true;
-#endif
     explicit VulkanDevice(VulkanWindow& window);
     ~VulkanDevice();
 
@@ -43,14 +38,15 @@ public:
     VulkanDevice(VulkanDevice&&) = delete;
     VulkanDevice& operator=(VulkanDevice&&) = delete;
 
+    bool isValidationLayersEnabled() const { return enableValidationLayers; }
+    const VkPhysicalDeviceProperties& getProperties() const { return properties; }
+
     // Getters for device resources
     VkCommandPool getCommandPool() { return commandPool; }
     VkDevice getDevice() { return device; }
     VkSurfaceKHR getSurface() { return surface; }
     VkQueue getGraphicsQueue() { return graphicsQueue; }
     VkQueue getPresentQueue() { return presentQueue; }
-    //VkPhysicalDevice getPhysicalDevice() { return physicalDevice; }
-    //QueueFamilyIndices findPhysicalQueueFamilies() { return findQueueFamilies(physicalDevice); }
 
     SwapChainSupportDetails getSwapChainSupport() { return querySwapChainSupport(physicalDevice); }
     uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties);
@@ -80,9 +76,15 @@ public:
       VkImage &image,
       VkDeviceMemory &imageMemory);
 
-    VkPhysicalDeviceProperties properties;
-
 private:
+#ifdef NDEBUG
+    const bool enableValidationLayers = false;
+#else
+    const bool enableValidationLayers = true;
+#endif
+
+    VkPhysicalDeviceProperties properties;
+    
     VkInstance instance;
     VkDebugUtilsMessengerEXT debugMessenger;
     VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
