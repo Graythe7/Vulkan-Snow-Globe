@@ -45,7 +45,7 @@ public:
     TransformComponent transform{};
 private:
 
-  GameObject(id_t objId) : id{objId} {}
+  explicit GameObject(id_t objId) : id{objId} {}
   id_t id;
 
 };
