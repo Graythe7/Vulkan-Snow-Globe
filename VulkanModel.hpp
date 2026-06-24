@@ -11,7 +11,7 @@
 #include <vector>
 
 namespace rtg {
-class VulkanModel {
+class VulkanModel final {
 public:
     struct Vertex {
         glm::vec3 position{};
@@ -22,11 +22,17 @@ public:
         static std::vector<VkVertexInputBindingDescription> getBindingDescriptions();
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
 
-        bool operator==(const Vertex &other) const {
+        /*bool operator==(const Vertex &other) const {
             return position == other.position && color == other.color && normal == other.normal &&
                 uv == other.uv;
-        }
+        }*/
     };
+    friend bool operator==(const Vertex& lhs, const Vertex& rhs) {
+        return lhs.position == rhs.position &&
+            lhs.color == rhs.color &&
+            lhs.normal == rhs.normal &&
+            lhs.uv == rhs.uv;
+    }
 
     struct Builder {
         std::vector<Vertex> vertices{};
@@ -36,7 +42,7 @@ public:
     };
 
     VulkanModel(VulkanDevice& targetDevice, const VulkanModel::Builder& builder);
-    ~VulkanModel();
+    ~VulkanModel() = default;
 
     VulkanModel(const VulkanModel&) = delete;
     VulkanModel& operator=(const VulkanModel&) = delete;
@@ -45,8 +51,8 @@ public:
         VulkanDevice& targetDevice, const std::string& filepath);
 
     // Binds the model's vertex and index buffers to the provided command buffer
-    void bind(VkCommandBuffer commandBuffer);
-    void draw(VkCommandBuffer commandBuffer);
+    void bind(VkCommandBuffer commandBuffer) const;
+    void draw(VkCommandBuffer commandBuffer) const;
 
 private:
     void createVertexBuffers(const std::vector<Vertex>& vertices);

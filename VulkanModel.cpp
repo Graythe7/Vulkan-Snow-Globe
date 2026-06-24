@@ -15,8 +15,6 @@ namespace rtg {
         createIndexBuffers(builder.indices);
     }
 
-VulkanModel::~VulkanModel() {}
-
 std::unique_ptr<VulkanModel> VulkanModel::createModelFromFile(
     VulkanDevice& targetDevice, const std::string& filepath) {
     Builder builder{};
@@ -27,7 +25,7 @@ std::unique_ptr<VulkanModel> VulkanModel::createModelFromFile(
 void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
     vertexCount = static_cast<uint32_t>(vertices.size());
     assert(vertexCount >= 3 && "Vertex count must be at least 3");
-    VkDeviceSize bufferSize = sizeof(vertices[0]) * vertexCount;
+    const VkDeviceSize bufferSize = sizeof(vertices[0]) * vertexCount;
     uint32_t vertexSize = sizeof(vertices[0]);
 
 
@@ -40,7 +38,7 @@ void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
     );
 
     stagingBuffer.map();
-    stagingBuffer.writeToBuffer((void *)vertices.data());
+    stagingBuffer.writeToBuffer(static_cast<const void*>(vertices.data()));
 
     vertexBuffer = std::make_unique<Buffer>(
         device,
@@ -61,7 +59,7 @@ void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
         return;
     }
 
-    VkDeviceSize bufferSize = sizeof(indices[0]) * indexCount;
+    const VkDeviceSize bufferSize = sizeof(indices[0]) * indexCount;
     uint32_t indexSize = sizeof(indices[0]);
 
     Buffer stagingBuffer(
@@ -73,7 +71,7 @@ void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
     );
 
     stagingBuffer.map();
-    stagingBuffer.writeToBuffer((void *)indices.data());
+    stagingBuffer.writeToBuffer(static_cast<const void*>(indices.data()));
 
 
     indexBuffer = std::make_unique<Buffer>(
@@ -87,7 +85,7 @@ void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
 }
 
 
-void VulkanModel::draw(VkCommandBuffer commandBuffer) {
+void VulkanModel::draw(VkCommandBuffer commandBuffer) const {
     if (hasIndexBuffer) {
         vkCmdDrawIndexed(commandBuffer, indexCount, 1, 0, 0, 0);
     }
@@ -96,7 +94,7 @@ void VulkanModel::draw(VkCommandBuffer commandBuffer) {
     }
 }
 
-void VulkanModel::bind(VkCommandBuffer commandBuffer) {
+void VulkanModel::bind(VkCommandBuffer commandBuffer) const {
     VkBuffer buffers[] = { vertexBuffer->getBuffer()};
     VkDeviceSize offsets[] = { 0 };
     vkCmdBindVertexBuffers(commandBuffer, 0, 1, buffers, offsets);

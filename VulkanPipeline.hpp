@@ -33,7 +33,7 @@ struct PipelineConfigInfo {
     uint32_t subpass = 0;
 };
 
-class VulkanPipeline {
+class VulkanPipeline final {
 public:
     VulkanPipeline(
         VulkanDevice& targetDevice,
@@ -49,7 +49,7 @@ public:
     VulkanPipeline& operator=(const VulkanPipeline&) = delete;
 
     // Binds the pipeline for use in a command buffer
-    void bind(VkCommandBuffer commandBuffer);
+    void bind(VkCommandBuffer commandBuffer) const;
 
     static void defaultPipelineConfigInfo(PipelineConfigInfo& configInfo);
 

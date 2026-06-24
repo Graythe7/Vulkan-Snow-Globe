@@ -18,7 +18,7 @@ VulkanPipeline::VulkanPipeline(
 
 VulkanPipeline::~VulkanPipeline() {
     try {
-        VkDevice dev = device.getDevice();
+        const VkDevice dev = device.getDevice();
         vkDestroyShaderModule(dev, vertShaderModule, nullptr);
         vkDestroyShaderModule(dev, fragShaderModule, nullptr);
         vkDestroyPipeline(dev, graphicsPipeline, nullptr);
@@ -37,7 +37,7 @@ std::vector<char> VulkanPipeline::readFile(const std::string& filepath) {
         throw std::runtime_error("failed to open file: " + filepath);
     }
 
-    size_t fileSize = (size_t)file.tellg();
+    size_t fileSize = static_cast<size_t>(file.tellg());
     std::vector<char> buffer(fileSize);
 
     file.seekg(0);
@@ -59,8 +59,8 @@ void VulkanPipeline::createGraphicsPipeline(
       configInfo.renderPass != VK_NULL_HANDLE &&
       "Cannot create graphics pipeline: no renderPass provided in configInfo");
 
-    auto vertCode = readFile(vertFilepath);
-    auto fragCode = readFile(fragFilepath);
+    const auto vertCode = readFile(vertFilepath);
+    const auto fragCode = readFile(fragFilepath);
 
     createShaderModule(vertCode, &vertShaderModule);
     createShaderModule(fragCode, &fragShaderModule);
@@ -158,7 +158,7 @@ void VulkanPipeline::createShaderModule(const std::vector<char>& code, VkShaderM
     }
 }
 
-void VulkanPipeline::bind(VkCommandBuffer commandBuffer) {
+void VulkanPipeline::bind(VkCommandBuffer commandBuffer) const {
   vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, graphicsPipeline);
 }
 
