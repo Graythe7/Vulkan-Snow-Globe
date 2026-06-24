@@ -5,14 +5,19 @@
 #include <stdexcept>
 
 namespace rtg {
-VulkanRenderer::VulkanRenderer(VulkanWindow& window, VulkanDevice& device)
-    : window(window), device(device) {
+VulkanRenderer::VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam)
+    : window(windowParam), device(deviceParam) {
     recreateSwapchain();
     createCommandBuffers();
 }
 
 VulkanRenderer::~VulkanRenderer() {
-    freeCommandBuffers();
+    try {
+        freeCommandBuffers();
+    }
+    catch (...) {
+        // Destructors should never let exceptions escape
+    }
 }
 
 void VulkanRenderer::recreateSwapchain() {
@@ -52,7 +57,7 @@ void VulkanRenderer::createCommandBuffers() {
     }
 }
 
-void VulkanRenderer::freeCommandBuffers() {
+void VulkanRenderer::freeCommandBuffers() noexcept {
     vkFreeCommandBuffers(
         device.getDevice(),
         device.getCommandPool(),

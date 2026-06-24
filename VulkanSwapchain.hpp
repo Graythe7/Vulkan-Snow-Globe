@@ -12,49 +12,41 @@
 #include <vector>
 
 namespace rtg {
-// struct SwapChainSupportDetails {
-//     VkSurfaceCapabilitiesKHR capabilities;
-//     std::vector<VkSurfaceFormatKHR> formats;
-//     std::vector<VkPresentModeKHR> presentModes;
-// };
 
-class VulkanSwapchain {
+class VulkanSwapchain final {
 public:
     static constexpr int MAX_FRAMES_IN_FLIGHT = 2;
 
-    VulkanSwapchain(VulkanDevice& deviceRef, VkExtent2D windowExtent);
+    VulkanSwapchain(VulkanDevice& deviceRef, const VkExtent2D& windowExtent);
     VulkanSwapchain(
-        VulkanDevice& deviceRef, VkExtent2D windowExtent, std::shared_ptr<VulkanSwapchain> previous);
+        VulkanDevice& deviceRef, const VkExtent2D& windowExtent, std::shared_ptr<VulkanSwapchain> previous);
     ~VulkanSwapchain();
 
     // Delete copy constructors (Safety)
     VulkanSwapchain(const VulkanSwapchain&) = delete;
     VulkanSwapchain& operator=(const VulkanSwapchain&) = delete;
 
-    VkFramebuffer getFrameBuffer(int index) { return swapChainFramebuffers[index]; }
-    VkRenderPass getRenderPass() { return renderPass; }
-    VkImageView getImageView(int index) { return swapChainImageViews[index]; }
-    size_t imageCount() { return swapChainImages.size(); }
-    VkFormat getSwapChainImageFormat() { return swapChainImageFormat; }
-    VkExtent2D getSwapChainExtent() { return swapChainExtent; }
-    uint32_t width() { return swapChainExtent.width; }
-    uint32_t height() { return swapChainExtent.height; }
+    VkFramebuffer getFrameBuffer(int index) const { return swapChainFramebuffers[index]; }
+    VkRenderPass getRenderPass() const { return renderPass; }
+    VkImageView getImageView(int index) const { return swapChainImageViews[index]; }
+    size_t imageCount() const { return swapChainImages.size(); }
+    VkFormat getSwapChainImageFormat() const { return swapChainImageFormat; }
+    VkExtent2D getSwapChainExtent() const { return swapChainExtent; }
+    uint32_t width() const { return swapChainExtent.width; }
+    uint32_t height() const { return swapChainExtent.height; }
 
-    // VkSwapchainKHR getSwapchain() { return swapChain; }
-    // std::vector<VkImageView> getImageViews() { return swapChainImageViews; }
-
-
-    float extentAspectRatio() {
+    float extentAspectRatio() const {
     return static_cast<float>(swapChainExtent.width) / static_cast<float>(swapChainExtent.height);
     }
+
     VkFormat findDepthFormat();
 
     VkResult acquireNextImage(uint32_t *imageIndex);
     VkResult submitCommandBuffers(const VkCommandBuffer *buffers, uint32_t *imageIndex);
 
-    bool compareSwapFormats(const VulkanSwapchain &swapChain) const {
-    return swapChain.swapChainDepthFormat == swapChainDepthFormat &&
-           swapChain.swapChainImageFormat == swapChainImageFormat;
+    bool compareSwapFormats(const VulkanSwapchain &_swapChain) const {
+    return _swapChain.swapChainDepthFormat == swapChainDepthFormat &&
+           _swapChain.swapChainImageFormat == swapChainImageFormat;
     } 
 
 private:
@@ -68,17 +60,17 @@ private:
 
     // Helper functions
     VkSurfaceFormatKHR chooseSwapSurfaceFormat(
-        const std::vector<VkSurfaceFormatKHR> &availableFormats);
+        const std::vector<VkSurfaceFormatKHR>& availableFormats) const; 
     VkPresentModeKHR chooseSwapPresentMode(
-        const std::vector<VkPresentModeKHR> &availablePresentModes);
-    VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR &capabilities);
+        const std::vector<VkPresentModeKHR>& availablePresentModes) const; 
+    VkExtent2D chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) const;
 
     VkFormat swapChainImageFormat;
     VkFormat swapChainDepthFormat;
     VkExtent2D swapChainExtent;
 
     std::vector<VkFramebuffer> swapChainFramebuffers;
-    VkRenderPass renderPass;
+    VkRenderPass renderPass = VK_NULL_HANDLE;
 
     std::vector<VkImage> depthImages;
     std::vector<VkDeviceMemory> depthImageMemorys;
@@ -89,17 +81,13 @@ private:
     VulkanDevice& device;
     VkExtent2D windowExtent;
 
-    VkSwapchainKHR swapChain;
-    std::shared_ptr<VulkanSwapchain> oldSwapChain;
+    VkSwapchainKHR swapChain = VK_NULL_HANDLE;
+    std::shared_ptr<VulkanSwapchain> oldSwapChain = nullptr;
 
     std::vector<VkSemaphore> imageAvailableSemaphores;
     std::vector<VkSemaphore> renderFinishedSemaphores;
     std::vector<VkFence> inFlightFences;
     std::vector<VkFence> imagesInFlight;
     size_t currentFrame = 0;
-
-    // VkSurfaceFormatKHR chooseSwapSurfaceFormat(const std::vector<VkSurfaceFormatKHR>& availableFormats);
-    // VkPresentModeKHR chooseSwapPresentMode(const std::vector<VkPresentModeKHR>& availablePresentModes);
-    // SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device);
 };
 } // namespace rtg

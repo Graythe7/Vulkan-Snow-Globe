@@ -10,17 +10,17 @@
 
 
 namespace rtg {
-VulkanSwapchain::VulkanSwapchain(VulkanDevice& deviceRef, VkExtent2D extent)
-    : device(deviceRef), windowExtent(extent) {
-  init();
-}
+    VulkanSwapchain::VulkanSwapchain(VulkanDevice& deviceRef, const VkExtent2D& extent) // <-- FIX: const &
+        : device(deviceRef), windowExtent(extent) {
+        init();
+    }
 
-VulkanSwapchain::VulkanSwapchain(
-    VulkanDevice &deviceRef, VkExtent2D extent, std::shared_ptr<VulkanSwapchain> previous)
-    : device{deviceRef}, windowExtent{extent}, oldSwapChain{previous} {
-  init();
-  oldSwapChain = nullptr;
-}
+    VulkanSwapchain::VulkanSwapchain(
+        VulkanDevice& deviceRef, const VkExtent2D& extent, std::shared_ptr<VulkanSwapchain> previous) // <-- FIX: const &
+        : device{ deviceRef }, windowExtent{ extent }, oldSwapChain{ previous } {
+        init();
+        oldSwapChain = nullptr;
+    }
 
 void VulkanSwapchain::init() {
   createSwapChain();
@@ -32,35 +32,42 @@ void VulkanSwapchain::init() {
 }
 
 VulkanSwapchain::~VulkanSwapchain() {
-    for (auto imageView : swapChainImageViews) {
-        vkDestroyImageView(device.getDevice(), imageView, nullptr);
-    }
-    swapChainImageViews.clear();
+    
+    try {
+        const VkDevice dev = device.getDevice();
 
-    if (swapChain != nullptr) {
-    vkDestroySwapchainKHR(device.getDevice(), swapChain, nullptr);
-    swapChain = nullptr;
-    }
+        for (const auto imageView : swapChainImageViews) {
+            vkDestroyImageView(dev, imageView, nullptr);
+        }
+        swapChainImageViews.clear();
 
-    for (int i = 0; i < depthImages.size(); i++) {
-    vkDestroyImageView(device.getDevice(), depthImageViews[i], nullptr);
-    vkDestroyImage(device.getDevice(), depthImages[i], nullptr);
-    vkFreeMemory(device.getDevice(), depthImageMemorys[i], nullptr);
-    }
+        if (swapChain != nullptr) {
+            vkDestroySwapchainKHR(dev, swapChain, nullptr);
+            swapChain = nullptr;
+        }
 
-    for (auto framebuffer : swapChainFramebuffers) {
-    vkDestroyFramebuffer(device.getDevice(), framebuffer, nullptr);
-    }
+        for (size_t i = 0; i < depthImages.size(); i++) {
+            vkDestroyImageView(dev, depthImageViews[i], nullptr);
+            vkDestroyImage(dev, depthImages[i], nullptr);
+            vkFreeMemory(dev, depthImageMemorys[i], nullptr);
+        }
 
-    vkDestroyRenderPass(device.getDevice(), renderPass, nullptr);
+        for (const auto framebuffer : swapChainFramebuffers) {
+            vkDestroyFramebuffer(dev, framebuffer, nullptr);
+        }
 
-    // cleanup synchronization objects
-    for (size_t i = 0; i < MAX_FRAMES_IN_FLIGHT; i++) {
-    vkDestroySemaphore(device.getDevice(), renderFinishedSemaphores[i], nullptr);
-    vkDestroySemaphore(device.getDevice(), imageAvailableSemaphores[i], nullptr);
-    vkDestroyFence(device.getDevice(), inFlightFences[i], nullptr);
+        vkDestroyRenderPass(dev, renderPass, nullptr);
+
+        // cleanup synchronization objects
+        for (size_t i = 0; i < MAX_FRAMES_IN_FLIGHT; i++) {
+            vkDestroySemaphore(dev, renderFinishedSemaphores[i], nullptr);
+            vkDestroySemaphore(dev, imageAvailableSemaphores[i], nullptr);
+            vkDestroyFence(dev, inFlightFences[i], nullptr);
+        }
     }
-    //vkDestroySwapchainKHR(device.getDevice(), swapChain, nullptr);
+    catch (...) {
+        std::cerr << "Critical: Exception escaped into VulkanSwapchain destructor!\n";
+    }
 }
 
 VkResult VulkanSwapchain::acquireNextImage(uint32_t *imageIndex) {
@@ -71,7 +78,7 @@ VkResult VulkanSwapchain::acquireNextImage(uint32_t *imageIndex) {
       VK_TRUE,
       std::numeric_limits<uint64_t>::max());
 
-  VkResult result = vkAcquireNextImageKHR(
+  const VkResult result = vkAcquireNextImageKHR(
       device.getDevice(),
       swapChain,
       std::numeric_limits<uint64_t>::max(),
@@ -92,18 +99,18 @@ VkResult VulkanSwapchain::submitCommandBuffers(
   VkSubmitInfo submitInfo = {};
   submitInfo.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
 
-  VkSemaphore waitSemaphores[] = {imageAvailableSemaphores[currentFrame]};
-  VkPipelineStageFlags waitStages[] = {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT};
+  const std::array<VkSemaphore, 1> waitSemaphores = { imageAvailableSemaphores[currentFrame] };
+  const std::array<VkPipelineStageFlags, 1> waitStages = { VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT };
   submitInfo.waitSemaphoreCount = 1;
-  submitInfo.pWaitSemaphores = waitSemaphores;
-  submitInfo.pWaitDstStageMask = waitStages;
+  submitInfo.pWaitSemaphores = waitSemaphores.data();
+  submitInfo.pWaitDstStageMask = waitStages.data();
 
   submitInfo.commandBufferCount = 1;
   submitInfo.pCommandBuffers = buffers;
 
-  VkSemaphore signalSemaphores[] = {renderFinishedSemaphores[currentFrame]};
-  submitInfo.signalSemaphoreCount = 1;
-  submitInfo.pSignalSemaphores = signalSemaphores;
+  const std::array<VkSemaphore, 1> signalSemaphores = { renderFinishedSemaphores[currentFrame] };
+  submitInfo.signalSemaphoreCount = static_cast<uint32_t>(signalSemaphores.size());
+  submitInfo.pSignalSemaphores = signalSemaphores.data();
 
   vkResetFences(device.getDevice(), 1, &inFlightFences[currentFrame]);
   if (vkQueueSubmit(device.getGraphicsQueue(), 1, &submitInfo, inFlightFences[currentFrame]) !=
@@ -114,16 +121,16 @@ VkResult VulkanSwapchain::submitCommandBuffers(
   VkPresentInfoKHR presentInfo = {};
   presentInfo.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
 
-  presentInfo.waitSemaphoreCount = 1;
-  presentInfo.pWaitSemaphores = signalSemaphores;
+  presentInfo.waitSemaphoreCount = static_cast<uint32_t>(signalSemaphores.size());
+  presentInfo.pWaitSemaphores = signalSemaphores.data();
 
-  VkSwapchainKHR swapChains[] = {swapChain};
-  presentInfo.swapchainCount = 1;
-  presentInfo.pSwapchains = swapChains;
+  const std::array<VkSwapchainKHR, 1> swapChains = { swapChain };
+  presentInfo.swapchainCount = static_cast<uint32_t>(swapChains.size());
+  presentInfo.pSwapchains = swapChains.data();
 
   presentInfo.pImageIndices = imageIndex;
 
-  auto result = vkQueuePresentKHR(device.getPresentQueue(), &presentInfo);
+  const auto result = vkQueuePresentKHR(device.getPresentQueue(), &presentInfo);
 
   currentFrame = (currentFrame + 1) % MAX_FRAMES_IN_FLIGHT;
 
@@ -131,11 +138,11 @@ VkResult VulkanSwapchain::submitCommandBuffers(
 }
 
 void VulkanSwapchain::createSwapChain() {
-  SwapChainSupportDetails swapChainSupport = device.getSwapChainSupport();
+    const SwapChainSupportDetails swapChainSupport = device.getSwapChainSupport(); 
 
-  VkSurfaceFormatKHR surfaceFormat = chooseSwapSurfaceFormat(swapChainSupport.formats);
-  VkPresentModeKHR presentMode = chooseSwapPresentMode(swapChainSupport.presentModes);
-  VkExtent2D extent = chooseSwapExtent(swapChainSupport.capabilities);
+    const VkSurfaceFormatKHR surfaceFormat = chooseSwapSurfaceFormat(swapChainSupport.formats); 
+    const VkPresentModeKHR presentMode = chooseSwapPresentMode(swapChainSupport.presentModes); 
+    const VkExtent2D extent = chooseSwapExtent(swapChainSupport.capabilities);
 
   uint32_t imageCount = swapChainSupport.capabilities.minImageCount + 1;
   if (swapChainSupport.capabilities.maxImageCount > 0 &&
@@ -154,10 +161,10 @@ void VulkanSwapchain::createSwapChain() {
   createInfo.imageArrayLayers = 1;
   createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
 
-  QueueFamilyIndices indices = device.findPhysicalQueueFamilies();
-  uint32_t queueFamilyIndices[] = {indices.graphicsFamily, indices.presentFamily};
+  const QueueFamilyIndices indices = device.findPhysicalQueueFamilies();
 
   if (indices.graphicsFamily != indices.presentFamily) {
+    const uint32_t queueFamilyIndices[] = { indices.graphicsFamily, indices.presentFamily };
     createInfo.imageSharingMode = VK_SHARING_MODE_CONCURRENT;
     createInfo.queueFamilyIndexCount = 2;
     createInfo.pQueueFamilyIndices = queueFamilyIndices;
@@ -172,18 +179,12 @@ void VulkanSwapchain::createSwapChain() {
 
   createInfo.presentMode = presentMode;
   createInfo.clipped = VK_TRUE;
-
-  // createInfo.oldSwapchain = VK_NULL_HANDLE;
   createInfo.oldSwapchain = oldSwapChain == nullptr ? VK_NULL_HANDLE : oldSwapChain->swapChain;
 
   if (vkCreateSwapchainKHR(device.getDevice(), &createInfo, nullptr, &swapChain) != VK_SUCCESS) {
     throw std::runtime_error("failed to create swap chain!");
   }
 
-  // we only specified a minimum number of images in the swap chain, so the implementation is
-  // allowed to create a swap chain with more. That's why we'll first query the final number of
-  // images with vkGetSwapchainImagesKHR, then resize the container and finally call it again to
-  // retrieve the handles.
   vkGetSwapchainImagesKHR(device.getDevice(), swapChain, &imageCount, nullptr);
   swapChainImages.resize(imageCount);
   vkGetSwapchainImagesKHR(device.getDevice(), swapChain, &imageCount, swapChainImages.data());
@@ -275,34 +276,30 @@ void VulkanSwapchain::createRenderPass() {
 }
 
 void VulkanSwapchain::createFramebuffers() {
-  swapChainFramebuffers.resize(imageCount());
-  for (size_t i = 0; i < imageCount(); i++) {
-    std::array<VkImageView, 2> attachments = {swapChainImageViews[i], depthImageViews[i]};
+    swapChainFramebuffers.resize(imageCount());
+    for (size_t i = 0; i < imageCount(); i++) {
+        std::array<VkImageView, 2> attachments = { swapChainImageViews[i], depthImageViews[i] };
 
-    VkExtent2D swapChainExtent = getSwapChainExtent();
-    VkFramebufferCreateInfo framebufferInfo = {};
-    framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
-    framebufferInfo.renderPass = renderPass;
-    framebufferInfo.attachmentCount = static_cast<uint32_t>(attachments.size());
-    framebufferInfo.pAttachments = attachments.data();
-    framebufferInfo.width = swapChainExtent.width;
-    framebufferInfo.height = swapChainExtent.height;
-    framebufferInfo.layers = 1;
+        // FIX: Just use the class member directly or rename it
+        VkFramebufferCreateInfo framebufferInfo = {};
+        framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
+        framebufferInfo.renderPass = renderPass;
+        framebufferInfo.attachmentCount = static_cast<uint32_t>(attachments.size());
+        framebufferInfo.pAttachments = attachments.data();
+        framebufferInfo.width = swapChainExtent.width;  // Using class member
+        framebufferInfo.height = swapChainExtent.height; // Using class member
+        framebufferInfo.layers = 1;
 
-    if (vkCreateFramebuffer(
-            device.getDevice(),
-            &framebufferInfo,
-            nullptr,
-            &swapChainFramebuffers[i]) != VK_SUCCESS) {
-      throw std::runtime_error("failed to create framebuffer!");
+        if (vkCreateFramebuffer(device.getDevice(), &framebufferInfo, nullptr, &swapChainFramebuffers[i]) != VK_SUCCESS) {
+            throw std::runtime_error("failed to create framebuffer!");
+        }
     }
-  }
 }
 
 void VulkanSwapchain::createDepthResources() {
-  VkFormat depthFormat = findDepthFormat();
-  swapChainDepthFormat = depthFormat;
-  VkExtent2D swapChainExtent = getSwapChainExtent();
+    const VkFormat depthFormat = findDepthFormat();
+    swapChainDepthFormat = depthFormat;
+  //VkExtent2D swapChainExtent = getSwapChainExtent();
 
   depthImages.resize(imageCount());
   depthImageMemorys.resize(imageCount());
@@ -373,7 +370,7 @@ void VulkanSwapchain::createSyncObjects() {
 }
 
 VkSurfaceFormatKHR VulkanSwapchain::chooseSwapSurfaceFormat(
-    const std::vector<VkSurfaceFormatKHR> &availableFormats) {
+    const std::vector<VkSurfaceFormatKHR>& availableFormats) const {
   for (const auto &availableFormat : availableFormats) {
     if (availableFormat.format == VK_FORMAT_B8G8R8A8_SRGB &&
         availableFormat.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) {
@@ -385,7 +382,7 @@ VkSurfaceFormatKHR VulkanSwapchain::chooseSwapSurfaceFormat(
 }
 
 VkPresentModeKHR VulkanSwapchain::chooseSwapPresentMode(
-    const std::vector<VkPresentModeKHR> &availablePresentModes) {
+    const std::vector<VkPresentModeKHR>& availablePresentModes) const {
   for (const auto &availablePresentMode : availablePresentModes) {
     if (availablePresentMode == VK_PRESENT_MODE_MAILBOX_KHR) {
       std::cout << "Present mode: Mailbox" << std::endl;
@@ -393,18 +390,11 @@ VkPresentModeKHR VulkanSwapchain::chooseSwapPresentMode(
     }
   }
 
-  // for (const auto &availablePresentMode : availablePresentModes) {
-  //   if (availablePresentMode == VK_PRESENT_MODE_IMMEDIATE_KHR) {
-  //     std::cout << "Present mode: Immediate" << std::endl;
-  //     return availablePresentMode;
-  //   }
-  // }
-
   std::cout << "Present mode: V-Sync" << std::endl;
   return VK_PRESENT_MODE_FIFO_KHR;
 }
 
-VkExtent2D VulkanSwapchain::chooseSwapExtent(const VkSurfaceCapabilitiesKHR &capabilities) {
+VkExtent2D VulkanSwapchain::chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) const {
   if (capabilities.currentExtent.width != std::numeric_limits<uint32_t>::max()) {
     return capabilities.currentExtent;
   } else {

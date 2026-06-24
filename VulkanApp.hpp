@@ -1,10 +1,8 @@
 #pragma once
 
+#include "Descriptors.hpp"
 #include "VulkanDevice.hpp"
-//#include "VulkanModel.hpp"
 #include "GameObject.hpp"
-// #include "VulkanPipeline.hpp"
-// #include "VulkanSwapchain.hpp"
 #include "VulkanRenderer.hpp"
 #include "VulkanWindow.hpp"
 
@@ -12,13 +10,13 @@
 #include <vector>
 
 namespace rtg{
-class VulkanApp {
+class VulkanApp final {
  public:
   static constexpr int WIDTH = 800;
   static constexpr int HEIGHT = 600;
 
   VulkanApp();
-  ~VulkanApp();
+  ~VulkanApp() = default;
 
   VulkanApp(const VulkanApp &) = delete;
   VulkanApp &operator=(const VulkanApp &) = delete;
@@ -32,6 +30,9 @@ class VulkanApp {
     VulkanDevice device{window};
 
     VulkanRenderer vulkanRenderer{window, device};
-    std::vector<GameObject> gameObjects;
+
+    // order of declarations matters
+    std::unique_ptr<DescriptorPool> globalPool{};
+    GameObject::Map gameObjects{};
 };
 } // namespace rtg

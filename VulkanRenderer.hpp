@@ -9,9 +9,9 @@
 #include <memory>
 
 namespace rtg{
-class VulkanRenderer {
+class VulkanRenderer final{
 public:
-    VulkanRenderer(VulkanWindow& window, VulkanDevice& device);
+    VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam);
     ~VulkanRenderer();
 
     VulkanRenderer(const VulkanRenderer&) = delete;
@@ -39,7 +39,7 @@ public:
 
 private:
     void createCommandBuffers();  
-    void freeCommandBuffers(); 
+    void freeCommandBuffers() noexcept;
     void recreateSwapchain(); 
 
     VulkanWindow& window;

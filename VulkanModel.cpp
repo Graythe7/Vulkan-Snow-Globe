@@ -1,6 +1,7 @@
 #include "VulkanModel.hpp"
 #include "ObjLoader.hpp"
 
+#include <array>
 #include <cstring>
 #include <stdexcept>
 #include <cassert>
@@ -9,65 +10,45 @@
 
 namespace rtg {
 
-VulkanModel::VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder)
-    : device(device) {
+VulkanModel::VulkanModel(VulkanDevice& targetDevice, const VulkanModel::Builder& builder)
+    : targetDevice(targetDevice) {
     createVertexBuffers(builder.vertices);
     createIndexBuffers(builder.indices); 
 }
 
-VulkanModel::~VulkanModel() {
-    vkDestroyBuffer(device.getDevice(), vertexBuffer, nullptr);
-    vkFreeMemory(device.getDevice(), vertexBufferMemory, nullptr);
-
-    if (hasIndexBuffer) {
-        vkDestroyBuffer(device.getDevice(), indexBuffer, nullptr);
-        vkFreeMemory(device.getDevice(), indexBufferMemory, nullptr);
-    }
-}
-
 std::unique_ptr<VulkanModel> VulkanModel::createModelFromFile(
-    VulkanDevice &device, const std::string &filepath) {
+    VulkanDevice &targetDevice, const std::string &filepath) {
   Builder builder{};
   builder.loadModel(filepath);
-  return std::make_unique<VulkanModel>(device, builder);
+  return std::make_unique<VulkanModel>(targetDevice, builder);
 }
 
 void VulkanModel::createVertexBuffers(const std::vector<Vertex>& vertices) {
     vertexCount = static_cast<uint32_t>(vertices.size());
     assert(vertexCount >= 3 && "Vertex count must be at least 3");
-    VkDeviceSize bufferSize = sizeof(vertices[0]) * vertexCount;
+    const VkDeviceSize bufferSize = sizeof(vertices[0]) * vertexCount;
+    const uint32_t vertexSize = sizeof(vertices[0]);
 
 
-    VkBuffer stagingBuffer;
-    VkDeviceMemory stagingBufferMemory;
-    device.createBuffer(
-        bufferSize,
+    Buffer stagingBuffer(
+        targetDevice,
+        vertexSize,
+        vertexCount,
         VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
-        stagingBuffer,
-        stagingBufferMemory
+        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
     );
 
-    // Map CPU pointer and copy vertex parameters up into the staging layer
-    void* data;
-    vkMapMemory(device.getDevice(), stagingBufferMemory, 0, bufferSize, 0, &data);
-    memcpy(data, vertices.data(), static_cast<size_t>(bufferSize));
-    vkUnmapMemory(device.getDevice(), stagingBufferMemory);
+    stagingBuffer.map();
+    stagingBuffer.writeToBuffer(static_cast<const void*>(vertices.data()));
 
-    device.createBuffer(
-        bufferSize,
+    vertexBuffer = std::make_unique<Buffer>(
+        targetDevice,
+        vertexSize,
+        vertexCount,
         VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
-        vertexBuffer,
-        vertexBufferMemory
-    );
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 
-    // Flash data content across hardware channels into Private VRAM
-    device.copyBuffer(stagingBuffer, vertexBuffer, bufferSize);
-
-    // // Immediate cleanup of temporary host variables
-    vkDestroyBuffer(device.getDevice(), stagingBuffer, nullptr);
-    vkFreeMemory(device.getDevice(), stagingBufferMemory, nullptr);
+    targetDevice.copyBuffer(stagingBuffer.getBuffer(), vertexBuffer->getBuffer(), bufferSize);
 }
 
 
@@ -79,43 +60,33 @@ void VulkanModel::createIndexBuffers(const std::vector<uint32_t>& indices) {
         return;
     }
 
-    VkDeviceSize bufferSize = sizeof(indices[0]) * indexCount;
+    const VkDeviceSize bufferSize = sizeof(indices[0]) * indexCount;
+    const uint32_t indexSize = sizeof(indices[0]);
 
-    VkBuffer stagingBuffer;
-    VkDeviceMemory stagingBufferMemory;
-    device.createBuffer(
-        bufferSize,
+    Buffer stagingBuffer(
+        targetDevice,
+        indexSize,
+        indexCount,
         VK_BUFFER_USAGE_TRANSFER_SRC_BIT,
-        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
-        stagingBuffer,
-        stagingBufferMemory
+        VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT
     );
 
-    // Stream elements out into mapped visibility pages
-    void* data;
-    vkMapMemory(device.getDevice(), stagingBufferMemory, 0, bufferSize, 0, &data);
-    memcpy(data, indices.data(), static_cast<size_t>(bufferSize));
-    vkUnmapMemory(device.getDevice(), stagingBufferMemory);
+    stagingBuffer.map();
+    stagingBuffer.writeToBuffer(static_cast<const void*>(indices.data()));
 
-    // Allocate device-local index VRAM storage space
-    device.createBuffer(
-        bufferSize,
+
+    indexBuffer = std::make_unique<Buffer>(
+        targetDevice,
+        indexSize,
+        indexCount,
         VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT,
-        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT,
-        indexBuffer,
-        indexBufferMemory
-    );
+        VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
 
-    // Transfer index buffers into private graphics VRAM channels
-    device.copyBuffer(stagingBuffer, indexBuffer, bufferSize);
-
-    // Free local staging allocations completely
-    vkDestroyBuffer(device.getDevice(), stagingBuffer, nullptr);
-    vkFreeMemory(device.getDevice(), stagingBufferMemory, nullptr);
+    targetDevice.copyBuffer(stagingBuffer.getBuffer(), indexBuffer->getBuffer(), bufferSize);
 }
 
 
-void VulkanModel::draw(VkCommandBuffer commandBuffer) {
+void VulkanModel::draw(VkCommandBuffer commandBuffer) const {
     if (hasIndexBuffer) {
         vkCmdDrawIndexed(commandBuffer, indexCount, 1, 0, 0, 0);
     }
@@ -124,13 +95,14 @@ void VulkanModel::draw(VkCommandBuffer commandBuffer) {
     }
 }
 
-void VulkanModel::bind(VkCommandBuffer commandBuffer) {
-    VkBuffer buffers[] = { vertexBuffer };
-    VkDeviceSize offsets[] = { 0 };
-    vkCmdBindVertexBuffers(commandBuffer, 0, 1, buffers, offsets);
+void VulkanModel::bind(VkCommandBuffer commandBuffer) const {
+    std::array<VkBuffer, 1> buffers = { vertexBuffer->getBuffer() };
+    std::array<VkDeviceSize, 1> offsets = { 0 };
+
+    vkCmdBindVertexBuffers(commandBuffer, 0, 1, buffers.data(), offsets.data());
 
     if (hasIndexBuffer) {
-        vkCmdBindIndexBuffer(commandBuffer, indexBuffer, 0, VK_INDEX_TYPE_UINT32);
+        vkCmdBindIndexBuffer(commandBuffer, indexBuffer->getBuffer(), 0, VK_INDEX_TYPE_UINT32);
     }
 }
 
@@ -144,27 +116,12 @@ std::vector<VkVertexInputBindingDescription> VulkanModel::Vertex::getBindingDesc
 }
 
 std::vector<VkVertexInputAttributeDescription> VulkanModel::Vertex::getAttributeDescriptions() {
-    std::vector<VkVertexInputAttributeDescription> attributeDescriptions(2);
+    std::vector<VkVertexInputAttributeDescription> attributeDescriptions{};
 
-    attributeDescriptions[0].binding = 0;
-    attributeDescriptions[0].location = 0;
-    attributeDescriptions[0].format = VK_FORMAT_R32G32B32_SFLOAT;
-    attributeDescriptions[0].offset = offsetof(Vertex, position);
-
-    attributeDescriptions[1].binding = 0;
-    attributeDescriptions[1].location = 1;
-    attributeDescriptions[1].format = VK_FORMAT_R32G32B32_SFLOAT;
-    attributeDescriptions[1].offset = offsetof(Vertex, color);
-
-    // attributeDescriptions[2].binding = 0;
-    // attributeDescriptions[2].location = 2;
-    // attributeDescriptions[2].format = VK_FORMAT_R32G32B32_SFLOAT;
-    // attributeDescriptions[2].offset = offsetof(Vertex, normal);
-
-    // attributeDescriptions[3].binding = 0;
-    // attributeDescriptions[3].location = 3;
-    // attributeDescriptions[3].format = VK_FORMAT_R32G32_SFLOAT;
-    // attributeDescriptions[3].offset = offsetof(Vertex, uv);
+    attributeDescriptions.push_back({0, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(Vertex, position)});
+    attributeDescriptions.push_back({1, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(Vertex, color)});
+    attributeDescriptions.push_back({2, 0, VK_FORMAT_R32G32B32_SFLOAT, offsetof(Vertex, normal)});
+    attributeDescriptions.push_back({3, 0, VK_FORMAT_R32G32_SFLOAT, offsetof(Vertex, uv)});
 
     return attributeDescriptions;
 }

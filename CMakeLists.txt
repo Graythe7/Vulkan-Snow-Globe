@@ -60,6 +60,14 @@ add_executable(
     "MovementController.hpp"
     "MovementController.cpp"
     "GameObject.hpp"
+    "GameObject.cpp"
+    "Buffer.hpp"
+    "Buffer.cpp"
+    "FrameInfo.hpp"
+    "Descriptors.hpp"
+    "Descriptors.cpp"
+    "PointLightSystem.hpp"
+    "PointLightSystem.cpp"
     #"config/scene.txt"
     #"VulkanTexture.hpp"
     #"VulkanTexture.cpp"
@@ -111,6 +119,8 @@ endif()
 set(SHADER_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.frag"
 )
 
 # Output directory for compiled SPV shaders

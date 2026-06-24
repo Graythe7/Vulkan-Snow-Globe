@@ -12,31 +12,43 @@
 namespace rtg {
 
 struct SimplePushConstantData {
-    glm::mat4 transform{1.f};
-    alignas(16) glm::vec3 color{};
+    glm::mat4 modelMatrix{1.f};
+    glm::mat4 normalMatrix{1.f};
 };
 
 
-RenderSystem::RenderSystem(VulkanDevice &device, VkRenderPass renderPass)
-    : device{device} {
-    createPipelineLayout();
+RenderSystem::RenderSystem(
+    VulkanDevice& vulkanDevice, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout)
+    : device{ vulkanDevice } {
+    createPipelineLayout(globalSetLayout);
     createPipeline(renderPass);
 }
 
 RenderSystem::~RenderSystem() {
-    vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    try {
+        vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    }
+    catch (const std::exception& e) {
+        // Log the error if you have a logging framework, or leave it to fail silently 
+        // to prevent crashing during cleanup.
+    }
+    catch (...) {
+        // Catch-all to fully guarantee noexcept behavior
+    }
 }
 
-void RenderSystem::createPipelineLayout() {
+void RenderSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout) {
   VkPushConstantRange pushConstantRange{};
   pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
   pushConstantRange.offset = 0;
   pushConstantRange.size = sizeof(SimplePushConstantData);
 
+  std::vector<VkDescriptorSetLayout> descriptorSetLayouts{globalSetLayout};
+
   VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
   pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
-  pipelineLayoutInfo.setLayoutCount = 0;
-  pipelineLayoutInfo.pSetLayouts = nullptr;
+  pipelineLayoutInfo.setLayoutCount = static_cast<uint32_t>(descriptorSetLayouts.size());
+  pipelineLayoutInfo.pSetLayouts = descriptorSetLayouts.data();
   pipelineLayoutInfo.pushConstantRangeCount = 1;
   pipelineLayoutInfo.pPushConstantRanges = &pushConstantRange;
   if (vkCreatePipelineLayout(device.getDevice(), &pipelineLayoutInfo, nullptr, &pipelineLayout) !=
@@ -60,30 +72,40 @@ void RenderSystem::createPipeline(VkRenderPass renderPass) {
 }
 
 void RenderSystem::renderGameObjects(
-        VkCommandBuffer commandBuffer, 
-        std::vector<GameObject>& gameObjects,
-        const Camera &camera) {
-    pipeline->bind(commandBuffer);
+        FrameInfo &frameInfo) {
+    pipeline->bind(frameInfo.commandBuffer);
 
-    auto projectionView = camera.getProjection() * camera.getView();
+    //auto projectionView = frameInfo.camera.getProjection() * frameInfo.camera.getView();
+    vkCmdBindDescriptorSets(
+        frameInfo.commandBuffer,
+        VK_PIPELINE_BIND_POINT_GRAPHICS,
+        pipelineLayout,
+        0,
+        1,
+        &frameInfo.globalDescriptorSet,
+        0,
+        nullptr);
 
-    for (auto& obj : gameObjects) {
-    // obj.transform.rotation.y = glm::mod(obj.transform.rotation.y + 0.01f, glm::two_pi<float>());
-    // obj.transform.rotation.x = glm::mod(obj.transform.rotation.x + 0.005f, glm::two_pi<float>());
+    for (auto& kv : frameInfo.gameObjects) {
+        auto& obj = kv.second;
+        if (obj.getModel() == nullptr) continue;
+        // obj.getTransform().rotation.y = glm::mod(obj.getTransform().rotation.y + 0.01f, glm::two_pi<float>());
+        // obj.getTransform().rotation.x = glm::mod(obj.getTransform().rotation.x + 0.005f, glm::two_pi<float>());
 
-    SimplePushConstantData push{};
-    push.color = obj.color;
-    push.transform = projectionView * obj.transform.mat4();
+        SimplePushConstantData push{};
+        const auto modelMatrix = obj.getTransform().mat4();
+        push.modelMatrix = modelMatrix;
+        push.normalMatrix = obj.getTransform().normalMatrix();
 
-    vkCmdPushConstants(
-        commandBuffer,
+        vkCmdPushConstants(
+        frameInfo.commandBuffer,
         pipelineLayout,
         VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
         0,
         sizeof(SimplePushConstantData),
         &push);
-    obj.model->bind(commandBuffer);
-    obj.model->draw(commandBuffer);
+        obj.getModel()->bind(frameInfo.commandBuffer);
+        obj.getModel()->draw(frameInfo.commandBuffer);
     }
 }
 } // namespace rtg

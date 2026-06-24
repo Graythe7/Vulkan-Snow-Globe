@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Buffer.hpp"
 #include "VulkanDevice.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -10,7 +11,7 @@
 #include <vector>
 
 namespace rtg {
-class VulkanModel {
+class VulkanModel final {
 public:
     struct Vertex {
         glm::vec3 position{};
@@ -20,12 +21,14 @@ public:
 
         static std::vector<VkVertexInputBindingDescription> getBindingDescriptions();
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
-
-        bool operator==(const Vertex &other) const {
-            return position == other.position && color == other.color && normal == other.normal &&
-                uv == other.uv;
-        }
     };
+
+    friend bool operator==(const Vertex& lhs, const Vertex& rhs) {
+        return lhs.position == rhs.position &&
+            lhs.color == rhs.color &&
+            lhs.normal == rhs.normal &&
+            lhs.uv == rhs.uv;
+    }
 
     struct Builder {
         std::vector<Vertex> vertices{};
@@ -34,34 +37,32 @@ public:
         void loadModel(const std::string &filepath);
     };
 
-    VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder);
-    ~VulkanModel();
+    VulkanModel(VulkanDevice& targetDevice, const VulkanModel::Builder& builder);
+    ~VulkanModel() = default;
 
     VulkanModel(const VulkanModel&) = delete;
     VulkanModel& operator=(const VulkanModel&) = delete;
 
     static std::unique_ptr<VulkanModel> createModelFromFile(
-    VulkanDevice &device, const std::string &filepath);
+    VulkanDevice &targetDevice, const std::string &filepath);
 
     // Binds the model's vertex and index buffers to the provided command buffer
-    void bind(VkCommandBuffer commandBuffer);
-    void draw(VkCommandBuffer commandBuffer);
+    void bind(VkCommandBuffer commandBuffer) const;
+    void draw(VkCommandBuffer commandBuffer) const;
 
 private:
     void createVertexBuffers(const std::vector<Vertex>& vertices);
     void createIndexBuffers(const std::vector<uint32_t> &indices);
 
-    VulkanDevice& device;
+    VulkanDevice& targetDevice;
 
     // Vertex Buffer Handles
-    VkBuffer vertexBuffer;
-    VkDeviceMemory vertexBufferMemory;
+    std::unique_ptr<Buffer> vertexBuffer;
     uint32_t vertexCount;
 
     // Index Buffer Handles
     bool hasIndexBuffer = false;
-    VkBuffer indexBuffer;
-    VkDeviceMemory indexBufferMemory;
+    std::unique_ptr<Buffer> indexBuffer;
     uint32_t indexCount;
 };
 

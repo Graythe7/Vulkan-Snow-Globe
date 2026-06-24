@@ -2,6 +2,7 @@
 
 #include "Camera.hpp"
 #include "VulkanDevice.hpp"
+#include "FrameInfo.hpp"
 #include "GameObject.hpp"
 #include "VulkanPipeline.hpp"
 
@@ -9,26 +10,21 @@
 #include <vector>
 
 namespace rtg {
-class RenderSystem{
+class RenderSystem final{
 public:
-    RenderSystem(VulkanDevice &device, VkRenderPass renderPass);
+    RenderSystem(VulkanDevice &device, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);
     ~RenderSystem();
 
     RenderSystem(const RenderSystem &) = delete;
     RenderSystem &operator=(const RenderSystem &) = delete;
 
-    void renderGameObjects(
-        VkCommandBuffer commandBuffer, 
-        std::vector<GameObject> &gameObjects,
-        const Camera &camera
-    );
+    void renderGameObjects(FrameInfo &frameInfo);
 
 private:
-    void createPipelineLayout();
+    void createPipelineLayout(VkDescriptorSetLayout globalSetLayout);
     void createPipeline(VkRenderPass renderPass);
 
     VulkanDevice &device;
-
     std::unique_ptr<VulkanPipeline> pipeline;
     VkPipelineLayout pipelineLayout;
 };

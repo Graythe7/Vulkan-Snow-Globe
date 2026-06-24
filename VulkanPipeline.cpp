@@ -1,6 +1,6 @@
 #include "VulkanPipeline.hpp"
-//#include "VulkanModel.hpp"
 
+#include <array>
 #include <fstream>
 #include <stdexcept>
 #include <iostream>
@@ -8,18 +8,25 @@
 
 namespace rtg {
 VulkanPipeline::VulkanPipeline(
-    VulkanDevice& device,
+    VulkanDevice& targetDevice,
     const std::string& vertFilepath,
     const std::string& fragFilepath,
     const PipelineConfigInfo& configInfo
-    ) : device(device) {
+    ) : targetDevice(targetDevice) {
     createGraphicsPipeline(vertFilepath, fragFilepath, configInfo);
 }
 
 VulkanPipeline::~VulkanPipeline() {
-    vkDestroyShaderModule(device.getDevice(), vertShaderModule, nullptr);
-    vkDestroyShaderModule(device.getDevice(), fragShaderModule, nullptr);
-    vkDestroyPipeline(device.getDevice(), graphicsPipeline, nullptr);
+    try {
+        const VkDevice dev = targetDevice.getDevice();
+        vkDestroyShaderModule(dev, vertShaderModule, nullptr);
+        vkDestroyShaderModule(dev, fragShaderModule, nullptr);
+        vkDestroyPipeline(dev, graphicsPipeline, nullptr);
+    }
+    catch (...) {
+        // Suppress any exceptions to prevent them from leaving the destructor
+        std::cerr << "Critical: Exception caught in ~VulkanPipeline!\n";
+    }
 }
 
 std::vector<char> VulkanPipeline::readFile(const std::string& filepath) {
@@ -30,7 +37,7 @@ std::vector<char> VulkanPipeline::readFile(const std::string& filepath) {
         throw std::runtime_error("failed to open file: " + filepath);
     }
 
-    size_t fileSize = (size_t)file.tellg();
+    size_t fileSize = static_cast<size_t>(file.tellg());
     std::vector<char> buffer(fileSize);
 
     file.seekg(0);
@@ -52,13 +59,13 @@ void VulkanPipeline::createGraphicsPipeline(
       configInfo.renderPass != VK_NULL_HANDLE &&
       "Cannot create graphics pipeline: no renderPass provided in configInfo");
 
-    auto vertCode = readFile(vertFilepath);
-    auto fragCode = readFile(fragFilepath);
+    const auto vertCode = readFile(vertFilepath);
+    const auto fragCode = readFile(fragFilepath);
 
     createShaderModule(vertCode, &vertShaderModule);
     createShaderModule(fragCode, &fragShaderModule);
 
-    VkPipelineShaderStageCreateInfo shaderStages[2];
+    std::array<VkPipelineShaderStageCreateInfo, 2> shaderStages{};
     // Vertex Shader Stage
     shaderStages[0].sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
     shaderStages[0].stage = VK_SHADER_STAGE_VERTEX_BIT;
@@ -76,8 +83,8 @@ void VulkanPipeline::createGraphicsPipeline(
     shaderStages[1].pNext = nullptr;
     shaderStages[1].pSpecializationInfo = nullptr;
 
-    auto bindingDescriptions = VulkanModel::Vertex::getBindingDescriptions();
-    auto attributeDescriptions = VulkanModel::Vertex::getAttributeDescriptions();
+    auto& bindingDescriptions = configInfo.bindingDescriptions;
+    auto& attributeDescriptions = configInfo.attributeDescriptions;
 
     // Vertex input state (describes format of vertex data)
     VkPipelineVertexInputStateCreateInfo vertexInputInfo{};
@@ -99,7 +106,7 @@ void VulkanPipeline::createGraphicsPipeline(
     VkGraphicsPipelineCreateInfo pipelineInfo{};
     pipelineInfo.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO;
     pipelineInfo.stageCount = 2;
-    pipelineInfo.pStages = shaderStages;
+    pipelineInfo.pStages = shaderStages.data();
     pipelineInfo.pVertexInputState = &vertexInputInfo;
     pipelineInfo.pInputAssemblyState = &configInfo.inputAssemblyInfo;
     pipelineInfo.pViewportState = &viewportInfo;
@@ -117,7 +124,7 @@ void VulkanPipeline::createGraphicsPipeline(
     pipelineInfo.basePipelineHandle = VK_NULL_HANDLE;
 
      if (vkCreateGraphicsPipelines(
-          device.getDevice(),
+          targetDevice.getDevice(),
           VK_NULL_HANDLE,
           1,
           &pipelineInfo,
@@ -125,19 +132,6 @@ void VulkanPipeline::createGraphicsPipeline(
           &graphicsPipeline) != VK_SUCCESS) {
     throw std::runtime_error("failed to create graphics pipeline");
   }
-
-    // auto bindingDescriptions = VulkanModel::Vertex::getBindingDescriptions();
-    // auto attributeDescriptions = VulkanModel::Vertex::getAttributeDescriptions();
-
-    // Vertex input state (describes format of vertex data)
-    // vertexInputInfo.vertexAttributeDescriptionCount = static_cast<uint32_t>(attributeDescriptions.size());
-    // vertexInputInfo.vertexBindingDescriptionCount = static_cast<uint32_t>(bindingDescriptions.size());
-    // vertexInputInfo.pVertexAttributeDescriptions = attributeDescriptions.data();
-    // vertexInputInfo.pVertexBindingDescriptions = bindingDescriptions.data();
-
-    // if (vkCreateGraphicsPipelines(device.getDevice(), VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &graphicsPipeline) != VK_SUCCESS) {
-    //     throw std::runtime_error("failed to create graphics pipeline!");
-    // }
 }
 
 void VulkanPipeline::createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule) {
@@ -146,12 +140,12 @@ void VulkanPipeline::createShaderModule(const std::vector<char>& code, VkShaderM
     createInfo.codeSize = code.size();
     createInfo.pCode = reinterpret_cast<const uint32_t*>(code.data());
 
-    if (vkCreateShaderModule(device.getDevice(), &createInfo, nullptr, shaderModule) != VK_SUCCESS) {
+    if (vkCreateShaderModule(targetDevice.getDevice(), &createInfo, nullptr, shaderModule) != VK_SUCCESS) {
         throw std::runtime_error("failed to create shader module!");
     }
 }
 
-void VulkanPipeline::bind(VkCommandBuffer commandBuffer) {
+void VulkanPipeline::bind(VkCommandBuffer commandBuffer) const {
   vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, graphicsPipeline);
 }
 
@@ -219,6 +213,9 @@ void VulkanPipeline::defaultPipelineConfigInfo(PipelineConfigInfo& configInfo) {
     configInfo.dynamicStateInfo.dynamicStateCount =
     static_cast<uint32_t>(configInfo.dynamicStateEnables.size());
     configInfo.dynamicStateInfo.flags = 0;
+
+    configInfo.bindingDescriptions = VulkanModel::Vertex::getBindingDescriptions();
+    configInfo.attributeDescriptions = VulkanModel::Vertex::getAttributeDescriptions();
 
     //return configInfo;
 }

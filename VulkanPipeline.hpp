@@ -14,6 +14,11 @@
 
 namespace rtg {
 struct PipelineConfigInfo {
+    PipelineConfigInfo(const PipelineConfigInfo&) = delete;
+    PipelineConfigInfo& operator=(const PipelineConfigInfo&) = delete;
+
+    std::vector<VkVertexInputBindingDescription> bindingDescriptions{};
+    std::vector<VkVertexInputAttributeDescription> attributeDescriptions{};
     VkPipelineViewportStateCreateInfo viewportInfo;
     VkPipelineInputAssemblyStateCreateInfo inputAssemblyInfo;
     VkPipelineRasterizationStateCreateInfo rasterizationInfo;
@@ -28,10 +33,10 @@ struct PipelineConfigInfo {
     uint32_t subpass = 0;
 };
 
-class VulkanPipeline {
+class VulkanPipeline final {
 public:
     VulkanPipeline(
-        VulkanDevice& device,
+        VulkanDevice& targetDevice,
         const std::string& vertFilepath,
         const std::string& fragFilepath,
         const PipelineConfigInfo& configInfo
@@ -44,7 +49,7 @@ public:
     VulkanPipeline& operator=(const VulkanPipeline&) = delete;
 
     // Binds the pipeline for use in a command buffer
-    void bind(VkCommandBuffer commandBuffer);
+    void bind(VkCommandBuffer commandBuffer) const;
 
     static void defaultPipelineConfigInfo(PipelineConfigInfo& configInfo);
 
@@ -57,7 +62,7 @@ private:
 
     void createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule);
 
-    VulkanDevice& device;
+    VulkanDevice& targetDevice;
     VkPipeline graphicsPipeline;
     VkShaderModule vertShaderModule;
     VkShaderModule fragShaderModule;
