@@ -30,7 +30,8 @@ public:
 
     static GameObject createGameObject() {
         static id_t currentId = 0;
-        return GameObject{currentId++};
+        GameObject obj{ currentId++ };
+        return std::move(obj);
     }
 
     GameObject(const GameObject &) = delete;

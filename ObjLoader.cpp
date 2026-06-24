@@ -1,5 +1,6 @@
 #include "ObjLoader.hpp"
 
+#include <array>
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
@@ -69,7 +70,7 @@ bool ObjLoader::loadModel(const std::string& filepath, ObjModelData& outData, st
             // Triangulate polygons on the fly (supports Triangles, Quads, and Fans)
             for (size_t i = 1; i < faceTokens.size() - 1; ++i) {
                 // We form a triangle loop using a fan pattern: (0, i, i + 1)
-                std::string cornerTokens[3] = { faceTokens[0], faceTokens[i], faceTokens[i + 1] };
+                std::array<std::string, 3> cornerTokens = { faceTokens[0], faceTokens[i], faceTokens[i + 1] };
 
                 for (int c = 0; c < 3; ++c) {
                     std::replace(cornerTokens[c].begin(), cornerTokens[c].end(), '/', ' ');

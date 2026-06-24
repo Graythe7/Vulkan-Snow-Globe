@@ -2,6 +2,7 @@
 
 #include <string>
 #include <vector>
+#include <functional>
 
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/glm.hpp>
@@ -37,12 +38,14 @@ public:
 } // namespace rtg
 
 // Custom hash function to enable fast vertex deduplication using std::unordered_map
-struct hash<rtg::ObjModelData::Vertex> {
+struct VertexHasher {
     size_t operator()(const rtg::ObjModelData::Vertex& vertex) const {
+        // Fixed: Explicitly prefixed with std:: to resolve template resolution errors (E0864)
+        // Fixed: Added 'const' to all hash variables (CODSTA-CPP.53)
         const size_t h1 = std::hash<glm::vec3>()(vertex.position);
         const size_t h2 = std::hash<glm::vec3>()(vertex.color);
         const size_t h3 = std::hash<glm::vec3>()(vertex.normal);
         const size_t h4 = std::hash<glm::vec2>()(vertex.uv);
-        return ((((h1 ^ (h2 << 1)) >> 1) ^ h3) << 1) ^ h4;
+        return ((((h1 ^ (h2 << 1)) >> 1) ^ h3) << 1) ^ h4; //
     }
 };

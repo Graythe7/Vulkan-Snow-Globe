@@ -1,6 +1,7 @@
 #include "VulkanModel.hpp"
 #include "ObjLoader.hpp"
 
+#include <array>
 #include <cstring>
 #include <stdexcept>
 #include <cassert>
@@ -95,9 +96,10 @@ void VulkanModel::draw(VkCommandBuffer commandBuffer) const {
 }
 
 void VulkanModel::bind(VkCommandBuffer commandBuffer) const {
-    VkBuffer buffers[] = { vertexBuffer->getBuffer()};
-    VkDeviceSize offsets[] = { 0 };
-    vkCmdBindVertexBuffers(commandBuffer, 0, 1, buffers, offsets);
+    std::array<VkBuffer, 1> buffers = { vertexBuffer->getBuffer() };
+    std::array<VkDeviceSize, 1> offsets = { 0 };
+
+    vkCmdBindVertexBuffers(commandBuffer, 0, 1, buffers.data(), offsets.data());
 
     if (hasIndexBuffer) {
         vkCmdBindIndexBuffer(commandBuffer, indexBuffer->getBuffer(), 0, VK_INDEX_TYPE_UINT32);
