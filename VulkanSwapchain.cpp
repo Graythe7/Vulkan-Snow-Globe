@@ -10,17 +10,17 @@
 
 
 namespace rtg {
-VulkanSwapchain::VulkanSwapchain(VulkanDevice& deviceRef, VkExtent2D extent)
-    : device(deviceRef), windowExtent(extent) {
-  init();
-}
+    VulkanSwapchain::VulkanSwapchain(VulkanDevice& deviceRef, const VkExtent2D& extent) // <-- FIX: const &
+        : device(deviceRef), windowExtent(extent) {
+        init();
+    }
 
-VulkanSwapchain::VulkanSwapchain(
-    VulkanDevice &deviceRef, VkExtent2D extent, std::shared_ptr<VulkanSwapchain> previous)
-    : device{deviceRef}, windowExtent{extent}, oldSwapChain{previous} {
-  init();
-  oldSwapChain = nullptr;
-}
+    VulkanSwapchain::VulkanSwapchain(
+        VulkanDevice& deviceRef, const VkExtent2D& extent, std::shared_ptr<VulkanSwapchain> previous) // <-- FIX: const &
+        : device{ deviceRef }, windowExtent{ extent }, oldSwapChain{ previous } {
+        init();
+        oldSwapChain = nullptr;
+    }
 
 void VulkanSwapchain::init() {
   createSwapChain();
@@ -32,10 +32,11 @@ void VulkanSwapchain::init() {
 }
 
 VulkanSwapchain::~VulkanSwapchain() {
+    
     try {
-        VkDevice dev = device.getDevice(); // Pull it out once safely
+        const VkDevice dev = device.getDevice();
 
-        for (auto imageView : swapChainImageViews) {
+        for (const auto imageView : swapChainImageViews) {
             vkDestroyImageView(dev, imageView, nullptr);
         }
         swapChainImageViews.clear();
@@ -51,7 +52,7 @@ VulkanSwapchain::~VulkanSwapchain() {
             vkFreeMemory(dev, depthImageMemorys[i], nullptr);
         }
 
-        for (auto framebuffer : swapChainFramebuffers) {
+        for (const auto framebuffer : swapChainFramebuffers) {
             vkDestroyFramebuffer(dev, framebuffer, nullptr);
         }
 
@@ -77,7 +78,7 @@ VkResult VulkanSwapchain::acquireNextImage(uint32_t *imageIndex) {
       VK_TRUE,
       std::numeric_limits<uint64_t>::max());
 
-  VkResult result = vkAcquireNextImageKHR(
+  const VkResult result = vkAcquireNextImageKHR(
       device.getDevice(),
       swapChain,
       std::numeric_limits<uint64_t>::max(),
@@ -129,7 +130,7 @@ VkResult VulkanSwapchain::submitCommandBuffers(
 
   presentInfo.pImageIndices = imageIndex;
 
-  auto result = vkQueuePresentKHR(device.getPresentQueue(), &presentInfo);
+  const auto result = vkQueuePresentKHR(device.getPresentQueue(), &presentInfo);
 
   currentFrame = (currentFrame + 1) % MAX_FRAMES_IN_FLIGHT;
 
@@ -137,11 +138,11 @@ VkResult VulkanSwapchain::submitCommandBuffers(
 }
 
 void VulkanSwapchain::createSwapChain() {
-  SwapChainSupportDetails swapChainSupport = device.getSwapChainSupport();
+    const SwapChainSupportDetails swapChainSupport = device.getSwapChainSupport(); 
 
-  VkSurfaceFormatKHR surfaceFormat = chooseSwapSurfaceFormat(swapChainSupport.formats);
-  VkPresentModeKHR presentMode = chooseSwapPresentMode(swapChainSupport.presentModes);
-  VkExtent2D extent = chooseSwapExtent(swapChainSupport.capabilities);
+    const VkSurfaceFormatKHR surfaceFormat = chooseSwapSurfaceFormat(swapChainSupport.formats); 
+    const VkPresentModeKHR presentMode = chooseSwapPresentMode(swapChainSupport.presentModes); 
+    const VkExtent2D extent = chooseSwapExtent(swapChainSupport.capabilities);
 
   uint32_t imageCount = swapChainSupport.capabilities.minImageCount + 1;
   if (swapChainSupport.capabilities.maxImageCount > 0 &&
@@ -160,10 +161,11 @@ void VulkanSwapchain::createSwapChain() {
   createInfo.imageArrayLayers = 1;
   createInfo.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT;
 
-  QueueFamilyIndices indices = device.findPhysicalQueueFamilies();
-  uint32_t queueFamilyIndices[] = {indices.graphicsFamily, indices.presentFamily};
+  const QueueFamilyIndices indices = device.findPhysicalQueueFamilies();
+  //uint32_t queueFamilyIndices[] = {indices.graphicsFamily, indices.presentFamily};
 
   if (indices.graphicsFamily != indices.presentFamily) {
+    const uint32_t queueFamilyIndices[] = { indices.graphicsFamily, indices.presentFamily };
     createInfo.imageSharingMode = VK_SHARING_MODE_CONCURRENT;
     createInfo.queueFamilyIndexCount = 2;
     createInfo.pQueueFamilyIndices = queueFamilyIndices;
@@ -302,8 +304,8 @@ void VulkanSwapchain::createFramebuffers() {
 }
 
 void VulkanSwapchain::createDepthResources() {
-  VkFormat depthFormat = findDepthFormat();
-  swapChainDepthFormat = depthFormat;
+    const VkFormat depthFormat = findDepthFormat();
+    swapChainDepthFormat = depthFormat;
   //VkExtent2D swapChainExtent = getSwapChainExtent();
 
   depthImages.resize(imageCount());
@@ -375,7 +377,7 @@ void VulkanSwapchain::createSyncObjects() {
 }
 
 VkSurfaceFormatKHR VulkanSwapchain::chooseSwapSurfaceFormat(
-    const std::vector<VkSurfaceFormatKHR> &availableFormats) {
+    const std::vector<VkSurfaceFormatKHR>& availableFormats) const {
   for (const auto &availableFormat : availableFormats) {
     if (availableFormat.format == VK_FORMAT_B8G8R8A8_SRGB &&
         availableFormat.colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR) {
@@ -387,7 +389,7 @@ VkSurfaceFormatKHR VulkanSwapchain::chooseSwapSurfaceFormat(
 }
 
 VkPresentModeKHR VulkanSwapchain::chooseSwapPresentMode(
-    const std::vector<VkPresentModeKHR> &availablePresentModes) {
+    const std::vector<VkPresentModeKHR>& availablePresentModes) const {
   for (const auto &availablePresentMode : availablePresentModes) {
     if (availablePresentMode == VK_PRESENT_MODE_MAILBOX_KHR) {
       std::cout << "Present mode: Mailbox" << std::endl;
@@ -395,18 +397,11 @@ VkPresentModeKHR VulkanSwapchain::chooseSwapPresentMode(
     }
   }
 
-  // for (const auto &availablePresentMode : availablePresentModes) {
-  //   if (availablePresentMode == VK_PRESENT_MODE_IMMEDIATE_KHR) {
-  //     std::cout << "Present mode: Immediate" << std::endl;
-  //     return availablePresentMode;
-  //   }
-  // }
-
   std::cout << "Present mode: V-Sync" << std::endl;
   return VK_PRESENT_MODE_FIFO_KHR;
 }
 
-VkExtent2D VulkanSwapchain::chooseSwapExtent(const VkSurfaceCapabilitiesKHR &capabilities) {
+VkExtent2D VulkanSwapchain::chooseSwapExtent(const VkSurfaceCapabilitiesKHR& capabilities) const {
   if (capabilities.currentExtent.width != std::numeric_limits<uint32_t>::max()) {
     return capabilities.currentExtent;
   } else {
