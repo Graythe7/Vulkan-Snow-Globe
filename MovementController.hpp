@@ -4,7 +4,7 @@
 #include "VulkanWindow.hpp"
 
 namespace rtg {
-class MovementController {
+class MovementController final {
 public:
     struct KeyMappings {
     int moveLeft = GLFW_KEY_A;
@@ -19,7 +19,7 @@ public:
     int lookDown = GLFW_KEY_DOWN;
     };
 
-    void moveInPlaneXZ(GLFWwindow* window, float dt, GameObject& gameObject);
+    void moveInPlaneXZ(GLFWwindow* window, float dt, GameObject& gameObject) const;
 
     // Getters and Setters for safe external access
     const KeyMappings& getKeys() const { return keys; }

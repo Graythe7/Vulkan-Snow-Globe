@@ -10,7 +10,7 @@
 #include <vector>
 
 namespace rtg {
-class PointLightSystem {
+class PointLightSystem final {
  public:
   PointLightSystem(
       VulkanDevice &device, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);

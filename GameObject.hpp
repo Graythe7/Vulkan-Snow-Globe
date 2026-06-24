@@ -19,11 +19,11 @@ struct TransformComponent {
     glm::vec3 translation{};
     glm::vec3 scale{1.f, 1.f, 1.f};
     glm::vec3 rotation{};
-    glm::mat4 mat4();
-    glm::mat3 normalMatrix();
+    glm::mat4 mat4() const;
+    glm::mat3 normalMatrix() const;
 };
 
-class GameObject {
+class GameObject final {
 public:
     using id_t = unsigned int;
     using Map = std::unordered_map<id_t, GameObject>;
@@ -38,7 +38,7 @@ public:
     GameObject(GameObject &&) = default;
     GameObject &operator=(GameObject &&) = default;
 
-    id_t getId() { return id; }
+    id_t getId() const { return id; }
 
     // Model Accessors
     std::shared_ptr<VulkanModel> getModel() const { return model; }
