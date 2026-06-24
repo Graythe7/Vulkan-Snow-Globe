@@ -24,10 +24,10 @@ struct QueueFamilyIndices {
   uint32_t presentFamily;
   bool graphicsFamilyHasValue = false;
   bool presentFamilyHasValue = false;
-  bool isComplete() { return graphicsFamilyHasValue && presentFamilyHasValue; }
+  bool isComplete() const { return graphicsFamilyHasValue && presentFamilyHasValue; }
 };
 
-class VulkanDevice {
+class VulkanDevice final {
 public:
     explicit VulkanDevice(VulkanWindow& window);
     ~VulkanDevice();
@@ -42,18 +42,18 @@ public:
     const VkPhysicalDeviceProperties& getProperties() const { return properties; }
 
     // Getters for device resources
-    VkCommandPool getCommandPool() { return commandPool; }
-    VkDevice getDevice() { return device; }
-    VkSurfaceKHR getSurface() { return surface; }
-    VkQueue getGraphicsQueue() { return graphicsQueue; }
-    VkQueue getPresentQueue() { return presentQueue; }
+    VkCommandPool getCommandPool() const { return commandPool; }
+    VkDevice getDevice() const { return device; }
+    VkSurfaceKHR getSurface() const { return surface; }
+    VkQueue getGraphicsQueue() const { return graphicsQueue; }
+    VkQueue getPresentQueue() const { return presentQueue; }
 
 
-    SwapChainSupportDetails getSwapChainSupport() { return querySwapChainSupport(physicalDevice); }
-    uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties);
-    QueueFamilyIndices findPhysicalQueueFamilies() { return findQueueFamilies(physicalDevice); }
+    SwapChainSupportDetails getSwapChainSupport() const { return querySwapChainSupport(physicalDevice); }
+    uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags requiredProperties) const;
+    QueueFamilyIndices findPhysicalQueueFamilies() const { return findQueueFamilies(physicalDevice); }
     VkFormat findSupportedFormat(
-      const std::vector<VkFormat> &candidates, VkImageTiling tiling, VkFormatFeatureFlags features);
+        const std::vector<VkFormat>& candidates, VkImageTiling tiling, VkFormatFeatureFlags features) const;
 
 
     // Buffer helpers for creating and copying buffers (e.g., vertex/index buffers)
@@ -65,8 +65,8 @@ public:
         VkDeviceMemory& bufferMemory
     );
 
-    VkCommandBuffer beginSingleTimeCommands();
-    void endSingleTimeCommands(VkCommandBuffer commandBuffer);
+    VkCommandBuffer beginSingleTimeCommands() const;
+    void endSingleTimeCommands(VkCommandBuffer commandBuffer) const;
     void copyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size);
     void copyBufferToImage(
       VkBuffer buffer, VkImage image, uint32_t width, uint32_t height, uint32_t layerCount);
@@ -110,13 +110,13 @@ private:
     void createCommandPool();
 
     //helper functions
-    bool isDeviceSuitable(VkPhysicalDevice device);
-    std::vector<const char *> getRequiredExtensions();
-    bool checkValidationLayerSupport();
-    QueueFamilyIndices findQueueFamilies(VkPhysicalDevice device);
-    void populateDebugMessengerCreateInfo(VkDebugUtilsMessengerCreateInfoEXT &createInfo);
+    bool isDeviceSuitable(VkPhysicalDevice physDevice) const;
+    std::vector<const char*> getRequiredExtensions() const;
+    bool checkValidationLayerSupport() const;
+    QueueFamilyIndices findQueueFamilies(VkPhysicalDevice physDevice) const;
+    void populateDebugMessengerCreateInfo(VkDebugUtilsMessengerCreateInfoEXT& createInfo) const;
     void hasGflwRequiredInstanceExtensions();
-    bool checkDeviceExtensionSupport(VkPhysicalDevice device);
-    SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice device);
+    bool checkDeviceExtensionSupport(VkPhysicalDevice physDevice) const;
+    SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice physDevice) const;
 };
 } // namespace rtg
