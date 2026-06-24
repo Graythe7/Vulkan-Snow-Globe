@@ -30,7 +30,8 @@ public:
 
     static GameObject createGameObject() {
         static id_t currentId = 0;
-        return GameObject{currentId++};
+        GameObject obj{ currentId++ };
+        return std::move(obj);
     }
 
     GameObject(const GameObject &) = delete;
@@ -39,7 +40,7 @@ public:
     GameObject &operator=(GameObject &&) = default;
 
     id_t getId() const { return id; }
-    
+
     // Model Accessors
     std::shared_ptr<VulkanModel> getModel() const { return model; }
     void setModel(std::shared_ptr<VulkanModel> newModel) { model = newModel; }
