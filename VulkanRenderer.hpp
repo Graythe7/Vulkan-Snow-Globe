@@ -9,7 +9,7 @@
 #include <memory>
 
 namespace rtg{
-class VulkanRenderer {
+class VulkanRenderer final{
 public:
     VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam);
     ~VulkanRenderer();
