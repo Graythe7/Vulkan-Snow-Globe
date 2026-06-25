@@ -1,6 +1,7 @@
 ```mermaid
 classDiagram
     %% CORE ENGINE & LIFECYCLE
+    class main {<<Entry Point>> }
     class VulkanApp { <<Core>> }
     class VulkanDevice { <<Core>> }
     class VulkanWindow { <<Core>> }
@@ -28,6 +29,7 @@ classDiagram
     class Descriptors { <<Service>> }
 
     %% --- CORE OWNERSHIP ---
+    main ..> VulkanApp : instantiates & runs
     VulkanApp *-- VulkanWindow : owns
     VulkanApp *-- VulkanDevice : owns
     VulkanApp *-- VulkanRenderer : owns
