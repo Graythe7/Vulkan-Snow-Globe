@@ -57,4 +57,4 @@ classDiagram
     MovementController ..> GameObject : mutates transform
 
     %% --- DESCRIPTOR MANAGEMENT ---
-    VulkanApp *-- DescriptorPool : owns global pool
+    RenderSystem ..> Descriptors : pipeline layout definitions 
