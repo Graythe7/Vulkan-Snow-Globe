@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanApp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanSwapchain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanRenderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\RenderSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanPipeline.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\ObjLoader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\MovementController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\PointLightSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanApp.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanSwapchain.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanRenderer.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\RenderSystem.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanPipeline.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\ObjLoader.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\MovementController.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\PointLightSystem.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{D0174C2B-8DFD-3283-841E-7F565B0BA500}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{38082D61-7D41-3A24-8FE1-5ED8577F403A}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

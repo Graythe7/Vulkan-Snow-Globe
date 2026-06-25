@@ -8,11 +8,11 @@
 
 namespace rtg {
 VulkanPipeline::VulkanPipeline(
-    VulkanDevice& targetDevice,
+    VulkanDevice& t_targetDevice,
     const std::string& vertFilepath,
     const std::string& fragFilepath,
     const PipelineConfigInfo& configInfo
-    ) : targetDevice(targetDevice) {
+    ) : targetDevice(t_targetDevice) {
     createGraphicsPipeline(vertFilepath, fragFilepath, configInfo);
 }
 

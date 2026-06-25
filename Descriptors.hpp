@@ -80,7 +80,7 @@ public:
 
     void resetPool();
 
-    VulkanDevice& getDevice() const { return m_device; }
+    const VulkanDevice& getDevice() const { return m_device; }
 
 private:
     VulkanDevice &m_device;

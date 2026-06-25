@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\8625361ecd2c2e52f6d30fd15a0e76c9\uninstall.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-build\CMakeFiles\uninstall" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{73DC2164-5014-3104-9753-61952FB58595}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

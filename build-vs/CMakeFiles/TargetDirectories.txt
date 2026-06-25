@@ -1,0 +1,14 @@
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/VulkanApp.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/Shaders.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/INSTALL.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/ALL_BUILD.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/ZERO_CHECK.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build/CMakeFiles/uninstall.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build/CMakeFiles/INSTALL.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build/CMakeFiles/ALL_BUILD.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build/src/CMakeFiles/update_mappings.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build/src/CMakeFiles/glfw.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build/src/CMakeFiles/INSTALL.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glm-build/CMakeFiles/INSTALL.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glm-build/CMakeFiles/ALL_BUILD.dir
+C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glm-build/glm/CMakeFiles/INSTALL.dir

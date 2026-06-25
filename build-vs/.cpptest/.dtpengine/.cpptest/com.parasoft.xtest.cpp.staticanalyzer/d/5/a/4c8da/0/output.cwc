@@ -1,0 +1,20 @@
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getProjection' returns handles to member data: 'projectionMatrix'
+<l>24
+<k>46
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getView' returns handles to member data: 'viewMatrix'
+<l>25
+<k>40
+<s>false
+<N>
+<f>
+<L>0

@@ -1,0 +1,390 @@
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'void' type
+<l>14
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
+<l>14
+<k>54
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'void' type
+<l>149
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
+<l>149
+<k>73
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'void' type
+<l>155
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
+<l>155
+<k>92
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'void' type
+<l>173
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
+<l>173
+<k>73
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'void' type
+<l>179
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
+<l>179
+<k>92
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-24
+<b>Function 'build' is not inlined
+<l>25
+<k>72
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>25
+<k>72
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-24
+<b>Function 'addPoolSize' is not inlined
+<l>63
+<k>55
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-24
+<b>Function 'build' is not inlined
+<l>80
+<k>62
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>80
+<k>62
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OOP-11
+<b>Friend mechanism used for 'DescriptorWriter'
+<l>44
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OOP-11
+<b>Friend mechanism used for 'DescriptorWriter'
+<l>89
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>CODSTA-CPP-81
+<b>DescriptorSetLayout: the percentage of getters and setters (100.00) is equal or higher than the threshold (100.00)
+<l>13
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-13
+<b>Members 'm_bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
+<l>13
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OOP-27
+<b>Class 'Builder' does not have explicitly defined assignment operator
+<l>15
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-24
+<b>Function 'build' is not inlined
+<l>25
+<k>72
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>24
+<k>46
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-54
+<b>Member function 'resetPool' should be declared as const
+<l>136
+<k>26
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-24
+<b>Function 'addPoolSize' is not inlined
+<l>63
+<k>55
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-24
+<b>Function 'build' is not inlined
+<l>80
+<k>62
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>59
+<k>41
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getDevice' returns handles to member data: 'm_device'
+<l>83
+<k>39
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>CODSTA-CPP-77
+<b>Const member function 'getDevice' returns non-const handles to member data: 'm_device'
+<l>83
+<k>39
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OOP-36
+<b>Public member function 'getDevice' returns non-const handles to member data: 'm_device'
+<l>83
+<k>39
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-13
+<b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
+<l>30
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getProperties' returns handles to member data: 'properties'
+<l>42
+<k>63
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getSwapChainSupport' is passed by value
+<l>51
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findPhysicalQueueFamilies' is passed by value
+<l>53
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getRequiredExtensions' is passed by value
+<l>111
+<k>30
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findQueueFamilies' is passed by value
+<l>113
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'querySwapChainSupport' is passed by value
+<l>117
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'm_window' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>9
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'm_windowName' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>9
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.hpp
+<c>OPT-33
+<b>Returned value from function 'getExtent' is passed by value
+<l>20
+<k>16
+<s>false
+<N>
+<f>
+<L>0

@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/glfw-populate"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/91bc44afc0651eacfa5f65dff319c965/glfw-populate.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/d7c33c5fa17c63df2fb49261e8fe0e44/glfw-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/CMakeFiles/475a34292e31d1ebe36378ebc52ed9e0/glfw-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"glfw-populate"
+		],
+		"name" : "glfw-populate"
+	}
+}
