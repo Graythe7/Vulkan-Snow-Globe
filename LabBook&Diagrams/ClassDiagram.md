@@ -25,9 +25,7 @@ classDiagram
 
     %% PIPELINE SERVICES & LOADERS
     class ObjLoader { <<Service>> }
-    class DescriptorWriter { <<Service>> }
-    class DescriptorPool { <<Service>> }
-    class DescriptorSetLayout { <<Service>> }
+    class Descriptors { <<Service>> }
 
     %% --- CORE OWNERSHIP ---
     VulkanApp *-- VulkanWindow : owns
@@ -58,5 +56,3 @@ classDiagram
 
     %% --- DESCRIPTOR MANAGEMENT ---
     VulkanApp *-- DescriptorPool : owns global pool
-    DescriptorWriter --> DescriptorSetLayout : maps rules
-    DescriptorWriter --> DescriptorPool : targets allocation
