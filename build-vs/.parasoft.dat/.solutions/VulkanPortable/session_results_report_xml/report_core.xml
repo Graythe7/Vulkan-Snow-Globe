@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ResultsSession buildId="Default Project-2026-06-27" date="06/27/26 18:40:29" endTime="1970-01-01T01:00:00+01:00" machine="BJL-2FE-CS-08" project="Default Project" tag="700120 rule set 2024" time="2026-06-27T18:40:29+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
+<ResultsSession buildId="Default Project-2026-06-27" date="06/27/26 21:17:17" endTime="1970-01-01T01:00:00+01:00" machine="FENNER-177-09" project="Default Project" tag="700120 rule set 2024" time="2026-06-27T21:17:17+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
    <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
-   <TestConfig machine="BJL-2FE-CS-08" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
+   <TestConfig machine="FENNER-177-09" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
    <Authors>
       <Author id="dev1" name="965098"/>
    </Authors>
@@ -20,12 +20,12 @@
    <mergePnt id="executedTestsDetails"/>
    <Scope>
       <ProjectInformations>
-         <ScopeProjectInfo fltFiles="32" fltLns="3677" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3677"/>
+         <ScopeProjectInfo fltFiles="32" fltLns="3689" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3689"/>
       </ProjectInformations>
    </Scope>
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:19">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:29">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3677" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="123" totFiles="32" totLns="3677"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3689" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="118" totFiles="32" totLns="3689"/>
       </Projects>
       <Rules>
          <RulesList>
@@ -144,7 +144,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Declare local variable as const whenever possible" id="CODSTA-CPP-53" sev="3">
-               <Stats authTot="12;" total="12"/>
+               <Stats authTot="11;" total="11"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Member functions shall be declared const whenever possible" id="CODSTA-CPP-54" sev="3">
                <Stats authTot="14;" total="14"/>
@@ -174,7 +174,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP-06" desc="Avoid returning handles to class data from member functions" id="CODSTA-CPP-06-DOWNGRADED" sev="5">
-               <Stats authTot="7;" total="7"/>
+               <Stats authTot="6;" total="6"/>
             </Rule>
             <Rule cat="CODSTA-MCPP" desc="User-conversion cast operators should be made explicit" id="CODSTA-MCPP-01" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -264,7 +264,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="MISRA2008" desc="Public member functions shall not return non-const handles to class-data" id="MISRA2008-9_3_2_b" sev="2">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="MRM" desc="Use the same form in corresponding calls to new/malloc and delete/free" id="MRM-06" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -438,7 +438,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OOP" desc="Public member functions shall not return non-const handles to private/protected class-data" id="OOP-36" sev="3">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OOP" desc="Member functions declared in derived classes should not hide non-equivalent functions declared in base classes" id="OOP-53" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -492,7 +492,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT" desc="A project should not contain unused local variables" id="OPT-02" sev="4">
-               <Stats authTot="3;" total="3"/>
+               <Stats authTot="2;" total="2"/>
             </Rule>
             <Rule cat="OPT" desc="Trivial accessor and mutator functions should be inlined" id="OPT-23" sev="4">
                <Stats authTot="0;" total="0"/>
@@ -577,9 +577,9 @@
             <Category desc="Coding Conventions" name="CODSTA" total="570">
                <Category desc="Coding Conventions for C++" name="CODSTA-CPP" total="136">
                   <Category desc="UNKNOWN" name="CODSTA-CPP-06" total="1">
-                     <Stats authTot="7;" total="7"/>
+                     <Stats authTot="6;" total="6"/>
                   </Category>
-                  <Stats authTot="48;" total="48"/>
+                  <Stats authTot="47;" total="47"/>
                </Category>
                <Category desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" total="82">
                   <Stats authTot="2;" total="2"/>
@@ -599,7 +599,7 @@
                <Stats authTot="2;" total="2"/>
             </Category>
             <Category desc="MISRA C++ 2008" name="MISRA2008" total="346">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Category>
             <Category desc="Memory and Resource Management" name="MRM" total="67">
                <Stats authTot="0;" total="0"/>
@@ -611,13 +611,13 @@
                <Category desc="UNKNOWN" name="OOP-05" total="1">
                   <Stats authTot="0;" total="0"/>
                </Category>
-               <Stats authTot="5;" total="5"/>
+               <Stats authTot="4;" total="4"/>
             </Category>
             <Category desc="Optimization" name="OPT" total="54">
                <Category desc="UNKNOWN" name="OPT-13" total="1">
                   <Stats authTot="9;" total="9"/>
                </Category>
-               <Stats authTot="43;" total="43"/>
+               <Stats authTot="42;" total="42"/>
             </Category>
             <Category desc="Possible Bugs" name="PB" total="90">
                <Stats authTot="0;" total="0"/>
@@ -642,17 +642,14 @@
             </Category>
          </CategoriesList>
          <SeverityList>
-            <Severity id="2">
-               <Stats authTot="1;" total="1"/>
-            </Severity>
             <Severity id="3">
-               <Stats authTot="60;" total="60"/>
+               <Stats authTot="58;" total="58"/>
             </Severity>
             <Severity id="4">
-               <Stats authTot="11;" total="11"/>
+               <Stats authTot="10;" total="10"/>
             </Severity>
             <Severity id="5">
-               <Stats authTot="51;" total="51"/>
+               <Stats authTot="50;" total="50"/>
             </Severity>
          </SeverityList>
       </Rules>

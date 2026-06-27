@@ -42,27 +42,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
 <c>CODSTA-CPP-06
 <b>Member function 'getTransform' returns handles to member data: 'transform'
-<l>54
-<k>42
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
-<c>OOP-36
-<b>Public member function 'getTransform' returns non-const handles to member data: 'transform'
-<l>54
-<k>42
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
-<c>CODSTA-CPP-06
-<b>Member function 'getTransform' returns handles to member data: 'transform'
-<l>55
+<l>53
 <k>54
 <s>false
 <N>
