@@ -2,7 +2,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
 <c>CODSTA-MCPP-06_a
 <b>Declare the private copy constructor 'FrameInfo' with the '= delete' specifier
-<l>33
+<l>34
 <k>5
 <s>false
 <N>
@@ -12,7 +12,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
 <c>CODSTA-MCPP-06_a
 <b>Declare the private assignment operator with the '= delete' specifier
-<l>34
+<l>35
 <k>24
 <s>false
 <N>
@@ -123,27 +123,7 @@
 <c>CODSTA-CPP-06
 <b>Member function 'getDevice' returns handles to member data: 'm_device'
 <l>83
-<k>39
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>CODSTA-CPP-77
-<b>Const member function 'getDevice' returns non-const handles to member data: 'm_device'
-<l>83
-<k>39
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OOP-36
-<b>Public member function 'getDevice' returns non-const handles to member data: 'm_device'
-<l>83
-<k>39
+<k>45
 <s>false
 <N>
 <f>
@@ -474,66 +454,6 @@
 <b>Member function 'getView' returns handles to member data: 'viewMatrix'
 <l>25
 <k>40
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-45
-<b>The parameter 'frameIndex' hides a member variable declared in class 'FrameInfo'
-<l>18
-<k>19
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-45
-<b>The parameter 'frameTime' hides a member variable declared in class 'FrameInfo'
-<l>19
-<k>23
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-45
-<b>The parameter 'commandBuffer' hides a member variable declared in class 'FrameInfo'
-<l>20
-<k>33
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-45
-<b>The parameter 'camera' hides a member variable declared in class 'FrameInfo'
-<l>21
-<k>25
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-45
-<b>The parameter 'globalDescriptorSet' hides a member variable declared in class 'FrameInfo'
-<l>22
-<k>33
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-45
-<b>The parameter 'gameObjects' hides a member variable declared in class 'FrameInfo'
-<l>23
-<k>34
 <s>false
 <N>
 <f>

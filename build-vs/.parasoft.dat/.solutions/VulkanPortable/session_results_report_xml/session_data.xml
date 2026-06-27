@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <ResultsSession>
-   <SessionData configName="700120 rule set 2024" configPseudoUrl="c++test.user://700120 rule set 2024" enabledAnalysis="Static" enabledHandlers="com.parasoft.xtest.checkers.api.scope.factory;com.parasoft.xtest.checkers.api.standards.factory" hasViols="true" header="??:VulkanApp:??true??false??" runId="" startTime="1782374316784" tool="c++test">
+   <SessionData configName="700120 rule set 2024" configPseudoUrl="c++test.user://700120 rule set 2024" enabledAnalysis="Static" enabledHandlers="com.parasoft.xtest.checkers.api.scope.factory;com.parasoft.xtest.checkers.api.standards.factory" hasViols="true" header="??:VulkanApp:??true??false??" runId="" startTime="1782582029764" tool="c++test">
       <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
       <Authors>
          <Author id="dev1" name="965098"/>
@@ -41,19 +41,19 @@
    </Locations>
    <CodingStandards>
       <TestedFilesDetails>
-         <Total name="Suppressed / Total" supp="0" total="136">
-            <Project name="VulkanApp" supp="0" total="136">
-               <Res name="Source Files" supp="0" total="76">
+         <Total name="Suppressed / Total" supp="0" total="123">
+            <Project name="VulkanApp" supp="0" total="123">
+               <Res name="Source Files" supp="0" total="72">
                   <Res name="GameObject.cpp" supp="0" total="0"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/ObjLoader.cpp" locType="sr" name="ObjLoader.cpp" supp="0" total="1"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/RenderSystem.cpp" locType="sr" name="RenderSystem.cpp" supp="0" total="1"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/main.cpp" locType="sr" name="main.cpp" supp="0" total="1"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanApp.cpp" locType="sr" name="VulkanApp.cpp" supp="0" total="3"/>
-                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanPipeline.cpp" locType="sr" name="VulkanPipeline.cpp" supp="0" total="4"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanPipeline.cpp" locType="sr" name="VulkanPipeline.cpp" supp="0" total="3"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/PointLightSystem.cpp" locType="sr" name="PointLightSystem.cpp" supp="0" total="1"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/MovementController.cpp" locType="sr" name="MovementController.cpp" supp="0" total="2"/>
-                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanModel.cpp" locType="sr" name="VulkanModel.cpp" supp="0" total="5"/>
-                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanDevice.cpp" locType="sr" name="VulkanDevice.cpp" supp="0" total="14"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanModel.cpp" locType="sr" name="VulkanModel.cpp" supp="0" total="3"/>
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanDevice.cpp" locType="sr" name="VulkanDevice.cpp" supp="0" total="13"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanSwapchain.cpp" locType="sr" name="VulkanSwapchain.cpp" supp="0" total="5"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanRenderer.cpp" locType="sr" name="VulkanRenderer.cpp" supp="0" total="11"/>
                   <Res name="Camera.cpp" supp="0" total="0"/>
@@ -61,11 +61,11 @@
                   <Res loc="VulkanPortable/VulkanApp/Source Files/Descriptors.cpp" locType="sr" name="Descriptors.cpp" supp="0" total="16"/>
                   <Res loc="VulkanPortable/VulkanApp/Source Files/VulkanWindow.cpp" locType="sr" name="VulkanWindow.cpp" supp="0" total="1"/>
                </Res>
-               <Res name="Header Files" supp="0" total="60">
+               <Res name="Header Files" supp="0" total="51">
                   <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanModel.hpp" locType="sr" name="VulkanModel.hpp" supp="0" total="5"/>
                   <Res loc="VulkanPortable/VulkanApp/Header Files/Buffer.hpp" locType="sr" name="Buffer.hpp" supp="0" total="3"/>
                   <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanDevice.hpp" locType="sr" name="VulkanDevice.hpp" supp="0" total="7"/>
-                  <Res loc="VulkanPortable/VulkanApp/Header Files/Descriptors.hpp" locType="sr" name="Descriptors.hpp" supp="0" total="11"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/Descriptors.hpp" locType="sr" name="Descriptors.hpp" supp="0" total="8"/>
                   <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanPipeline.hpp" locType="sr" name="VulkanPipeline.hpp" supp="0" total="1"/>
                   <Res name="PointLightSystem.hpp" supp="0" total="0"/>
                   <Res loc="VulkanPortable/VulkanApp/Header Files/VulkanRenderer.hpp" locType="sr" name="VulkanRenderer.hpp" supp="0" total="4"/>
@@ -77,7 +77,7 @@
                   <Res loc="VulkanPortable/VulkanApp/Header Files/ObjLoader.hpp" locType="sr" name="ObjLoader.hpp" supp="0" total="1"/>
                   <Res loc="VulkanPortable/VulkanApp/Header Files/Camera.hpp" locType="sr" name="Camera.hpp" supp="0" total="2"/>
                   <Res loc="VulkanPortable/VulkanApp/Header Files/GameObject.hpp" locType="sr" name="GameObject.hpp" supp="0" total="8"/>
-                  <Res loc="VulkanPortable/VulkanApp/Header Files/FrameInfo.hpp" locType="sr" name="FrameInfo.hpp" supp="0" total="9"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/FrameInfo.hpp" locType="sr" name="FrameInfo.hpp" supp="0" total="3"/>
                </Res>
             </Project>
          </Total>

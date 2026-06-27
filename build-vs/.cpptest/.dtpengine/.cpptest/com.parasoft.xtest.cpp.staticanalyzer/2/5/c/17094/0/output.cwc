@@ -39,26 +39,6 @@
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.cpp
-<c>CODSTA-45
-<b>The parameter 'targetDevice' hides a member variable declared in class 'VulkanModel'
-<l>13
-<k>40
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.cpp
-<c>CODSTA-45
-<b>The parameter 'targetDevice' hides a member variable declared in class 'VulkanModel'
-<l>20
-<k>19
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.hpp
 <c>OPT-13
 <b>Members 'indexBuffer' of class 'VulkanModel' are declared in suboptimal order for memory layout

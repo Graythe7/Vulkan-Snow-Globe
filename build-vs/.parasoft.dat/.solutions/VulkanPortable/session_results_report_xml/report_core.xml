@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ResultsSession buildId="Default Project-2026-06-25" date="06/25/26 08:58:36" endTime="1970-01-01T01:00:00+01:00" machine="RB-335-09" project="Default Project" tag="700120 rule set 2024" time="2026-06-25T08:58:36+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
+<ResultsSession buildId="Default Project-2026-06-27" date="06/27/26 18:40:29" endTime="1970-01-01T01:00:00+01:00" machine="BJL-2FE-CS-08" project="Default Project" tag="700120 rule set 2024" time="2026-06-27T18:40:29+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
    <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
-   <TestConfig machine="RB-335-09" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
+   <TestConfig machine="BJL-2FE-CS-08" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
    <Authors>
       <Author id="dev1" name="965098"/>
    </Authors>
@@ -20,12 +20,12 @@
    <mergePnt id="executedTestsDetails"/>
    <Scope>
       <ProjectInformations>
-         <ScopeProjectInfo fltFiles="32" fltLns="3676" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3676"/>
+         <ScopeProjectInfo fltFiles="32" fltLns="3677" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3677"/>
       </ProjectInformations>
    </Scope>
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:11">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:19">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3676" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="136" totFiles="32" totLns="3676"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3677" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="123" totFiles="32" totLns="3677"/>
       </Projects>
       <Rules>
          <RulesList>
@@ -45,7 +45,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA" desc="Parameters should not use the same names as member variables" id="CODSTA-45" sev="1">
-               <Stats authTot="10;" total="10"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA" desc="Do not declare the size of an array when the array is passed into a function as a parameter" id="CODSTA-15" sev="2">
                <Stats authTot="0;" total="0"/>
@@ -156,7 +156,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Const member functions shall not return non-const pointers or references to class-data" id="CODSTA-CPP-77" sev="3">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Avoid overloading comma operator &quot;,&quot;" id="CODSTA-CPP-80" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -264,7 +264,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="MISRA2008" desc="Public member functions shall not return non-const handles to class-data" id="MISRA2008-9_3_2_b" sev="2">
-               <Stats authTot="2;" total="2"/>
+               <Stats authTot="1;" total="1"/>
             </Rule>
             <Rule cat="MRM" desc="Use the same form in corresponding calls to new/malloc and delete/free" id="MRM-06" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -438,7 +438,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OOP" desc="Public member functions shall not return non-const handles to private/protected class-data" id="OOP-36" sev="3">
-               <Stats authTot="2;" total="2"/>
+               <Stats authTot="1;" total="1"/>
             </Rule>
             <Rule cat="OOP" desc="Member functions declared in derived classes should not hide non-equivalent functions declared in base classes" id="OOP-53" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -579,12 +579,12 @@
                   <Category desc="UNKNOWN" name="CODSTA-CPP-06" total="1">
                      <Stats authTot="7;" total="7"/>
                   </Category>
-                  <Stats authTot="49;" total="49"/>
+                  <Stats authTot="48;" total="48"/>
                </Category>
                <Category desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" total="82">
                   <Stats authTot="2;" total="2"/>
                </Category>
-               <Stats authTot="10;" total="10"/>
+               <Stats authTot="0;" total="0"/>
             </Category>
             <Category desc="Exceptions" name="EXCEPT" total="27">
                <Stats authTot="0;" total="0"/>
@@ -599,7 +599,7 @@
                <Stats authTot="2;" total="2"/>
             </Category>
             <Category desc="MISRA C++ 2008" name="MISRA2008" total="346">
-               <Stats authTot="2;" total="2"/>
+               <Stats authTot="1;" total="1"/>
             </Category>
             <Category desc="Memory and Resource Management" name="MRM" total="67">
                <Stats authTot="0;" total="0"/>
@@ -611,7 +611,7 @@
                <Category desc="UNKNOWN" name="OOP-05" total="1">
                   <Stats authTot="0;" total="0"/>
                </Category>
-               <Stats authTot="6;" total="6"/>
+               <Stats authTot="5;" total="5"/>
             </Category>
             <Category desc="Optimization" name="OPT" total="54">
                <Category desc="UNKNOWN" name="OPT-13" total="1">
@@ -642,14 +642,11 @@
             </Category>
          </CategoriesList>
          <SeverityList>
-            <Severity id="1">
-               <Stats authTot="10;" total="10"/>
-            </Severity>
             <Severity id="2">
-               <Stats authTot="2;" total="2"/>
+               <Stats authTot="1;" total="1"/>
             </Severity>
             <Severity id="3">
-               <Stats authTot="62;" total="62"/>
+               <Stats authTot="60;" total="60"/>
             </Severity>
             <Severity id="4">
                <Stats authTot="11;" total="11"/>

@@ -30,16 +30,6 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanPipeline.cpp
-<c>CODSTA-45
-<b>The parameter 'targetDevice' hides a member variable declared in class 'VulkanPipeline'
-<l>11
-<k>19
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanPipeline.cpp
 <c>OPT-24
 <b>Function 'bind' is not inlined
 <l>148

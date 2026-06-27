@@ -149,16 +149,6 @@
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.cpp
-<c>CODSTA-45
-<b>The parameter 'properties' hides a member variable declared in class 'VulkanDevice'
-<l>407
-<k>86
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
 <c>OPT-13
 <b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
