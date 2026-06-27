@@ -50,9 +50,8 @@ public:
     void setColor(const glm::vec3& newColor) { color = newColor; }
 
     // Transform Accessors
-    // Returns a reference so you can still modify properties directly via chain (e.g., obj.getTransform().translation.x = 5.0f;)
-    TransformComponent& getTransform() { return transform; }
     const TransformComponent& getTransform() const { return transform; }
+    void setTransform(const TransformComponent& newTransform) { transform = newTransform; }
 private:
 
     explicit GameObject(id_t objId) : id{objId} {}

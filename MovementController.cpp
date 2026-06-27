@@ -11,14 +11,15 @@ void MovementController::moveInPlaneXZ(
     if (glfwGetKey(window, keys.lookUp) == GLFW_PRESS) rotate.x += 1.f;
     if (glfwGetKey(window, keys.lookDown) == GLFW_PRESS) rotate.x -= 1.f;
 
-    auto& transform = gameObject.getTransform();
+    auto transform = gameObject.getTransform();
 
     if (glm::dot(rotate, rotate) > std::numeric_limits<float>::epsilon()) {
-        gameObject.getTransform().rotation += lookSpeed * dt * glm::normalize(rotate);
+        transform.rotation += lookSpeed * dt * glm::normalize(rotate);
     }
+
     // limit pitch values between about +/- 85ish degrees
-    gameObject.getTransform().rotation.x = glm::clamp(gameObject.getTransform().rotation.x, -1.5f, 1.5f);
-    gameObject.getTransform().rotation.y = glm::mod(gameObject.getTransform().rotation.y, glm::two_pi<float>());
+    transform.rotation.x = glm::clamp(transform.rotation.x, -1.5f, 1.5f);
+    transform.rotation.y = glm::mod(transform.rotation.y, glm::two_pi<float>());
 
     const float yaw = gameObject.getTransform().rotation.y;
     const glm::vec3 forwardDir{sin(yaw), 0.f, cos(yaw)};
@@ -34,7 +35,10 @@ void MovementController::moveInPlaneXZ(
     if (glfwGetKey(window, keys.moveDown) == GLFW_PRESS) moveDir -= upDir;
 
     if (glm::dot(moveDir, moveDir) > std::numeric_limits<float>::epsilon()) {
-        gameObject.getTransform().translation += moveSpeed * dt * glm::normalize(moveDir);
+        transform.translation += moveSpeed * dt * glm::normalize(moveDir);
     }
+
+    //Safely pass the updated transform back to the GameObject
+    gameObject.setTransform(transform);
 }
 }   // namespace rtg

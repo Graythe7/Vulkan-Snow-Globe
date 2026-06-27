@@ -74,7 +74,10 @@ void VulkanApp::run() {
     Camera camera{};
 
     auto viewerObject = GameObject::createGameObject();
-    viewerObject.getTransform().translation.z = -2.5f;
+    auto viewerTransform = viewerObject.getTransform();
+    viewerTransform.translation.z = -2.5f;
+    viewerObject.setTransform(viewerTransform);
+    
     MovementController cameraController{};
 
     auto currentTime = std::chrono::high_resolution_clock::now();
@@ -127,22 +130,28 @@ void VulkanApp::loadGameObjects() {
     VulkanModel::createModelFromFile(device, "models/tree.obj");
   auto tree = GameObject::createGameObject();
   tree.setModel(vulkanModel);
-  tree.getTransform().translation = {.2f, .0f, .0f};
-  tree.getTransform().scale = {.05f, .05f, .05f};
+  auto treeTransform = tree.getTransform();
+  treeTransform.translation = { .2f, .0f, .0f };
+  treeTransform.scale = { .05f, .05f, .05f };
+  tree.setTransform(treeTransform);
   gameObjects.emplace(tree.getId(), std::move(tree));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
   auto coloredCube = GameObject::createGameObject();
   coloredCube.setModel(vulkanModel);
-  coloredCube.getTransform().translation = {1.5f, 0.7f, .0f};
-  coloredCube.getTransform().scale = {.1f, .1f, .1f};
+  auto cubeTransform = coloredCube.getTransform();
+  cubeTransform.translation = { 1.5f, 0.7f, .0f };
+  cubeTransform.scale = { .1f, .1f, .1f };
+  coloredCube.setTransform(cubeTransform);
   gameObjects.emplace(coloredCube.getId(), std::move(coloredCube));
 
   vulkanModel = VulkanModel::createModelFromFile(device, "models/ground.obj");
   auto ground = GameObject::createGameObject();
   ground.setModel(vulkanModel);
-  ground.getTransform().translation = {.0f, .0f, .0f};
-  ground.getTransform().scale = {.025f, .025f, .025f};
+  auto groundTransform = ground.getTransform();
+  groundTransform.translation = { .0f, .0f, .0f };
+  groundTransform.scale = { .025f, .025f, .025f };
+  ground.setTransform(groundTransform);
   gameObjects.emplace(ground.getId(), std::move(ground));
 }
 } // namespace rtg
