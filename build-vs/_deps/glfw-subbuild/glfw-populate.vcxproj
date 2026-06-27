@@ -67,13 +67,17 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\CMakeFiles\475a34292e31d1ebe36378ebc52ed9e0\glfw-populate-download.rule">
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Performing download step (git clone) for 'glfw-populate'</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Performing download step (download, verify and extract) for 'glfw-populate'</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
 cd C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps
 if %errorlevel% neq 0 goto :cmEnd
 C:
 if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/glfw-populate-prefix/tmp/glfw-populate-gitclone.cmake
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/download-glfw-populate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/verify-glfw-populate.cmake
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/extract-glfw-populate.cmake
 if %errorlevel% neq 0 goto :cmEnd
 "C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/Debug/glfw-populate-download
 if %errorlevel% neq 0 goto :cmEnd
@@ -83,20 +87,18 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\glfw-populate-gitinfo.txt;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-mkdir;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\download-glfw-populate.cmake;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\glfw-populate-urlinfo.txt;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-mkdir;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-download</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\CMakeFiles\475a34292e31d1ebe36378ebc52ed9e0\glfw-populate-update.rule">
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Performing update step for 'glfw-populate'</Message>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">No update step for 'glfw-populate'</Message>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
-cd C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src
+"C:\Program Files\CMake\bin\cmake.exe" -E echo_append
 if %errorlevel% neq 0 goto :cmEnd
-C:
-if %errorlevel% neq 0 goto :cmEnd
-"C:\Program Files\CMake\bin\cmake.exe" -Dcan_fetch=YES -DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE -P C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/glfw-populate-prefix/tmp/glfw-populate-gitupdate.cmake
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-subbuild/glfw-populate-prefix/src/glfw-populate-stamp/Debug/glfw-populate-update
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
@@ -104,10 +106,9 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\tmp\glfw-populate-gitupdate.cmake;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\glfw-populate-update-info.txt;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-download;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\glfw-populate-update-info.txt;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-download;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-update</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <VerifyInputsAndOutputsExist Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</VerifyInputsAndOutputsExist>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
@@ -127,7 +128,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\glfw-populate-patch-info.txt;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-update;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-patch</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <VerifyInputsAndOutputsExist Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</VerifyInputsAndOutputsExist>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
@@ -246,7 +246,6 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-install;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-mkdir;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-download;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-update;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-patch;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-configure;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-build;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\src\glfw-populate-stamp\Debug\glfw-populate-test;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\CMakeFiles\Debug\glfw-populate-complete</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
-      <VerifyInputsAndOutputsExist Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</VerifyInputsAndOutputsExist>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
@@ -279,7 +278,7 @@ endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd</Command>
-      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeDetermineSystem.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeSystem.cmake.in;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\PatchInfo.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\RepositoryInfo.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\UpdateInfo.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\cfgcmd.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\gitclone.cmake.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\gitupdate.cmake.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\mkdirs.cmake.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\shared_internal_commands.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\CMakeFiles\4.1.1\CMakeSystem.cmake;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\tmp\glfw-populate-mkdirs.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\PatchInfo.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\RepositoryInfo.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\UpdateInfo.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\cfgcmd.txt.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\download.cmake.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\extractfile.cmake.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\mkdirs.cmake.in;C:\Program Files\CMake\share\cmake-4.1\Modules\ExternalProject\shared_internal_commands.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.1\Modules\Platform\WindowsPaths.cmake;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\CMakeFiles\4.1.1\CMakeSystem.cmake;C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\glfw-populate-prefix\tmp\glfw-populate-mkdirs.cmake;%(AdditionalInputs)</AdditionalInputs>
       <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-subbuild\CMakeFiles\generate.stamp</Outputs>
       <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
     </CustomBuild>
