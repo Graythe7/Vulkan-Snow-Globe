@@ -8,48 +8,41 @@
 #include <vector>
 #include <memory>
 
-namespace rtg{
-class VulkanRenderer final{
-public:
-    VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam);
-    ~VulkanRenderer();
+namespace rtg {
+    class VulkanRenderer final {
+    public:
+        VulkanRenderer(VulkanWindow& windowParam, VulkanDevice& deviceParam);
+        ~VulkanRenderer();
 
-    VulkanRenderer(const VulkanRenderer&) = delete;
-    VulkanRenderer& operator=(const VulkanRenderer&) = delete;
+        VulkanRenderer(const VulkanRenderer&) = delete;
+        VulkanRenderer& operator=(const VulkanRenderer&) = delete;
 
-    VkRenderPass getSwapChainRenderPass() const { return swapchain->getRenderPass(); }
-    float getAspectRatio() const { return swapchain->extentAspectRatio(); }
-    bool isFrameInProgress() const { return isFrameStarted; }
+        VkRenderPass getSwapChainRenderPass() const { return swapchain->getRenderPass(); }
+        float getAspectRatio() const { return swapchain->extentAspectRatio(); }
+        bool isFrameInProgress() const { return isFrameStarted; }
 
-    VkCommandBuffer getCurrentCommandBuffer() const {
-        assert(isFrameStarted && "Cannot get command buffer when frame not in progress");
-        return commandBuffers[currentFrameIndex];
-    }
+        VkCommandBuffer getCurrentCommandBuffer() const;
 
-    int getFrameIndex() const {
-        assert(isFrameStarted && "Cannot get frame index when frame not in progress");
-        return currentFrameIndex;
-    }
+        int getFrameIndex() const;
 
-    // draws the frame 
-    VkCommandBuffer beginFrame();
-    void endFrame();
-    void beginSwapChainRenderPass(VkCommandBuffer commandBuffer);
-    void endSwapChainRenderPass(VkCommandBuffer commandBuffer);
+        VkCommandBuffer beginFrame();
+        void endFrame();
+        void beginSwapChainRenderPass(VkCommandBuffer commandBuffer) const;
+        void endSwapChainRenderPass(VkCommandBuffer commandBuffer) const;
 
-private:
-    void createCommandBuffers();  
-    void freeCommandBuffers() noexcept;
-    void recreateSwapchain(); 
+    private:
+        void createCommandBuffers();
+        void freeCommandBuffers() noexcept;
+        void recreateSwapchain();
 
-    VulkanWindow& window;
-    VulkanDevice& device;
-    std::unique_ptr<VulkanSwapchain> swapchain;
-    std::vector<VkCommandBuffer> commandBuffers;
-    
-    uint32_t currentImageIndex = 0;
-    int currentFrameIndex = 0;
+        VulkanWindow& window;
+        VulkanDevice& device;
+        std::unique_ptr<VulkanSwapchain> swapchain;
+        std::vector<VkCommandBuffer> commandBuffers;
 
-    bool isFrameStarted = false;
-};
+        uint32_t currentImageIndex = 0;
+        int currentFrameIndex = 0;
+
+        bool isFrameStarted = false;
+    };
 }   // namespace rtg

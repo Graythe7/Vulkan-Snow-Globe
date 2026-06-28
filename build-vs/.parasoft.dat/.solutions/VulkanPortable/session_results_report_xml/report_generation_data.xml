@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <ResultsSessionDetails>
    <mergePnt id="locationsDetails">
-      <Locations>
-      <Loc fsPath="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanSwapchain.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanSwapchain.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
-      <Loc fsPath="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanSwapchain.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanSwapchain.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
-   </Locations>
+      <Locations/>
    </mergePnt>
 </ResultsSessionDetails>
