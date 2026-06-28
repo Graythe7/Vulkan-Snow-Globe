@@ -1,5 +1,5 @@
-<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-06-28" climode="true" endTime="2026-06-28T16:39:15+01:00" execEnv="win32_x86_64" hasViols="true" id="1780994893712" lang="en_GB" machine="FENNER-177-31" prjModule="VulkanApp" project="" tag="700120 rule set 2024" time="2026-06-28T16:39:12+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="965098">
-   <TestParameters cmdLn="cpptestcli -settings C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_163907\engine.properties -config user://700120 rule set 2024 -input C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_163907\bdf.lst"/>
+<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-06-28" climode="true" endTime="2026-06-28T16:52:30+01:00" execEnv="win32_x86_64" hasViols="true" id="1780995688617" lang="en_GB" machine="FENNER-177-31" prjModule="VulkanApp" project="" tag="700120 rule set 2024" time="2026-06-28T16:52:26+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="965098">
+   <TestParameters cmdLn="cpptestcli -settings C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_165221\engine.properties -config user://700120 rule set 2024 -input C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_165221\bdf.lst"/>
    <TestConfig machine="FENNER-177-31" name="700120 rule set 2024" pseudoUrl="user://700120 rule set 2025" user="965098"/>
    <Authors>
       <Author id="dev1" name="965098"/>
@@ -25,22 +25,21 @@
       <StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="ICodingStandardsViolation" ver="2" ver10x="1"/>
       <StorageInfo ownerId="" resultId="IUnitTestViolation" ver="1" ver10x="1"/>
    </VersionInfos>
-   <Goals tsks="4">
+   <Goals tsks="1">
       
    </Goals>
    <Scope>
       <Repositories/>
       <Locations>
-         <Loc auth="965098" hash="-1145350077" locRef="1" projId="VulkanApp" projPath="/VulkanApp" project="VulkanApp" resProjPath="Source Files/VulkanRenderer.cpp" totLns="156" uri="file:/C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/VulkanRenderer.cpp"/>
-         <Loc auth="965098" hash="-701355192" locRef="2" projId="VulkanApp" projPath="/VulkanApp" project="VulkanApp" resProjPath="Header Files/VulkanRenderer.hpp" totLns="55" uri="file:/C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/VulkanRenderer.hpp"/>
+         <Loc auth="965098" hash="-215301827" locRef="1" projId="VulkanApp" projPath="/VulkanApp" project="VulkanApp" resProjPath="Source Files/main.cpp" totLns="23" uri="file:/C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/main.cpp"/>
       </Locations>
    </Scope>
    
   <SetupProblems/>
 
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:02">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:03">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="2" checkedLns="211" id="VulkanApp" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="4" totFiles="2" totLns="211"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="1" checkedLns="23" id="VulkanApp" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="1" totFiles="1" totLns="23"/>
       </Projects>
       
       
@@ -48,7 +47,7 @@
          <CategoriesList>
             <Category authTot="0;" authUrg="0;" desc="Code Duplication Detection" name="CDD" rules="4" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Coding Conventions" name="CODSTA" rules="570" total="0">
-               <Category authTot="4;" authUrg="4;" desc="Coding Conventions for C++" name="CODSTA-CPP" rules="136" total="4">
+               <Category authTot="0;" authUrg="0;" desc="Coding Conventions for C++" name="CODSTA-CPP" rules="136" total="0">
                   <Category authTot="0;" authUrg="0;" desc="UNKNOWN" name="CODSTA-CPP-06" rules="1" total="0"/>
                </Category>
                <Category authTot="0;" authUrg="0;" desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" rules="82" total="0"/>
@@ -63,7 +62,7 @@
             <Category authTot="0;" authUrg="0;" desc="Object Oriented" name="OOP" rules="63" total="0">
                <Category authTot="0;" authUrg="0;" desc="UNKNOWN" name="OOP-05" rules="1" total="0"/>
             </Category>
-            <Category authTot="0;" authUrg="0;" desc="Optimization" name="OPT" rules="54" total="0">
+            <Category authTot="1;" authUrg="1;" desc="Optimization" name="OPT" rules="54" total="1">
                <Category authTot="0;" authUrg="0;" desc="UNKNOWN" name="OPT-13" rules="1" total="0"/>
             </Category>
             <Category authTot="0;" authUrg="0;" desc="Possible Bugs" name="PB" rules="90" total="0"/>
@@ -103,7 +102,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Do not compare objects of a class that may contain padding bits with C standard library functions" id="CODSTA-CPP-100" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="A relational operator shall return a boolean value" id="CODSTA-CPP-101" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Define special members as =default when the behavior is equivalent to the compiler's behavior" id="CODSTA-CPP-105" sev="3" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="4;" authUrg="4;" cat="CODSTA-CPP" desc="C-style casts should not be used" id="CODSTA-CPP-11" sev="3" total="4"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="C-style casts should not be used" id="CODSTA-CPP-11" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="If you'd like to support mixed-mode operations make operators a non-member functions" id="CODSTA-CPP-20" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Avoid making any assignment operator virtual. Do not return const T&amp; from assignment operator" id="CODSTA-CPP-24" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="CODSTA-CPP" desc="Prefer non-member operators than member ones to support mixed-mode arithmetic" id="CODSTA-CPP-30" sev="3" total="0"/>
@@ -221,7 +220,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OOP-05" desc="Do not use multiple inheritance" id="OOP-05-DOWNGRADED" origId="OOP-05" sev="5" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Eliminate unused parameters" id="OPT-03" sev="2" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Variables will not be introduced until they can be initialized with meaningful values" id="OPT-26" sev="2" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Declare variables as locally as possible" id="OPT-01" sev="3" total="0"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="1;" authUrg="1;" cat="OPT" desc="Declare variables as locally as possible" id="OPT-01" sev="3" total="1"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Prefer &quot;a @= b&quot; than &quot;a = a @ b&quot;, where &quot;@&quot; is +, -, *, /, %" id="OPT-07" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Prefer &quot;a @= b&quot; than &quot;a = a @ b&quot;, where &quot;@&quot; is &amp;, |, ^, &lt;&lt;, >>" id="OPT-08" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Pass objects by reference instead of by value" id="OPT-14" sev="3" total="0"/>
@@ -258,7 +257,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="TEMPL" desc="In template classes use 'typename' to identify nested dependent type names" id="TEMPL-05" sev="3" total="0"/>
          </RulesList>
          <SeverityList>
-            <Severity authTot="4;" authUrg="4;" id="3" total="4"/>
+            <Severity authTot="1;" authUrg="1;" id="3" total="1"/>
          </SeverityList>
       </Rules>
       
@@ -266,20 +265,14 @@
 
       
   <StdViols>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'void' type" ln="26" locFile="/VulkanApp/Header Files/VulkanRenderer.hpp" locStartln="26" sev="3" auth="965098" locRef="2" rule="CODSTA-CPP-11" lnHash="828794401" rule.header="C-style casts should not be used" tool="c++test" lineHash="828794401" unbViolId="7ef92a7c-b824-3675-a611-b4aa10c4e293" locStartPos="13" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="755f4344-92a1-3b6a-8868-461534665f31" locEndPos="14" locType="sr" urgent="true" hash="-701355192" locEndLn="26" goals="1,"/>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'unsigned int' type" ln="26" locFile="/VulkanApp/Header Files/VulkanRenderer.hpp" locStartln="26" sev="3" auth="965098" locRef="2" rule="CODSTA-CPP-11" lnHash="828794401" rule.header="C-style casts should not be used" tool="c++test" lineHash="828794401" unbViolId="307f7256-0eab-35d8-8e54-ec4c81888edf" locStartPos="111" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="f6e43a59-1409-3e42-b35a-1451d9750a8e" locEndPos="112" locType="sr" urgent="true" hash="-701355192" locEndLn="26" goals="1,"/>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'void' type" ln="31" locFile="/VulkanApp/Header Files/VulkanRenderer.hpp" locStartln="31" sev="3" auth="965098" locRef="2" rule="CODSTA-CPP-11" lnHash="1779147681" rule.header="C-style casts should not be used" tool="c++test" lineHash="1779147681" unbViolId="8f56aba3-4bf6-367c-9d71-494bea79338b" locStartPos="13" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="469570c6-832f-3775-a0d7-2fdfe0a02827" locEndPos="14" locType="sr" urgent="true" hash="-701355192" locEndLn="31" goals="1,"/>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'unsigned int' type" ln="31" locFile="/VulkanApp/Header Files/VulkanRenderer.hpp" locStartln="31" sev="3" auth="965098" locRef="2" rule="CODSTA-CPP-11" lnHash="1779147681" rule.header="C-style casts should not be used" tool="c++test" lineHash="1779147681" unbViolId="258b4185-851b-3ae9-a00a-224d41c3ac58" locStartPos="108" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="61c78e17-1283-38c0-956e-774aaa91fdc7" locEndPos="109" locType="sr" urgent="true" hash="-701355192" locEndLn="31" goals="1,"/>
+    <StdViol msg="Variable &quot;app&quot; should be declared as locally as possible" ln="11" locFile="/VulkanApp/Source Files/main.cpp" locStartln="11" sev="3" auth="965098" locRef="1" rule="OPT-01" lnHash="427175657" rule.header="Declare variables as locally as possible" tool="c++test" lineHash="427175657" unbViolId="ab1220b4-9d46-3bb4-99b6-c6b5231bd8db" locStartPos="19" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="4828fcd4-fefb-303d-9403-9da335bff93b" locEndPos="20" locType="sr" urgent="true" hash="-215301827" locEndLn="11" goals="1,"/>
   </StdViols>
 
       <TestedFilesDetails>
-         <Total name="Total (Suppressed)" supp="0" total="4">
-            <Project id="VulkanApp" name="VulkanApp" supp="0" total="4">
-               <Res name="Source Files" supp="0" total="0">
-                  <Res loc="/VulkanApp/Source Files/VulkanRenderer.cpp" locRef="1" locType="sr" name="VulkanRenderer.cpp" supp="0" total="0"/>
-               </Res>
-               <Res name="Header Files" supp="0" total="4">
-                  <Res loc="/VulkanApp/Header Files/VulkanRenderer.hpp" locRef="2" locType="sr" name="VulkanRenderer.hpp" supp="0" total="4"/>
+         <Total name="Total (Suppressed)" supp="0" total="1">
+            <Project id="VulkanApp" name="VulkanApp" supp="0" total="1">
+               <Res name="Source Files" supp="0" total="1">
+                  <Res loc="/VulkanApp/Source Files/main.cpp" locRef="1" locType="sr" name="main.cpp" supp="0" total="1"/>
                </Res>
             </Project>
          </Total>
