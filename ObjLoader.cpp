@@ -112,7 +112,7 @@ bool ObjLoader::loadModel(const std::string& filepath, ObjModelData& outData, st
                     else if (vnIndex < 0) uniqueVertex.normal = rawNormals[rawNormals.size() + vnIndex];
 
                     // Map lookup for vertex deduplication to populate index buffers cleanly
-                    static std::unordered_map<ObjModelData::Vertex, uint32_t> uniqueVertices{};
+                    std::unordered_map<rtg::ObjModelData::Vertex, uint32_t, rtg::VertexHasher> uniqueVertices;
                     
                     // Reset cache map per new model file load setup
                     if (outData.vertices.empty() && outData.indices.empty()) {
