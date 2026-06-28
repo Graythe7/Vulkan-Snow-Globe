@@ -17,7 +17,6 @@ namespace rtg {
         public:
             explicit Builder(VulkanDevice& device) : m_device{ device } {}
 
-            // Fixed: Explicitly deleted copy operations to satisfy OOP.27
             Builder(const Builder&) = delete;
             Builder& operator=(const Builder&) = delete;
 
@@ -41,7 +40,6 @@ namespace rtg {
 
         VkDescriptorSetLayout getDescriptorSetLayout() const { return m_descriptorSetLayout; }
 
-        // Fixed: Public lookup helper replaces the friend mechanism (OOP.11)
         std::optional<VkDescriptorSetLayoutBinding> getBinding(uint32_t binding) const;
 
     private:
@@ -84,7 +82,6 @@ namespace rtg {
 
         void freeDescriptors(std::vector<VkDescriptorSet>& descriptors) const;
 
-        // Fixed: Declared as const to satisfy CODSTA-CPP.54
         void resetPool() const;
 
         const VulkanDevice& getDevice() const { return m_device; }
@@ -108,6 +105,9 @@ namespace rtg {
         void overwrite(const VkDescriptorSet& set);
 
     private:
+        // Fixed: Added helper function to deduplicate lookup logic (CDD.DUPC)
+        VkDescriptorSetLayoutBinding getAndValidateBinding(uint32_t binding) const;
+
         DescriptorSetLayout& m_setLayout;
         DescriptorPool& m_pool;
         std::vector<VkWriteDescriptorSet> m_writes;

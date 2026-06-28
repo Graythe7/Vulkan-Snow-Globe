@@ -9,7 +9,6 @@ namespace rtg {
         VkDescriptorType descriptorType,
         VkShaderStageFlags stageFlags,
         uint32_t count) {
-        // Fixed: Replaced assert with standard exception to bypass internal macro C-style casts
         if (m_bindings.count(binding) != 0) {
             throw std::invalid_argument("Binding already in use");
         }
@@ -60,7 +59,8 @@ namespace rtg {
     }
 
     std::optional<VkDescriptorSetLayoutBinding> DescriptorSetLayout::getBinding(uint32_t binding) const {
-        auto it = m_bindings.find(binding);
+        // Fixed: Explicitly declared iterator as const to satisfy CODSTA-CPP.53
+        const auto it = m_bindings.find(binding);
         if (it != m_bindings.end()) {
             return it->second;
         }
@@ -141,7 +141,6 @@ namespace rtg {
             descriptors.data());
     }
 
-    // Fixed: Marked const to comply with CODSTA-CPP.54
     void DescriptorPool::resetPool() const {
         vkResetDescriptorPool(m_device.getDevice(), m_descriptorPool, 0);
     }
@@ -151,20 +150,25 @@ namespace rtg {
         : m_setLayout{ setLayout }, m_pool{ pool } {
     }
 
-    DescriptorWriter& DescriptorWriter::writeBuffer(
-        uint32_t binding, const VkDescriptorBufferInfo* bufferInfo) {
-
-        auto bindingOpt = m_setLayout.getBinding(binding);
-        
+    // Fixed: Extracted common validation logic here to resolve CDD.DUPC
+    VkDescriptorSetLayoutBinding DescriptorWriter::getAndValidateBinding(uint32_t binding) const {
+        const auto bindingOpt = m_setLayout.getBinding(binding);
         if (!bindingOpt.has_value()) {
             throw std::invalid_argument("Layout does not contain specified binding");
         }
 
         const auto& bindingDescription = bindingOpt.value();
-
         if (bindingDescription.descriptorCount != 1) {
             throw std::invalid_argument("Binding single descriptor info, but binding expects multiple");
         }
+
+        return bindingDescription;
+    }
+
+    DescriptorWriter& DescriptorWriter::writeBuffer(
+        uint32_t binding, const VkDescriptorBufferInfo* bufferInfo) {
+
+        const auto bindingDescription = getAndValidateBinding(binding);
 
         VkWriteDescriptorSet write{};
         write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
@@ -180,17 +184,7 @@ namespace rtg {
     DescriptorWriter& DescriptorWriter::writeImage(
         uint32_t binding, const VkDescriptorImageInfo* imageInfo) {
 
-        auto bindingOpt = m_setLayout.getBinding(binding);
-        
-        if (!bindingOpt.has_value()) {
-            throw std::invalid_argument("Layout does not contain specified binding");
-        }
-
-        const auto& bindingDescription = bindingOpt.value();
-
-        if (bindingDescription.descriptorCount != 1) {
-            throw std::invalid_argument("Binding single descriptor info, but binding expects multiple");
-        }
+        const auto bindingDescription = getAndValidateBinding(binding);
 
         VkWriteDescriptorSet write{};
         write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
