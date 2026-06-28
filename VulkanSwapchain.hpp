@@ -31,7 +31,7 @@ public:
     VkImageView getImageView(int index) const { return swapChainImageViews[index]; }
     size_t imageCount() const { return swapChainImages.size(); }
     VkFormat getSwapChainImageFormat() const { return swapChainImageFormat; }
-    VkExtent2D getSwapChainExtent() const { return swapChainExtent; }
+    const VkExtent2D& getSwapChainExtent() const { return swapChainExtent; }
     uint32_t width() const { return swapChainExtent.width; }
     uint32_t height() const { return swapChainExtent.height; }
 
@@ -39,10 +39,10 @@ public:
     return static_cast<float>(swapChainExtent.width) / static_cast<float>(swapChainExtent.height);
     }
 
-    VkFormat findDepthFormat();
+    VkFormat findDepthFormat() const;
 
     VkResult acquireNextImage(uint32_t *imageIndex);
-    VkResult submitCommandBuffers(const VkCommandBuffer *buffers, uint32_t *imageIndex);
+    VkResult submitCommandBuffers(const VkCommandBuffer* buffers, const uint32_t* imageIndex);
 
     bool compareSwapFormats(const VulkanSwapchain &_swapChain) const {
     return _swapChain.swapChainDepthFormat == swapChainDepthFormat &&
