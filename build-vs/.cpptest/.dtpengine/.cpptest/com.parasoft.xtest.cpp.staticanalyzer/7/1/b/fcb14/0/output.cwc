@@ -42,7 +42,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
-<l>29
+<l>28
 <k>50
 <s>false
 <N>
@@ -52,7 +52,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'getBinding' is passed by value
-<l>45
+<l>43
 <k>53
 <s>false
 <N>
@@ -62,7 +62,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
-<l>65
+<l>63
 <k>45
 <s>false
 <N>
@@ -72,8 +72,18 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>CODSTA-CPP-06
 <b>Member function 'getDevice' returns handles to member data: 'm_device'
-<l>90
+<l>87
 <k>49
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'getAndValidateBinding' is passed by value
+<l>109
+<k>38
 <s>false
 <N>
 <f>
