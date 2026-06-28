@@ -1,0 +1,11 @@
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary=jihp5ueRVlpXjHH3jkcBj6N7cPCtorSWbJ8afdN
+StorageVersion: v1
+
+--jihp5ueRVlpXjHH3jkcBj6N7cPCtorSWbJ8afdN
+
+<?xml version='1.0' encoding='UTF-8'?><ResultsList path="VulkanPortable/VulkanApp/Source Files/main.cpp"><VersionInfos><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="IExecutionViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.execution" resultId="InsureViolation" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.scope" resultId="IScopeProjectInfo" ver="3"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IMetricsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IDupCodeViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="IFlowAnalysisViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="ICodingStandardsViolation" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationInfo" ver="2"/><StorageInfo ownerId="com.parasoft.xtest.checkers.api.generation" resultId="IGenerationProjectInfo" ver="2"/></VersionInfos></ResultsList>
+--jihp5ueRVlpXjHH3jkcBj6N7cPCtorSWbJ8afdN
+
+<?xml version='1.0' encoding='UTF-8'?><ResultInfo resultId="ICodingStandardsViolation" ownerId="com.parasoft.xtest.checkers.api.standards" violKeys="null"><StdViol msg="Variable &quot;app&quot; should be declared as locally as possible" ln="179" sev="3" auth="965098" rule="OPT-01" tool="c++test" cat="OPT" lang="cpp" locType="sr" config="1" hash="493307007" locStartln="179" locStartPos="19" locEndLn="179" locEndPos="20" locFile="VulkanPortable/VulkanApp/Source Files/main.cpp"/></ResultInfo>
+--jihp5ueRVlpXjHH3jkcBj6N7cPCtorSWbJ8afdN

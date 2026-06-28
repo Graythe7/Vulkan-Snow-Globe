@@ -62,19 +62,19 @@ public:
         VkMemoryPropertyFlags properties,
         VkBuffer& buffer,
         VkDeviceMemory& bufferMemory
-    );
+    ) const;
 
     VkCommandBuffer beginSingleTimeCommands() const;
     void endSingleTimeCommands(VkCommandBuffer commandBuffer) const;
-    void copyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size);
+    void copyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size) const;
     void copyBufferToImage(
-      VkBuffer buffer, VkImage image, uint32_t width, uint32_t height, uint32_t layerCount);
+      VkBuffer buffer, VkImage image, uint32_t width, uint32_t height, uint32_t layerCount) const;
     
     void createImageWithInfo(
       const VkImageCreateInfo &imageInfo,
       VkMemoryPropertyFlags properties,
       VkImage &image,
-      VkDeviceMemory &imageMemory);
+      VkDeviceMemory &imageMemory) const;
 
 private:
 #ifdef NDEBUG
@@ -112,7 +112,7 @@ private:
     bool checkValidationLayerSupport() const;
     QueueFamilyIndices findQueueFamilies(VkPhysicalDevice targetDevice) const;
     void populateDebugMessengerCreateInfo(VkDebugUtilsMessengerCreateInfoEXT& createInfo) const;
-    void hasGflwRequiredInstanceExtensions();
+    void hasGflwRequiredInstanceExtensions() const;
     bool checkDeviceExtensionSupport(VkPhysicalDevice targetDevice) const;
     SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice targetDevice) const;
 };

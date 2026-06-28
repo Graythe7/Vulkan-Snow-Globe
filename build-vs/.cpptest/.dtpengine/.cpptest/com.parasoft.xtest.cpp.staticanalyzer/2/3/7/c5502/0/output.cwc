@@ -10,49 +10,9 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OOP-11
-<b>Friend mechanism used for 'DescriptorWriter'
-<l>44
-<k>18
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OOP-11
-<b>Friend mechanism used for 'DescriptorWriter'
-<l>89
-<k>18
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>CODSTA-CPP-81
-<b>DescriptorSetLayout: the percentage of getters and setters (100.00) is equal or higher than the threshold (100.00)
-<l>13
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-13
 <b>Members 'm_bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
-<l>13
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OOP-27
-<b>Class 'Builder' does not have explicitly defined assignment operator
-<l>15
+<l>14
 <k>11
 <s>false
 <N>
@@ -62,8 +22,18 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
-<l>24
-<k>46
+<l>29
+<k>50
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'getBinding' is passed by value
+<l>45
+<k>53
 <s>false
 <N>
 <f>
@@ -72,8 +42,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
-<l>59
-<k>41
+<l>65
+<k>45
 <s>false
 <N>
 <f>
@@ -82,8 +52,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>CODSTA-CPP-06
 <b>Member function 'getDevice' returns handles to member data: 'm_device'
-<l>83
-<k>45
+<l>90
+<k>49
 <s>false
 <N>
 <f>
@@ -190,16 +160,6 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
-<c>OPT-14
-<b>Returned value from function 'getColor' is passed by value
-<l>49
-<k>15
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
 <c>OPT-13
 <b>Members 'color, model, transform' of class 'GameObject' are declared in suboptimal order for memory layout
 <l>26
@@ -224,6 +184,16 @@
 <b>Returned value from function 'getModel' is passed by value
 <l>45
 <k>34
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getColor' returns handles to member data: 'color'
+<l>49
+<k>41
 <s>false
 <N>
 <f>
@@ -284,16 +254,6 @@
 <b>Returned value from function 'createModelFromFile' is passed by value
 <l>46
 <k>41
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
-<c>CODSTA-MCPP-23
-<b>Class 'Buffer' should be final
-<l>9
-<k>11
 <s>false
 <N>
 <f>

@@ -1,34 +1,4 @@
 <->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-MCPP-06_a
-<b>Declare the private copy constructor 'FrameInfo' with the '= delete' specifier
-<l>34
-<k>5
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>CODSTA-MCPP-06_a
-<b>Declare the private assignment operator with the '= delete' specifier
-<l>35
-<k>24
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\PointLightSystem.cpp
-<c>CODSTA-CPP-54
-<b>Member function 'render' should be declared as const
-<l>65
-<k>24
-<s>false
-<N>
-<f>
-<L>0
-<->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.hpp
 <c>CODSTA-CPP-06
 <b>Member function 'getProjection' returns handles to member data: 'projectionMatrix'
@@ -150,20 +120,70 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
-<c>OPT-13
-<b>Members 'camera, commandBuffer, gameObjects, globalDescriptorSet' of structure 'FrameInfo' are declared in suboptimal order for memory layout
-<l>9
-<k>12
+<c>CODSTA-45
+<b>The parameter 'frameIndex' hides a member variable declared in class 'FrameInfo'
+<l>18
+<k>23
 <s>false
 <N>
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
-<c>OPT-14
-<b>Returned value from function 'getColor' is passed by value
-<l>49
-<k>15
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
+<c>CODSTA-45
+<b>The parameter 'frameTime' hides a member variable declared in class 'FrameInfo'
+<l>19
+<k>19
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
+<c>CODSTA-45
+<b>The parameter 'commandBuffer' hides a member variable declared in class 'FrameInfo'
+<l>20
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
+<c>CODSTA-45
+<b>The parameter 'camera' hides a member variable declared in class 'FrameInfo'
+<l>21
+<k>21
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
+<c>CODSTA-45
+<b>The parameter 'globalDescriptorSet' hides a member variable declared in class 'FrameInfo'
+<l>22
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
+<c>CODSTA-45
+<b>The parameter 'gameObjects' hides a member variable declared in class 'FrameInfo'
+<l>23
+<k>30
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
+<c>OPT-13
+<b>Members 'camera, commandBuffer, gameObjects, globalDescriptorSet' of structure 'FrameInfo' are declared in suboptimal order for memory layout
+<l>9
+<k>12
 <s>false
 <N>
 <f>
@@ -194,6 +214,16 @@
 <b>Returned value from function 'getModel' is passed by value
 <l>45
 <k>34
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getColor' returns handles to member data: 'color'
+<l>49
+<k>41
 <s>false
 <N>
 <f>
@@ -254,16 +284,6 @@
 <b>Returned value from function 'createModelFromFile' is passed by value
 <l>46
 <k>41
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
-<c>CODSTA-MCPP-23
-<b>Class 'Buffer' should be final
-<l>9
-<k>11
 <s>false
 <N>
 <f>

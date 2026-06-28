@@ -1,15 +1,5 @@
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
-<c>OPT-14
-<b>Returned value from function 'getColor' is passed by value
-<l>49
-<k>15
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
 <c>OPT-13
 <b>Members 'color, model, transform' of class 'GameObject' are declared in suboptimal order for memory layout
 <l>26
@@ -34,6 +24,16 @@
 <b>Returned value from function 'getModel' is passed by value
 <l>45
 <k>34
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getColor' returns handles to member data: 'color'
+<l>49
+<k>41
 <s>false
 <N>
 <f>
@@ -94,16 +94,6 @@
 <b>Returned value from function 'createModelFromFile' is passed by value
 <l>46
 <k>41
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
-<c>CODSTA-MCPP-23
-<b>Class 'Buffer' should be final
-<l>9
-<k>11
 <s>false
 <N>
 <f>

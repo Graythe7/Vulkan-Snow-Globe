@@ -162531,85 +162531,11 @@ f 18
 l 845
 EOR
 
-H 99 C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\ucrt\assert.h
-
-K o
-I _UCRT_DISABLE_CLANG_WARNINGS
-F 99
-L 16
-S 16
-f 2
-l 109
-EOR
-
-K o
-I _CRT_BEGIN_C_HEADER
-F 99
-L 17
-S 17
-f 1
-l 68
-EOR
-
-K o
-I _ACRTIMP
-F 99
-L 33
-S 33
-f 2
-l 136
-EOR
-
-K o
-I _In_z_
-F 99
-L 34
-S 34
-f 0
-l 310
-EOR
-
-K o
-I _In_z_
-F 99
-L 35
-S 35
-f 0
-l 310
-EOR
-
-K o
-I _In_
-F 99
-L 36
-S 36
-f 0
-l 305
-EOR
-
-K o
-I _CRT_END_C_HEADER
-F 99
-L 48
-S 48
-f 1
-l 72
-EOR
-
-K o
-I _UCRT_RESTORE_CLANG_WARNINGS
-F 99
-L 49
-S 49
-f 2
-l 117
-EOR
-
-H 100 C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include\stdexcept
+H 99 C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\include\stdexcept
 
 K o
 I _STL_DISABLE_CLANG_WARNINGS
-F 100
+F 99
 L 16
 S 16
 f 18
@@ -162618,7 +162544,7 @@ EOR
 
 K o
 I _STD_BEGIN
-F 100
+F 99
 L 19
 S 19
 f 18
@@ -162627,7 +162553,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 20
 S 20
 f 18
@@ -162636,7 +162562,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 20
 S 20
 f 1
@@ -162645,7 +162571,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 36
 S 36
 f 18
@@ -162654,7 +162580,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 36
 S 36
 f 1
@@ -162663,7 +162589,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 52
 S 52
 f 18
@@ -162672,7 +162598,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 52
 S 52
 f 1
@@ -162681,7 +162607,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 68
 S 68
 f 18
@@ -162690,7 +162616,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 68
 S 68
 f 1
@@ -162699,7 +162625,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 84
 S 84
 f 18
@@ -162708,7 +162634,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 84
 S 84
 f 1
@@ -162717,7 +162643,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 100
 S 100
 f 18
@@ -162726,7 +162652,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 100
 S 100
 f 1
@@ -162735,7 +162661,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 116
 S 116
 f 18
@@ -162744,7 +162670,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 116
 S 116
 f 1
@@ -162753,7 +162679,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 132
 S 132
 f 18
@@ -162762,7 +162688,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 132
 S 132
 f 1
@@ -162771,7 +162697,7 @@ EOR
 
 K o
 I _EXPORT_STD
-F 100
+F 99
 L 148
 S 148
 f 18
@@ -162780,7 +162706,7 @@ EOR
 
 K o
 I _NODISCARD
-F 100
+F 99
 L 148
 S 148
 f 1
@@ -162789,7 +162715,7 @@ EOR
 
 K f
 I _THROW
-F 100
+F 99
 L 165
 S 165
 f 22
@@ -162798,7 +162724,7 @@ EOR
 
 K o
 I _STD_END
-F 100
+F 99
 L 167
 S 167
 f 18
@@ -162807,7 +162733,7 @@ EOR
 
 K o
 I _STL_RESTORE_CLANG_WARNINGS
-F 100
+F 99
 L 169
 S 169
 f 18

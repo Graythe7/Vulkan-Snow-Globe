@@ -513,7 +513,8 @@ T|c=23|&
 I|c=25|bufferMemory
 SL||65
 T|c=5|)
-T|c=6:e_B=1|;
+T|c=7|const
+T|c=12:e_B=1|;
 SL||67
 I|c=5:s_B=1|VkCommandBuffer
 I|c=21|beginSingleTimeCommands
@@ -543,7 +544,8 @@ T|c=59|,
 I|c=61|80
 I|c=74|81
 T|c=78|)
-T|c=79:e_B=1|;
+T|c=80|const
+T|c=85:e_B=1|;
 SL||70
 T|c=5:s_B=1|void
 I|c=10|copyBufferToImage
@@ -564,7 +566,8 @@ T|c=70|,
 I|c=72|14
 I|c=81|layerCount
 T|c=91|)
-T|c=92:e_B=1|;
+T|c=93|const
+T|c=98:e_B=1|;
 SL||73
 T|c=5:s_B=1|void
 I|c=10|createImageWithInfo
@@ -589,7 +592,8 @@ I|c=7|86
 T|c=22|&
 I|c=23|imageMemory
 T|c=34|)
-T|c=35:e_B=1|;
+T|c=36|const
+T|c=41:e_B=1|;
 SL||79
 T|c=1|private
 T|c=8|:
@@ -765,7 +769,8 @@ T|c=5:s_B=1|void
 I|c=10|hasGflwRequiredInstanceExtensions
 T|c=43|(
 T|c=44|)
-T|c=45:e_B=1|;
+T|c=46|const
+T|c=51:e_B=1|;
 SL||116
 T|c=5:s_B=1|bool
 I|c=10|checkDeviceExtensionSupport

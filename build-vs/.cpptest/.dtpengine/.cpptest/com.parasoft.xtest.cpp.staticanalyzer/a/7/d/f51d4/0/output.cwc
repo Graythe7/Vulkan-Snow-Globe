@@ -1,105 +1,5 @@
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>14
-<k>14
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>14
-<k>54
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>149
-<k>14
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>149
-<k>73
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>155
-<k>14
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>155
-<k>92
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>173
-<k>14
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>173
-<k>73
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>179
-<k>14
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>179
-<k>92
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
 <c>OPT-24
 <b>Function 'build' is not inlined
 <l>25
@@ -120,9 +20,29 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>CODSTA-CPP-53
+<b>Declare local variable 'it' as const
+<l>63
+<k>14
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
+<c>OPT-33
+<b>Returned value from function 'getBinding' is passed by value
+<l>62
+<k>70
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
 <c>OPT-24
 <b>Function 'addPoolSize' is not inlined
-<l>63
+<l>71
 <k>55
 <s>false
 <N>
@@ -132,7 +52,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
 <c>OPT-24
 <b>Function 'build' is not inlined
-<l>80
+<l>88
 <k>62
 <s>false
 <N>
@@ -142,38 +62,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
-<l>80
+<l>88
 <k>62
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OOP-11
-<b>Friend mechanism used for 'DescriptorWriter'
-<l>44
-<k>18
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OOP-11
-<b>Friend mechanism used for 'DescriptorWriter'
-<l>89
-<k>18
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>CODSTA-CPP-81
-<b>DescriptorSetLayout: the percentage of getters and setters (100.00) is equal or higher than the threshold (100.00)
-<l>13
-<k>7
 <s>false
 <N>
 <f>
@@ -182,17 +72,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-13
 <b>Members 'm_bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
-<l>13
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OOP-27
-<b>Class 'Builder' does not have explicitly defined assignment operator
-<l>15
+<l>14
 <k>11
 <s>false
 <N>
@@ -212,18 +92,18 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
-<l>24
-<k>46
+<l>29
+<k>50
 <s>false
 <N>
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
-<c>CODSTA-CPP-54
-<b>Member function 'resetPool' should be declared as const
-<l>136
-<k>26
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'getBinding' is passed by value
+<l>45
+<k>53
 <s>false
 <N>
 <f>
@@ -232,7 +112,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
 <c>OPT-24
 <b>Function 'addPoolSize' is not inlined
-<l>63
+<l>71
 <k>55
 <s>false
 <N>
@@ -242,7 +122,7 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.cpp
 <c>OPT-24
 <b>Function 'build' is not inlined
-<l>80
+<l>88
 <k>62
 <s>false
 <N>
@@ -252,8 +132,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>OPT-33
 <b>Returned value from function 'build' is passed by value
-<l>59
-<k>41
+<l>65
+<k>45
 <s>false
 <N>
 <f>
@@ -262,8 +142,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
 <c>CODSTA-CPP-06
 <b>Member function 'getDevice' returns handles to member data: 'm_device'
-<l>83
-<k>45
+<l>90
+<k>49
 <s>false
 <N>
 <f>

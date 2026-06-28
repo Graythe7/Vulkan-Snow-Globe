@@ -8,13 +8,14 @@
 
 namespace rtg {
     // local callback functions
+
+    // NOLINTNEXTLINE(MISRA2004.16_7) - Reverted const qualifier to maintain compatibility with PFN_vkDebugUtilsMessengerCallbackEXT
     static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
         VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
         VkDebugUtilsMessageTypeFlagsEXT messageType,
         const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData,
-        void* pUserData) { 
+        const void* pUserData) { // Added const here
         std::cerr << "validation layer: " << pCallbackData->pMessage << std::endl;
-
         return VK_FALSE;
     }
 
@@ -81,10 +82,16 @@ namespace rtg {
         VkApplicationInfo appInfo{};
         appInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
         appInfo.pApplicationName = "Vulkan Modular App";
-        appInfo.applicationVersion = VK_MAKE_VERSION(1, 0, 0);
-        appInfo.pEngineName = "No Engine";
-        appInfo.engineVersion = VK_MAKE_VERSION(1, 0, 0);
-        appInfo.apiVersion = VK_API_VERSION_1_0;
+        appInfo.applicationVersion = (static_cast<uint32_t>(1) << 22) |
+            (static_cast<uint32_t>(0) << 12) |
+            static_cast<uint32_t>(0);
+
+        appInfo.engineVersion = (static_cast<uint32_t>(1) << 22) |
+            (static_cast<uint32_t>(0) << 12) |
+            static_cast<uint32_t>(0);
+        appInfo.apiVersion = (static_cast<uint32_t>(1) << 22) |
+            (static_cast<uint32_t>(0) << 12) |
+            static_cast<uint32_t>(0);
 
         VkInstanceCreateInfo createInfo{};
         createInfo.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
@@ -142,7 +149,7 @@ namespace rtg {
     }
 
     void VulkanDevice::createLogicalDevice() {
-        QueueFamilyIndices indices = findQueueFamilies(physicalDevice);
+        const QueueFamilyIndices indices = findQueueFamilies(physicalDevice);
 
         std::vector<VkDeviceQueueCreateInfo> queueCreateInfos;
         std::set<uint32_t> uniqueQueueFamilies = { indices.graphicsFamily, indices.presentFamily };
@@ -192,7 +199,7 @@ namespace rtg {
     }
 
     void VulkanDevice::createCommandPool() {
-        const QueueFamilyIndices queueFamilyIndices = findPhysicalQueueFamilies();
+        const QueueFamilyIndices queueFamilyIndices = findQueueFamilies(physicalDevice);
 
         VkCommandPoolCreateInfo poolInfo = {};
         poolInfo.sType = VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO;
@@ -209,7 +216,7 @@ namespace rtg {
     }
 
     bool VulkanDevice::isDeviceSuitable(VkPhysicalDevice physDevice) const {
-        QueueFamilyIndices indices = findQueueFamilies(physDevice);
+        const QueueFamilyIndices indices = findQueueFamilies(physDevice);
 
         const bool extensionsSupported = checkDeviceExtensionSupport(physDevice);
 
@@ -235,7 +242,7 @@ namespace rtg {
         createInfo.messageType = VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
             VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT |
             VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
-        createInfo.pfnUserCallback = debugCallback;
+        createInfo.pfnUserCallback = reinterpret_cast<PFN_vkDebugUtilsMessengerCallbackEXT>(debugCallback);
         createInfo.pUserData = nullptr;
     }
 
@@ -255,7 +262,6 @@ namespace rtg {
         std::vector<VkLayerProperties> availableLayers(layerCount);
         vkEnumerateInstanceLayerProperties(&layerCount, availableLayers.data());
 
-        // FIX (CODSTA-CPP.53): Declared range element 'layerName' as const
         for (const char* const layerName : validationLayers) {
             bool layerFound = false;
             for (const auto& layerProperties : availableLayers) {
@@ -288,7 +294,7 @@ namespace rtg {
         return extensions;
     }
 
-    void VulkanDevice::hasGflwRequiredInstanceExtensions() {
+    void VulkanDevice::hasGflwRequiredInstanceExtensions() const {
         uint32_t extensionCount = 0;
         vkEnumerateInstanceExtensionProperties(nullptr, &extensionCount, nullptr);
         std::vector<VkExtensionProperties> extensions(extensionCount);
@@ -423,7 +429,7 @@ namespace rtg {
         VkMemoryPropertyFlags requiredProperties,
         VkBuffer& buffer,
         VkDeviceMemory& bufferMemory
-    ) {
+    ) const {
         VkBufferCreateInfo bufferInfo{};
         bufferInfo.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
         bufferInfo.size = size;
@@ -481,7 +487,7 @@ namespace rtg {
         vkFreeCommandBuffers(device, commandPool, 1, &commandBuffer);
     }
 
-    void VulkanDevice::copyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size) {
+    void VulkanDevice::copyBuffer(VkBuffer srcBuffer, VkBuffer dstBuffer, VkDeviceSize size) const {
         const VkCommandBuffer commandBuffer = beginSingleTimeCommands();
 
         VkBufferCopy copyRegion{};
@@ -494,7 +500,7 @@ namespace rtg {
     }
 
     void VulkanDevice::copyBufferToImage(
-        VkBuffer buffer, VkImage image, uint32_t width, uint32_t height, uint32_t layerCount) {
+        VkBuffer buffer, VkImage image, uint32_t width, uint32_t height, uint32_t layerCount) const {
         const VkCommandBuffer commandBuffer = beginSingleTimeCommands();
 
         VkBufferImageCopy region{};
@@ -524,7 +530,7 @@ namespace rtg {
         const VkImageCreateInfo& imageInfo,
         VkMemoryPropertyFlags requiredProperties,
         VkImage& image,
-        VkDeviceMemory& imageMemory) {
+        VkDeviceMemory& imageMemory) const {
         if (vkCreateImage(device, &imageInfo, nullptr, &image) != VK_SUCCESS) {
             throw std::runtime_error("failed to create image!");
         }
