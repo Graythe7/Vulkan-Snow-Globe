@@ -1,2 +1,0 @@
-/VulkanApp/Source Files/Descriptors.cpp
-1=/VulkanApp/Header Files/Descriptors.hpp

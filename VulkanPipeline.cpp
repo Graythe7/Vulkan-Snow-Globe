@@ -134,7 +134,7 @@ void VulkanPipeline::createGraphicsPipeline(
   }
 }
 
-void VulkanPipeline::createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule) {
+void VulkanPipeline::createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule) const {
     VkShaderModuleCreateInfo createInfo{};
     createInfo.sType = VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO;
     createInfo.codeSize = code.size();

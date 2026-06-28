@@ -60,7 +60,7 @@ private:
         const std::string& fragFilepath, 
         const PipelineConfigInfo& configInfo);
 
-    void createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule);
+    void createShaderModule(const std::vector<char>& code, VkShaderModule* shaderModule) const;
 
     VulkanDevice& targetDevice;
     VkPipeline graphicsPipeline;

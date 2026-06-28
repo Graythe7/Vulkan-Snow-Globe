@@ -1,5 +1,5 @@
-<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-06-28" climode="true" endTime="2026-06-28T15:44:43+01:00" execEnv="win32_x86_64" hasViols="true" id="1780991621733" lang="en_GB" machine="FENNER-177-31" prjModule="VulkanApp" project="" tag="700120 rule set 2024" time="2026-06-28T15:44:41+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="965098">
-   <TestParameters cmdLn="cpptestcli -settings C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_154436\engine.properties -config user://700120 rule set 2024 -input C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_154436\bdf.lst"/>
+<?xml version='1.0' encoding='UTF-8'?><ResultsSession buildId="Default Project-2026-06-28" climode="true" endTime="2026-06-28T16:22:44+01:00" execEnv="win32_x86_64" hasViols="true" id="1780993901895" lang="en_GB" machine="FENNER-177-31" prjModule="VulkanApp" project="" tag="700120 rule set 2024" time="2026-06-28T16:22:40+01:00" toolDispName="C/C++test" toolId="c++test" toolName="DTP Engine for C/C++" toolVer="2025.1.0" user="965098">
+   <TestParameters cmdLn="cpptestcli -settings C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_162234\engine.properties -config user://700120 rule set 2024 -input C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\.cpptest\.dtpengine\session_20260628_162234\bdf.lst"/>
    <TestConfig machine="FENNER-177-31" name="700120 rule set 2024" pseudoUrl="user://700120 rule set 2025" user="965098"/>
    <Authors>
       <Author id="dev1" name="965098"/>
@@ -25,22 +25,22 @@
       <StorageInfo ownerId="com.parasoft.xtest.checkers.api.standards" resultId="ICodingStandardsViolation" ver="2" ver10x="1"/>
       <StorageInfo ownerId="" resultId="IUnitTestViolation" ver="1" ver10x="1"/>
    </VersionInfos>
-   <Goals tsks="7">
+   <Goals tsks="3">
       
    </Goals>
    <Scope>
       <Repositories/>
       <Locations>
-         <Loc auth="965098" hash="-270989547" locRef="1" projId="VulkanApp" projPath="/VulkanApp" project="VulkanApp" resProjPath="Source Files/Buffer.cpp" totLns="135" uri="file:/C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/Buffer.cpp"/>
-         <Loc auth="965098" hash="1629741499" locRef="2" projId="VulkanApp" projPath="/VulkanApp" project="VulkanApp" resProjPath="Header Files/Buffer.hpp" totLns="61" uri="file:/C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/Buffer.hpp"/>
+         <Loc auth="965098" hash="-1644508980" locRef="1" projId="VulkanApp" projPath="/VulkanApp" project="VulkanApp" resProjPath="Source Files/VulkanPipeline.cpp" totLns="222" uri="file:/C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/VulkanPipeline.cpp"/>
+         <Loc auth="965098" hash="145467390" locRef="2" projId="VulkanApp" projPath="/VulkanApp" project="VulkanApp" resProjPath="Header Files/VulkanPipeline.hpp" totLns="70" uri="file:/C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/VulkanPipeline.hpp"/>
       </Locations>
    </Scope>
    
   <SetupProblems/>
 
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:02">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:03">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="2" checkedLns="196" id="VulkanApp" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="7" totFiles="2" totLns="196"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="2" checkedLns="292" id="VulkanApp" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="3" totFiles="2" totLns="292"/>
       </Projects>
       
       
@@ -54,7 +54,7 @@
                <Category authTot="0;" authUrg="0;" desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" rules="82" total="0"/>
             </Category>
             <Category authTot="0;" authUrg="0;" desc="Exceptions" name="EXCEPT" rules="27" total="0"/>
-            <Category authTot="2;" authUrg="2;" desc="Initialization" name="INIT" rules="25" total="2"/>
+            <Category authTot="0;" authUrg="0;" desc="Initialization" name="INIT" rules="25" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="MISRA C 1998" name="MISRA" rules="62" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="MISRA C 2004" name="MISRA2004" rules="226" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="MISRA C++ 2008" name="MISRA2008" rules="346" total="0"/>
@@ -63,8 +63,8 @@
             <Category authTot="0;" authUrg="0;" desc="Object Oriented" name="OOP" rules="63" total="0">
                <Category authTot="0;" authUrg="0;" desc="UNKNOWN" name="OOP-05" rules="1" total="0"/>
             </Category>
-            <Category authTot="4;" authUrg="4;" desc="Optimization" name="OPT" rules="54" total="4">
-               <Category authTot="1;" authUrg="1;" desc="UNKNOWN" name="OPT-13" rules="1" total="1"/>
+            <Category authTot="3;" authUrg="3;" desc="Optimization" name="OPT" rules="54" total="3">
+               <Category authTot="0;" authUrg="0;" desc="UNKNOWN" name="OPT-13" rules="1" total="0"/>
             </Category>
             <Category authTot="0;" authUrg="0;" desc="Possible Bugs" name="PB" rules="90" total="0"/>
             <Category authTot="0;" authUrg="0;" desc="Physical File Organization" name="PFO" rules="12" total="0"/>
@@ -145,7 +145,7 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="List members in an initialization list in the order in which they are declared" id="INIT-10" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="Avoid initialization order problems across translation units by replacing non-local static objects with local static objects" id="INIT-12" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="Do not assume that members are initialized in any special order in constructors" id="INIT-13" sev="3" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="2;" authUrg="2;" cat="INIT" desc="Prefer initialization to assignment in constructors" id="INIT-14" sev="5" total="2"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="INIT" desc="Prefer initialization to assignment in constructors" id="INIT-14" sev="5" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="MISRA" desc="All automatic variables shall have been assigned a value before being used" id="MISRA-030" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="MISRA2004" desc="Assignment operators shall not be used in expressions that yield a Boolean value" id="MISRA2004-13_1" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="MISRA2004" desc="Floating-point expressions shall not be tested for equality or inequality" id="MISRA2004-13_3" sev="3" total="0"/>
@@ -232,10 +232,10 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Every switch statement shall have at least two switch-clauses" id="OPT-39" sev="3" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="A project should not contain unused local variables" id="OPT-02" sev="4" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Trivial accessor and mutator functions should be inlined" id="OPT-23" sev="4" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Trivial forwarding functions should be inlined" id="OPT-24" sev="4" total="0"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="1;" authUrg="1;" cat="OPT" desc="Trivial forwarding functions should be inlined" id="OPT-24" sev="4" total="1"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT" desc="Remove unnecessary '== true'" id="OPT-09" sev="5" total="0"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="4;" authUrg="4;" cat="OPT" desc="Consider returning object by reference instead of by value" id="OPT-33" sev="5" total="4"/>
-            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="1;" authUrg="1;" cat="OPT-13" desc="Declare member variables in the descending size order" id="OPT-13-DOWNGRADED" origId="OPT-13" sev="5" total="1"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="2;" authUrg="2;" cat="OPT" desc="Consider returning object by reference instead of by value" id="OPT-33" sev="5" total="2"/>
+            <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="OPT-13" desc="Declare member variables in the descending size order" id="OPT-13-DOWNGRADED" origId="OPT-13" sev="5" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="PB" desc="Do not call delete on non-pointers" id="PB-13" sev="1" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="PB" desc="Properly terminate character strings" id="PB-21" sev="1" total="0"/>
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="PB" desc="The class object should be passed by reference if the class has non-static pointers and has no declared copy constructor" id="PB-23" sev="1" total="0"/>
@@ -258,7 +258,8 @@
             <Rule analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" authTot="0;" authUrg="0;" cat="TEMPL" desc="In template classes use 'typename' to identify nested dependent type names" id="TEMPL-05" sev="3" total="0"/>
          </RulesList>
          <SeverityList>
-            <Severity authTot="7;" authUrg="7;" id="5" total="7"/>
+            <Severity authTot="1;" authUrg="1;" id="4" total="1"/>
+            <Severity authTot="2;" authUrg="2;" id="5" total="2"/>
          </SeverityList>
       </Rules>
       
@@ -266,23 +267,19 @@
 
       
   <StdViols>
-    <StdViol msg="Assignment in constructor 'Buffer' found. Use constructor initialization list instead" ln="32" locFile="/VulkanApp/Source Files/Buffer.cpp" locStartln="32" sev="5" auth="965098" locRef="1" rule="INIT-14" lnHash="1434720470" rule.header="Prefer initialization to assignment in constructors" tool="c++test" lineHash="1434720470" unbViolId="fe57bb65-95da-3355-b1b5-88a7bbee4fd0" locStartPos="4" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="53105b3e-ce08-3925-8d33-11f65e9d49e0" locEndPos="5" locType="sr" urgent="true" hash="-270989547" locEndLn="32" goals="1,"/>
-    <StdViol msg="Assignment in constructor 'Buffer' found. Use constructor initialization list instead" ln="33" locFile="/VulkanApp/Source Files/Buffer.cpp" locStartln="33" sev="5" auth="965098" locRef="1" rule="INIT-14" lnHash="393661255" rule.header="Prefer initialization to assignment in constructors" tool="c++test" lineHash="393661255" unbViolId="9b9cacea-908d-30dd-ae0d-f48aa481382d" locStartPos="4" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="6e553ad6-fce2-3bbe-81e6-396c54802caf" locEndPos="5" locType="sr" urgent="true" hash="-270989547" locEndLn="33" goals="1,"/>
-    <StdViol msg="Returned value from function 'descriptorInfo' is passed by value" ln="110" locFile="/VulkanApp/Source Files/Buffer.cpp" locStartln="110" sev="5" auth="965098" locRef="1" rule="OPT-33" lnHash="2144104396" rule.header="Consider returning object by reference instead of by value" tool="c++test" lineHash="2144104396" unbViolId="ec1f15e4-11e1-35e7-89ad-012e98877746" locStartPos="31" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="daccf9fc-dd5a-3e6d-95af-e07124139cde" locEndPos="32" locType="sr" urgent="true" hash="-270989547" locEndLn="110" goals="1,"/>
-    <StdViol msg="Returned value from function 'descriptorInfoForIndex' is passed by value" ln="127" locFile="/VulkanApp/Source Files/Buffer.cpp" locStartln="127" sev="5" auth="965098" locRef="1" rule="OPT-33" lnHash="36254938" rule.header="Consider returning object by reference instead of by value" tool="c++test" lineHash="36254938" unbViolId="cb875d11-6271-38fb-8e97-b3414bbe97bf" locStartPos="31" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="86813f7c-c6ba-36ab-9b2a-ca804b282751" locEndPos="32" locType="sr" urgent="true" hash="-270989547" locEndLn="127" goals="1,"/>
-    <StdViol msg="Members 'm_alignmentSize, m_buffer, m_bufferSize, m_instanceSize, m_mapped, m_memory' of class 'Buffer' are declared in suboptimal order for memory layout" ln="9" locFile="/VulkanApp/Header Files/Buffer.hpp" locStartln="9" sev="5" auth="965098" locRef="2" rule="OPT-13-DOWNGRADED" lnHash="-1695579079" rule.header="Declare member variables in the descending size order" tool="c++test" lineHash="-1695579079" unbViolId="cbc41d46-d924-3f0d-b8ab-74e1e1d8370a" locStartPos="10" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="2d7cbbf8-b456-3fcb-af7b-1a868c9a39a0" locEndPos="11" locType="sr" urgent="true" hash="1629741499" locEndLn="9" goals="1,"/>
-    <StdViol msg="Returned value from function 'descriptorInfo' is passed by value" ln="31" locFile="/VulkanApp/Header Files/Buffer.hpp" locStartln="31" sev="5" auth="965098" locRef="2" rule="OPT-33" lnHash="-1590119929" rule.header="Consider returning object by reference instead of by value" tool="c++test" lineHash="-1590119929" unbViolId="957f7376-e369-3942-8e8e-979ef997eb33" locStartPos="31" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="d612a874-4ff2-3442-97f3-ee7b405525ad" locEndPos="32" locType="sr" urgent="true" hash="1629741499" locEndLn="31" goals="1,"/>
-    <StdViol msg="Returned value from function 'descriptorInfoForIndex' is passed by value" ln="35" locFile="/VulkanApp/Header Files/Buffer.hpp" locStartln="35" sev="5" auth="965098" locRef="2" rule="OPT-33" lnHash="-1901637060" rule.header="Consider returning object by reference instead of by value" tool="c++test" lineHash="-1901637060" unbViolId="adf53036-f77a-3e4e-98e5-1e7128a8c209" locStartPos="31" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="373f91ad-7d1b-3901-ad73-0fb1acbaf432" locEndPos="32" locType="sr" urgent="true" hash="1629741499" locEndLn="35" goals="1,"/>
+    <StdViol msg="Returned value from function 'readFile' is passed by value" ln="32" locFile="/VulkanApp/Source Files/VulkanPipeline.cpp" locStartln="32" sev="5" auth="965098" locRef="1" rule="OPT-33" lnHash="854014509" rule.header="Consider returning object by reference instead of by value" tool="c++test" lineHash="854014509" unbViolId="62bd5b87-ec03-3935-af97-48cb9544eb3d" locStartPos="34" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="5e51ded7-e5a6-3136-8d5b-f51538fec198" locEndPos="35" locType="sr" urgent="true" hash="-1644508980" locEndLn="32" goals="1,"/>
+    <StdViol msg="Function 'bind' is not inlined" ln="148" locFile="/VulkanApp/Source Files/VulkanPipeline.cpp" locStartln="148" sev="4" auth="965098" locRef="1" rule="OPT-24" lnHash="-1824040104" rule.header="Trivial forwarding functions should be inlined" tool="c++test" lineHash="-1824040104" unbViolId="031abe33-b461-35dd-91cc-8ed120ce753b" locStartPos="21" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="7fb3201d-0839-3638-a006-fb7c0aecde2a" locEndPos="22" locType="sr" urgent="true" hash="-1644508980" locEndLn="148" goals="1,"/>
+    <StdViol msg="Returned value from function 'readFile' is passed by value" ln="57" locFile="/VulkanApp/Header Files/VulkanPipeline.hpp" locStartln="57" sev="5" auth="965098" locRef="2" rule="OPT-33" lnHash="267356750" rule.header="Consider returning object by reference instead of by value" tool="c++test" lineHash="267356750" unbViolId="6a86a697-b802-3e87-ad9d-f941d6cb745d" locStartPos="29" analyzer="com.parasoft.xtest.cpp.analyzer.static.pattern" lang="cpp" violId="9ae564f0-71ac-3feb-8e1f-8a0f08111cea" locEndPos="30" locType="sr" urgent="true" hash="145467390" locEndLn="57" goals="1,"/>
   </StdViols>
 
       <TestedFilesDetails>
-         <Total name="Total (Suppressed)" supp="0" total="7">
-            <Project id="VulkanApp" name="VulkanApp" supp="0" total="7">
-               <Res name="Source Files" supp="0" total="4">
-                  <Res loc="/VulkanApp/Source Files/Buffer.cpp" locRef="1" locType="sr" name="Buffer.cpp" supp="0" total="4"/>
+         <Total name="Total (Suppressed)" supp="0" total="3">
+            <Project id="VulkanApp" name="VulkanApp" supp="0" total="3">
+               <Res name="Source Files" supp="0" total="2">
+                  <Res loc="/VulkanApp/Source Files/VulkanPipeline.cpp" locRef="1" locType="sr" name="VulkanPipeline.cpp" supp="0" total="2"/>
                </Res>
-               <Res name="Header Files" supp="0" total="3">
-                  <Res loc="/VulkanApp/Header Files/Buffer.hpp" locRef="2" locType="sr" name="Buffer.hpp" supp="0" total="3"/>
+               <Res name="Header Files" supp="0" total="1">
+                  <Res loc="/VulkanApp/Header Files/VulkanPipeline.hpp" locRef="2" locType="sr" name="VulkanPipeline.hpp" supp="0" total="1"/>
                </Res>
             </Project>
          </Total>
