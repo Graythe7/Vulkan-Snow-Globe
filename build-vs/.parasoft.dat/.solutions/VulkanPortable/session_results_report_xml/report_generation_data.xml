@@ -2,8 +2,8 @@
 <ResultsSessionDetails>
    <mergePnt id="locationsDetails">
       <Locations>
-      <Loc fsPath="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp" loc="VulkanPortable/VulkanApp/Source Files/Buffer.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
-      <Loc fsPath="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp" loc="VulkanPortable/VulkanApp/Header Files/Buffer.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanModel.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanModel.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
    </Locations>
    </mergePnt>
 </ResultsSessionDetails>

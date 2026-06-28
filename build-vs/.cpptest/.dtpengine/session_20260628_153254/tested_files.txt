@@ -1,2 +1,0 @@
-/VulkanApp/Source Files/Camera.cpp
-1=/VulkanApp/Header Files/Camera.hpp

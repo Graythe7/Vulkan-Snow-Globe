@@ -1,2 +1,0 @@
-/VulkanApp/Source Files/VulkanWindow.cpp
-1=/VulkanApp/Header Files/VulkanWindow.hpp

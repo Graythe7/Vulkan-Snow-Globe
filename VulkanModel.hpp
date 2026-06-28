@@ -23,13 +23,6 @@ public:
         static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
     };
 
-    friend bool operator==(const Vertex& lhs, const Vertex& rhs) {
-        return lhs.position == rhs.position &&
-            lhs.color == rhs.color &&
-            lhs.normal == rhs.normal &&
-            lhs.uv == rhs.uv;
-    }
-
     struct Builder {
         std::vector<Vertex> vertices{};
         std::vector<uint32_t> indices{};
@@ -37,14 +30,14 @@ public:
         void loadModel(const std::string &filepath);
     };
 
-    VulkanModel(VulkanDevice& targetDevice, const VulkanModel::Builder& builder);
+    VulkanModel(VulkanDevice& device, const VulkanModel::Builder& builder);
     ~VulkanModel() = default;
 
     VulkanModel(const VulkanModel&) = delete;
     VulkanModel& operator=(const VulkanModel&) = delete;
 
     static std::unique_ptr<VulkanModel> createModelFromFile(
-    VulkanDevice &targetDevice, const std::string &filepath);
+        VulkanDevice& device, const std::string& filepath);
 
     // Binds the model's vertex and index buffers to the provided command buffer
     void bind(VkCommandBuffer commandBuffer) const;
@@ -65,5 +58,12 @@ private:
     std::unique_ptr<Buffer> indexBuffer;
     uint32_t indexCount;
 };
+
+inline bool operator==(const VulkanModel::Vertex& left, const VulkanModel::Vertex& right) {
+    return left.position == right.position &&
+        left.color == right.color &&
+        left.normal == right.normal &&
+        left.uv == right.uv;
+}
 
 } // namespace rtg
