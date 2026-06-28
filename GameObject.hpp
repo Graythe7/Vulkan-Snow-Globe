@@ -46,7 +46,7 @@ public:
     void setModel(std::shared_ptr<VulkanModel> newModel) { model = newModel; }
 
     // Color Accessors
-    glm::vec3 getColor() const { return color; }
+    const glm::vec3& getColor() const { return color; }
     void setColor(const glm::vec3& newColor) { color = newColor; }
 
     // Transform Accessors
