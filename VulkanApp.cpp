@@ -61,12 +61,12 @@ void VulkanApp::run() {
           .build(globalDescriptorSets[i]);
       }     
 
-    RenderSystem renderSystem{
+      const RenderSystem renderSystem{
       device,
       vulkanRenderer.getSwapChainRenderPass(),
       globalSetLayout->getDescriptorSetLayout()};
 
-    PointLightSystem pointLightSystem{
+      const PointLightSystem pointLightSystem{
       device,
       vulkanRenderer.getSwapChainRenderPass(),
       globalSetLayout->getDescriptorSetLayout()};

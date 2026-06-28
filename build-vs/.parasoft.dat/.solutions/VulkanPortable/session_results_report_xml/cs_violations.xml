@@ -1,9 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <mergePnt id="csViolations">
   <StdViols>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'unsigned int' type" ln="26" sev="3" auth="965098" rule="CODSTA-CPP-11" tool="c++test" cat="CODSTA-CPP" lang="cpp" locType="sr" config="1" hash="-64976216" locStartln="26" locStartPos="34" locEndLn="26" locEndPos="35" locFile="VulkanPortable/VulkanApp/Header Files/VulkanRenderer.hpp"/>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'void' type" ln="26" sev="3" auth="965098" rule="CODSTA-CPP-11" tool="c++test" cat="CODSTA-CPP" lang="cpp" locType="sr" config="1" hash="-64976216" locStartln="26" locStartPos="13" locEndLn="26" locEndPos="14" locFile="VulkanPortable/VulkanApp/Header Files/VulkanRenderer.hpp"/>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'unsigned int' type" ln="31" sev="3" auth="965098" rule="CODSTA-CPP-11" tool="c++test" cat="CODSTA-CPP" lang="cpp" locType="sr" config="1" hash="-64976216" locStartln="31" locStartPos="34" locEndLn="31" locEndPos="35" locFile="VulkanPortable/VulkanApp/Header Files/VulkanRenderer.hpp"/>
-    <StdViol msg="Use a C++-style cast instead of a C-style cast to the 'void' type" ln="31" sev="3" auth="965098" rule="CODSTA-CPP-11" tool="c++test" cat="CODSTA-CPP" lang="cpp" locType="sr" config="1" hash="-64976216" locStartln="31" locStartPos="13" locEndLn="31" locEndPos="14" locFile="VulkanPortable/VulkanApp/Header Files/VulkanRenderer.hpp"/>
+    <StdViol msg="Assignment in constructor 'VulkanApp' found. Use constructor initialization list instead" ln="30" sev="5" auth="965098" rule="INIT-14" tool="c++test" cat="INIT" lang="cpp" locType="sr" config="1" hash="427248573" locStartln="30" locStartPos="2" locEndLn="30" locEndPos="3" locFile="VulkanPortable/VulkanApp/Source Files/VulkanApp.cpp"/>
   </StdViols>
 </mergePnt>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <ResultsSessionDetails>
    <mergePnt id="locationsDetails">
-      <Locations/>
+      <Locations>
+      <Loc fsPath="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanApp.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanApp.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+   </Locations>
    </mergePnt>
 </ResultsSessionDetails>

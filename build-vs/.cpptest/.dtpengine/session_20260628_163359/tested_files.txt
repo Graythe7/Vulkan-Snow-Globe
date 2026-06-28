@@ -1,2 +1,0 @@
-/VulkanApp/Source Files/PointLightSystem.cpp
-1=/VulkanApp/Header Files/PointLightSystem.hpp
