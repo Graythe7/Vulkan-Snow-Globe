@@ -19,7 +19,7 @@ class PointLightSystem final  {
   PointLightSystem(const PointLightSystem &) = delete;
   PointLightSystem &operator=(const PointLightSystem &) = delete;
 
-  void render(FrameInfo &frameInfo);
+  void render(FrameInfo& frameInfo) const;
 
  private:
   void createPipelineLayout(VkDescriptorSetLayout globalSetLayout);

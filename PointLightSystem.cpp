@@ -62,7 +62,7 @@ void PointLightSystem::createPipeline(VkRenderPass renderPass) {
       pipelineConfig);
 }
 
-void PointLightSystem::render(FrameInfo& frameInfo) {
+void PointLightSystem::render(FrameInfo& frameInfo) const {
   vulkanPipeline->bind(frameInfo.commandBuffer);
 
   vkCmdBindDescriptorSets(
