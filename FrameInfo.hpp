@@ -14,19 +14,20 @@ namespace rtg {
         VkDescriptorSet globalDescriptorSet;
         GameObject::Map& gameObjects;
 
-        // Add this constructor to allow initialization
-        FrameInfo(int frameIndex,
-            float frameTime,
-            VkCommandBuffer commandBuffer,
-            Camera& camera,
-            VkDescriptorSet globalDescriptorSet,
-            GameObject::Map& gameObjects)
-            : frameIndex(frameIndex),
-            frameTime(frameTime),
-            commandBuffer(commandBuffer),
-            camera(camera),
-            globalDescriptorSet(globalDescriptorSet),
-            gameObjects(gameObjects) {
+        // Prefixed parameters clear the naming conflict completely
+        FrameInfo(int t_frameIndex,
+            float t_frameTime,
+            VkCommandBuffer t_commandBuffer,
+            Camera& t_camera,
+            VkDescriptorSet t_globalDescriptorSet,
+            GameObject::Map& t_gameObjects)
+            : frameIndex(t_frameIndex),
+            frameTime(t_frameTime),
+            commandBuffer(t_commandBuffer),
+            camera(t_camera),
+            globalDescriptorSet(t_globalDescriptorSet),
+            gameObjects(t_gameObjects) {
+            // No shadowing here anymore!
         }
 
         // Explicitly delete copy constructor and assignment operator to prevent copying
