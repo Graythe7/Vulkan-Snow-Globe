@@ -72,7 +72,7 @@ void RenderSystem::createPipeline(VkRenderPass renderPass) {
 }
 
 void RenderSystem::renderGameObjects(
-        FrameInfo &frameInfo) {
+    FrameInfo& frameInfo) const {
     pipeline->bind(frameInfo.commandBuffer);
 
     //auto projectionView = frameInfo.camera.getProjection() * frameInfo.camera.getView();

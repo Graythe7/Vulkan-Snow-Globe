@@ -18,7 +18,7 @@ public:
     RenderSystem(const RenderSystem &) = delete;
     RenderSystem &operator=(const RenderSystem &) = delete;
 
-    void renderGameObjects(FrameInfo &frameInfo);
+    void renderGameObjects(FrameInfo& frameInfo) const;
 
 private:
     void createPipelineLayout(VkDescriptorSetLayout globalSetLayout);
