@@ -55,7 +55,7 @@ void VulkanApp::run() {
 
       std::vector<VkDescriptorSet> globalDescriptorSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
       for (int i = 0; i < globalDescriptorSets.size(); i++) {
-        auto bufferInfo = uboBuffers[i]->descriptorInfo();
+        const auto bufferInfo = uboBuffers[i]->descriptorInfo();
         DescriptorWriter(*globalSetLayout, *globalPool)
           .writeBuffer(0, &bufferInfo)
           .build(globalDescriptorSets[i]);
@@ -78,7 +78,7 @@ void VulkanApp::run() {
     viewerTransform.translation.z = -2.5f;
     viewerObject.setTransform(viewerTransform);
     
-    MovementController cameraController{};
+    const MovementController cameraController{};
 
     auto currentTime = std::chrono::high_resolution_clock::now();
     
