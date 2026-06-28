@@ -1,58 +1,8 @@
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>56
-<k>10
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>56
-<k>62
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'void' type
-<l>73
-<k>8
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
-<c>CODSTA-CPP-11
-<b>Use a C++-style cast instead of a C-style cast to the 'unsigned int' type
-<l>73
-<k>56
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
-<c>INIT-10
-<b>List members in an initialization list should be in the order in which they are declared ['m_device', 'm_instanceCount', 'm_instanceSize', 'm_usageFlags', 'm_memoryPropertyFlags']
-<l>20
-<k>9
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfo' is passed by value
-<l>107
+<l>110
 <k>32
 <s>false
 <N>
@@ -62,28 +12,18 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfoForIndex' is passed by value
-<l>124
+<l>127
 <k>32
 <s>false
 <N>
 <f>
 <L>0
 <->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
-<c>CODSTA-CPP-54
-<b>Member function 'flush' should be declared as const
-<l>87
-<k>18
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.cpp
-<c>CODSTA-CPP-54
-<b>Member function 'invalidate' should be declared as const
-<l>97
-<k>18
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Buffer' should be final
+<l>9
+<k>11
 <s>false
 <N>
 <f>
@@ -93,7 +33,7 @@
 <c>INIT-14
 <b>Assignment in constructor 'Buffer' found. Use constructor initialization list instead
 <l>32
-<k>3
+<k>5
 <s>false
 <N>
 <f>
@@ -103,7 +43,7 @@
 <c>INIT-14
 <b>Assignment in constructor 'Buffer' found. Use constructor initialization list instead
 <l>33
-<k>3
+<k>5
 <s>false
 <N>
 <f>
@@ -111,9 +51,9 @@
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
 <c>OPT-13
-<b>Members 'm_alignmentSize, m_instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
-<l>6
-<k>7
+<b>Members 'm_alignmentSize, m_buffer, m_bufferSize, m_instanceSize, m_mapped, m_memory' of class 'Buffer' are declared in suboptimal order for memory layout
+<l>9
+<k>11
 <s>false
 <N>
 <f>
@@ -122,8 +62,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfo' is passed by value
-<l>25
-<k>28
+<l>31
+<k>32
 <s>false
 <N>
 <f>
@@ -132,8 +72,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfoForIndex' is passed by value
-<l>30
-<k>28
+<l>35
+<k>32
 <s>false
 <N>
 <f>

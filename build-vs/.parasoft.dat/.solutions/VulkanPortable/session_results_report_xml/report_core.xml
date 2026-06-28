@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ResultsSession buildId="Default Project-2026-06-27" date="06/27/26 21:17:17" endTime="1970-01-01T01:00:00+01:00" machine="FENNER-177-09" project="Default Project" tag="700120 rule set 2024" time="2026-06-27T21:17:17+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
+<ResultsSession buildId="Default Project-2026-06-28" date="06/28/26 10:28:30" endTime="1970-01-01T01:00:00+01:00" machine="FENNER-177-23" project="Default Project" tag="700120 rule set 2024" time="2026-06-28T10:28:30+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
    <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
-   <TestConfig machine="FENNER-177-09" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
+   <TestConfig machine="FENNER-177-23" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
    <Authors>
       <Author id="dev1" name="965098"/>
    </Authors>
@@ -20,12 +20,12 @@
    <mergePnt id="executedTestsDetails"/>
    <Scope>
       <ProjectInformations>
-         <ScopeProjectInfo fltFiles="32" fltLns="3689" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3689"/>
+         <ScopeProjectInfo fltFiles="32" fltLns="3695" project="VulkanPortable/VulkanApp" totFiles="32" totLns="3695"/>
       </ProjectInformations>
    </Scope>
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:29">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:27">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3689" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="118" totFiles="32" totLns="3689"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="32" checkedLns="3695" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="112" totFiles="32" totLns="3695"/>
       </Projects>
       <Rules>
          <RulesList>
@@ -111,7 +111,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="C-style casts should not be used" id="CODSTA-CPP-11" sev="3">
-               <Stats authTot="20;" total="20"/>
+               <Stats authTot="16;" total="16"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="If you'd like to support mixed-mode operations make operators a non-member functions" id="CODSTA-CPP-20" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -147,7 +147,7 @@
                <Stats authTot="11;" total="11"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Member functions shall be declared const whenever possible" id="CODSTA-CPP-54" sev="3">
-               <Stats authTot="14;" total="14"/>
+               <Stats authTot="12;" total="12"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Literal zero (0) shall not be used as the null-pointer-constant" id="CODSTA-CPP-63" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -195,7 +195,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-MCPP" desc="If a public destructor of a class is non-virtual, then the class should be declared final" id="CODSTA-MCPP-23" sev="3">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="1;" total="1"/>
             </Rule>
             <Rule cat="CODSTA-MCPP" desc="Consider using 'std::unique_ptr' instead of 'std::shared_ptr' for local objects" id="CODSTA-MCPP-30" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -228,7 +228,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="INIT" desc="List members in an initialization list in the order in which they are declared" id="INIT-10" sev="3">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="INIT" desc="Avoid initialization order problems across translation units by replacing non-local static objects with local static objects" id="INIT-12" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -579,10 +579,10 @@
                   <Category desc="UNKNOWN" name="CODSTA-CPP-06" total="1">
                      <Stats authTot="6;" total="6"/>
                   </Category>
-                  <Stats authTot="47;" total="47"/>
+                  <Stats authTot="41;" total="41"/>
                </Category>
                <Category desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" total="82">
-                  <Stats authTot="2;" total="2"/>
+                  <Stats authTot="3;" total="3"/>
                </Category>
                <Stats authTot="0;" total="0"/>
             </Category>
@@ -590,7 +590,7 @@
                <Stats authTot="0;" total="0"/>
             </Category>
             <Category desc="Initialization" name="INIT" total="25">
-               <Stats authTot="4;" total="4"/>
+               <Stats authTot="3;" total="3"/>
             </Category>
             <Category desc="MISRA C 1998" name="MISRA" total="62">
                <Stats authTot="0;" total="0"/>
@@ -643,7 +643,7 @@
          </CategoriesList>
          <SeverityList>
             <Severity id="3">
-               <Stats authTot="58;" total="58"/>
+               <Stats authTot="52;" total="52"/>
             </Severity>
             <Severity id="4">
                <Stats authTot="10;" total="10"/>

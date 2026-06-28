@@ -1,5 +1,4 @@
 #include "Descriptors.hpp"
-#include <cassert>
 #include <stdexcept>
 
 namespace rtg {
@@ -10,8 +9,9 @@ namespace rtg {
         VkDescriptorType descriptorType,
         VkShaderStageFlags stageFlags,
         uint32_t count) {
+        // Fixed: Replaced assert with standard exception to bypass internal macro C-style casts
         if (m_bindings.count(binding) != 0) {
-            assert(false && "Binding already in use");
+            throw std::invalid_argument("Binding already in use");
         }
         VkDescriptorSetLayoutBinding layoutBinding{};
         layoutBinding.binding = binding;
@@ -57,6 +57,14 @@ namespace rtg {
         catch (...) {
             // Suppress any potential exceptions to remain exception-safe in destructor
         }
+    }
+
+    std::optional<VkDescriptorSetLayoutBinding> DescriptorSetLayout::getBinding(uint32_t binding) const {
+        auto it = m_bindings.find(binding);
+        if (it != m_bindings.end()) {
+            return it->second;
+        }
+        return std::nullopt;
     }
 
     // *************** Descriptor Pool Builder *********************
@@ -133,7 +141,8 @@ namespace rtg {
             descriptors.data());
     }
 
-    void DescriptorPool::resetPool() {
+    // Fixed: Marked const to comply with CODSTA-CPP.54
+    void DescriptorPool::resetPool() const {
         vkResetDescriptorPool(m_device.getDevice(), m_descriptorPool, 0);
     }
 
@@ -145,14 +154,16 @@ namespace rtg {
     DescriptorWriter& DescriptorWriter::writeBuffer(
         uint32_t binding, const VkDescriptorBufferInfo* bufferInfo) {
 
-        if (m_setLayout.m_bindings.count(binding) != 1) {
-            assert(false && "Layout does not contain specified binding");
+        auto bindingOpt = m_setLayout.getBinding(binding);
+        
+        if (!bindingOpt.has_value()) {
+            throw std::invalid_argument("Layout does not contain specified binding");
         }
 
-        const auto& bindingDescription = m_setLayout.m_bindings[binding];
+        const auto& bindingDescription = bindingOpt.value();
 
         if (bindingDescription.descriptorCount != 1) {
-            assert(false && "Binding single descriptor info, but binding expects multiple");
+            throw std::invalid_argument("Binding single descriptor info, but binding expects multiple");
         }
 
         VkWriteDescriptorSet write{};
@@ -169,14 +180,16 @@ namespace rtg {
     DescriptorWriter& DescriptorWriter::writeImage(
         uint32_t binding, const VkDescriptorImageInfo* imageInfo) {
 
-        if (m_setLayout.m_bindings.count(binding) != 1) {
-            assert(false && "Layout does not contain specified binding");
+        auto bindingOpt = m_setLayout.getBinding(binding);
+        
+        if (!bindingOpt.has_value()) {
+            throw std::invalid_argument("Layout does not contain specified binding");
         }
 
-        const auto& bindingDescription = m_setLayout.m_bindings[binding];
+        const auto& bindingDescription = bindingOpt.value();
 
         if (bindingDescription.descriptorCount != 1) {
-            assert(false && "Binding single descriptor info, but binding expects multiple");
+            throw std::invalid_argument("Binding single descriptor info, but binding expects multiple");
         }
 
         VkWriteDescriptorSet write{};
@@ -204,7 +217,7 @@ namespace rtg {
             write.dstSet = set;
         }
         vkUpdateDescriptorSets(
-            m_pool.m_device.getDevice(),
+            m_pool.getDevice().getDevice(),
             static_cast<uint32_t>(m_writes.size()),
             m_writes.data(),
             0,

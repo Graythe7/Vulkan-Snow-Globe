@@ -200,10 +200,20 @@
 <L>0
 <->
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
+<c>CODSTA-MCPP-23
+<b>Class 'Buffer' should be final
+<l>9
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
 <c>OPT-13
-<b>Members 'm_alignmentSize, m_instanceSize' of class 'Buffer' are declared in suboptimal order for memory layout
-<l>6
-<k>7
+<b>Members 'm_alignmentSize, m_buffer, m_bufferSize, m_instanceSize, m_mapped, m_memory' of class 'Buffer' are declared in suboptimal order for memory layout
+<l>9
+<k>11
 <s>false
 <N>
 <f>
@@ -212,8 +222,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfo' is passed by value
-<l>25
-<k>28
+<l>31
+<k>32
 <s>false
 <N>
 <f>
@@ -222,8 +232,8 @@
 <F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfoForIndex' is passed by value
-<l>30
-<k>28
+<l>35
+<k>32
 <s>false
 <N>
 <f>

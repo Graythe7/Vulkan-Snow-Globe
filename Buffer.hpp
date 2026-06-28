@@ -6,7 +6,7 @@
 
 namespace rtg {
 
-    class Buffer {
+    class Buffer final {
     public:
         Buffer(
             VulkanDevice& device,
