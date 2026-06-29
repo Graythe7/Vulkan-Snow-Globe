@@ -12,6 +12,11 @@
 
 namespace rtg{
 
+// Forward declarations to resolve undeclared identifier errors
+class RenderSystem;
+class PointLightSystem;
+class SkyboxSystem;
+
 class VulkanApp final {
  public:
   static constexpr int WIDTH = 800;
@@ -37,6 +42,11 @@ class VulkanApp final {
     std::unique_ptr<DescriptorPool> globalPool{};
     GameObject::Map gameObjects{};
     GameObject globe = GameObject::createGameObject();
-    std::vector<std::unique_ptr<VulkanTexture>> textures;
+    std::vector<std::unique_ptr<VulkanTexture>> textures; 
+
+    // FIX: Make render systems members of the class
+    std::unique_ptr<RenderSystem> renderSystem;
+    std::unique_ptr<PointLightSystem> pointLightSystem;
+    std::unique_ptr<SkyboxSystem> skyboxSystem;
 };
 } // namespace rtg

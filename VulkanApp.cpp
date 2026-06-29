@@ -72,21 +72,21 @@ void VulkanApp::run() {
             .build(globalDescriptorSets[i]);
     }
 
-    const RenderSystem renderSystem{
+    renderSystem = std::make_unique<RenderSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
-        globalSetLayout->getDescriptorSetLayout()};
+        globalSetLayout->getDescriptorSetLayout());
 
-    const PointLightSystem pointLightSystem{
+    pointLightSystem = std::make_unique<PointLightSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
-        globalSetLayout->getDescriptorSetLayout()};
+        globalSetLayout->getDescriptorSetLayout());
     
-    const SkyboxSystem skyboxSystem{
+    skyboxSystem = std::make_unique<SkyboxSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
-        textureSetLayout->getDescriptorSetLayout()};
+        textureSetLayout->getDescriptorSetLayout());
 
     Camera camera{};
 
@@ -135,13 +135,13 @@ void VulkanApp::run() {
             // Check camera position and render globe
             float globeRadius = globe.getTransform().scale.x;
             if (glm::length(camera.getPosition()) < globeRadius) {
-                 skyboxSystem.render(frameInfo, globe);
+                 skyboxSystem->render(frameInfo, globe);
             } else {
                 // TODO: Render translucent globe from outside
             }
             
-            renderSystem.renderGameObjects(frameInfo);
-            pointLightSystem.render(frameInfo);
+            renderSystem->renderGameObjects(frameInfo);
+            pointLightSystem->render(frameInfo);
 
             vulkanRenderer.endSwapChainRenderPass(commandBuffer);
             vulkanRenderer.endFrame();
@@ -175,8 +175,8 @@ void VulkanApp::loadGameObjects(DescriptorSetLayout& textureSetLayout) {
     gameObjects.emplace(ground.getId(), std::move(ground));
 
     auto globeModel = VulkanModel::createModelFromFile(device, "models/sphere.obj");
-    //textures.push_back(std::make_unique<VulkanTexture>(device, "textures/sky.png"));
-    auto& skyTexture = textures.back();
+    textures.push_back(std::make_unique<VulkanTexture>(device, "textures/sky.png"));
+    const auto& skyTexture = textures.back();
     
     // Create descriptor set for the globe's texture
     VkDescriptorSet globeTextureSet;
