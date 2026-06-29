@@ -1,4 +1,3 @@
-//#include "main.hpp"
 #include "VulkanApp.hpp"
 
 // std

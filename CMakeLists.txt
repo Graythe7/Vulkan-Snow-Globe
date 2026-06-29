@@ -90,7 +90,7 @@ add_custom_command(TARGET VulkanApp POST_BUILD
         "${CMAKE_CURRENT_SOURCE_DIR}/textures"
         "$<TARGET_FILE_DIR:VulkanApp>/textures"
     COMMENT "Syncing runtime assets (config & models & textures) to build output directory..."
-    
+
 )
 
 # --- 4. Link Libraries ---

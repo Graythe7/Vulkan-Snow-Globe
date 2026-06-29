@@ -35,10 +35,17 @@ VulkanApp::VulkanApp() {
         .addPoolSize(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VulkanSwapchain::MAX_FRAMES_IN_FLIGHT)
         .addPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 10)
         .build();
-  // loadGameObjects() will be called from run() now
+  loadGameObjects();
 }
 
-VulkanApp::~VulkanApp() = default;
+VulkanApp::~VulkanApp() {
+    cleanup();
+}
+
+void VulkanApp::cleanup() {
+    // Let unique_ptrs automatically destroy the systems
+    // The explicit vkDestroyDevice will be called in VulkanDevice's destructor
+}
 
 void VulkanApp::run() {
     std::vector<std::unique_ptr<Buffer>> uboBuffers(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
@@ -62,7 +69,7 @@ void VulkanApp::run() {
             .addBinding(0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_SHADER_STAGE_FRAGMENT_BIT)
             .build();
 
-    loadGameObjects();
+    //loadGameObjects();
 
     std::vector<VkDescriptorSet> globalDescriptorSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
     for (int i = 0; i < globalDescriptorSets.size(); i++) {
