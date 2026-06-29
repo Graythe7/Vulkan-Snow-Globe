@@ -3,6 +3,7 @@
 // Define this exact macro BEFORE importing stb_image to compile the binary extraction code
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
+#include "Descriptors.hpp"
 
 #include <stdexcept>
 #include <iostream>
@@ -65,6 +66,14 @@ VulkanTexture::~VulkanTexture() {
     vkDestroyImage(vulkanDevice.getDevice(), textureImage, nullptr);
     vkFreeMemory(vulkanDevice.getDevice(), textureImageMemory, nullptr);
 }
+
+void VulkanTexture::buildDescriptorSet(DescriptorSetLayout& layout, DescriptorPool& pool) {
+    auto imageInfo = descriptorInfo();
+    DescriptorWriter(layout, pool)
+        .writeImage(0, &imageInfo)
+        .build(descriptorSet);
+}
+
 
 void VulkanTexture::createImage(uint32_t width, uint32_t height, VkFormat format, VkImageTiling tiling, VkImageUsageFlags usage, VkMemoryPropertyFlags properties) {
     VkImageCreateInfo imageInfo{};

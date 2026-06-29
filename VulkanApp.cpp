@@ -62,7 +62,7 @@ void VulkanApp::run() {
             .addBinding(0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_SHADER_STAGE_FRAGMENT_BIT)
             .build();
 
-    loadGameObjects(*textureSetLayout);
+    loadGameObjects();
 
     std::vector<VkDescriptorSet> globalDescriptorSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
     for (int i = 0; i < globalDescriptorSets.size(); i++) {
@@ -87,6 +87,8 @@ void VulkanApp::run() {
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
+
+    skyboxSystem->loadSkybox("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
 
     Camera camera{};
 
@@ -133,9 +135,9 @@ void VulkanApp::run() {
             vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
             
             // Check camera position and render globe
-            float globeRadius = globe.getTransform().scale.x;
-            if (glm::length(camera.getPosition()) < globeRadius) {
-                 skyboxSystem->render(frameInfo, globe);
+            float globeRadius = skyboxSystem->getGlobeRadius();
+            if (glm::length(viewerObject.getTransform().translation) < globeRadius) {
+                 skyboxSystem->render(frameInfo);
             } else {
                 // TODO: Render translucent globe from outside
             }
@@ -151,7 +153,7 @@ void VulkanApp::run() {
     vkDeviceWaitIdle(device.getDevice());
 }
 
-void VulkanApp::loadGameObjects(DescriptorSetLayout& textureSetLayout) {
+void VulkanApp::loadGameObjects() {
     std::shared_ptr<VulkanModel> vulkanModel =
         VulkanModel::createModelFromFile(device, "models/tree.obj");
     auto tree = GameObject::createGameObject();
@@ -173,20 +175,5 @@ void VulkanApp::loadGameObjects(DescriptorSetLayout& textureSetLayout) {
     ground.getTransform().translation = { .0f, .0f, .0f };
     ground.getTransform().scale = { .025f, .025f, .025f };
     gameObjects.emplace(ground.getId(), std::move(ground));
-
-    auto globeModel = VulkanModel::createModelFromFile(device, "models/sphere.obj");
-    textures.push_back(std::make_unique<VulkanTexture>(device, "textures/sky.png"));
-    const auto& skyTexture = textures.back();
-    
-    // Create descriptor set for the globe's texture
-    VkDescriptorSet globeTextureSet;
-    auto imageInfo = skyTexture->descriptorInfo();
-    DescriptorWriter(textureSetLayout, *globalPool)
-        .writeImage(0, &imageInfo)
-        .build(globeTextureSet);
-
-    globe.setModel(std::move(globeModel));
-    globe.getTransform().scale = {100.f, 100.f, 100.f}; // 200 unit diameter
-    globe.setTextureDescriptorSet(globeTextureSet);
 }
 } // namespace rtg

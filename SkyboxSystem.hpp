@@ -1,8 +1,10 @@
 #pragma once
 
 #include "VulkanDevice.hpp"
+#include "VulkanModel.hpp"
 #include "FrameInfo.hpp"
 #include "GameObject.hpp"
+#include "VulkanTexture.hpp"
 
 #include <memory>
 
@@ -21,7 +23,9 @@ public:
     SkyboxSystem(const SkyboxSystem &) = delete;
     SkyboxSystem &operator=(const SkyboxSystem &) = delete;
 
-    void render(FrameInfo& frameInfo, GameObject& globe) const;
+    void loadSkybox(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool);
+    void render(FrameInfo& frameInfo) const;
+    float getGlobeRadius() const { return 100.f; }
 
 private:
     void createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout);
@@ -30,5 +34,8 @@ private:
     VulkanDevice &device;
     std::unique_ptr<VulkanPipeline> pipeline;
     VkPipelineLayout pipelineLayout;
+
+    std::shared_ptr<VulkanModel> skyboxModel;
+    std::unique_ptr<VulkanTexture> skyboxTexture;
 };
 } // namespace rtg

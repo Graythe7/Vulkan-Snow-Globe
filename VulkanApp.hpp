@@ -31,7 +31,7 @@ class VulkanApp final {
   void run();
 
  private:
-    void loadGameObjects(DescriptorSetLayout& textureSetLayout);
+    void loadGameObjects();
 
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
     VulkanDevice device{window};
@@ -41,7 +41,6 @@ class VulkanApp final {
     // order of declarations matters
     std::unique_ptr<DescriptorPool> globalPool{};
     GameObject::Map gameObjects{};
-    GameObject globe = GameObject::createGameObject();
     std::vector<std::unique_ptr<VulkanTexture>> textures; 
 
     // FIX: Make render systems members of the class

@@ -1,5 +1,6 @@
 #include "SkyboxSystem.hpp"
 #include "VulkanPipeline.hpp" // Make sure to include this
+#include "VulkanTexture.hpp"
 
 #define GLM_FORCE_RADIANS
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
@@ -49,6 +50,12 @@ void SkyboxSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, V
     }
 }
 
+void SkyboxSystem::loadSkybox(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool) {
+    skyboxModel = VulkanModel::createModelFromFile(device, modelPath);
+    skyboxTexture = std::make_unique<VulkanTexture>(device, texturePath);
+    skyboxTexture->buildDescriptorSet(textureSetLayout, pool);
+}
+
 void SkyboxSystem::createPipeline(VkRenderPass renderPass) {
     assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
 
@@ -70,7 +77,7 @@ void SkyboxSystem::createPipeline(VkRenderPass renderPass) {
         pipelineConfig);
 }
 
-void SkyboxSystem::render(FrameInfo& frameInfo, GameObject& globe) const {
+void SkyboxSystem::render(FrameInfo& frameInfo) const {
     pipeline->bind(frameInfo.commandBuffer);
 
     // Bind descriptor set 0 (Global UBO)
@@ -84,7 +91,7 @@ void SkyboxSystem::render(FrameInfo& frameInfo, GameObject& globe) const {
 
     // Bind descriptor set 1 (Texture)
     // This part assumes GameObject has a way to get its texture descriptor set
-    VkDescriptorSet textureDescriptorSet = globe.getTextureDescriptorSet();
+    VkDescriptorSet textureDescriptorSet = skyboxTexture->getDescriptorSet();
     if (textureDescriptorSet == VK_NULL_HANDLE) {
         // Don't render if the globe doesn't have a texture set.
         // This could be changed to a default texture later.
@@ -101,7 +108,7 @@ void SkyboxSystem::render(FrameInfo& frameInfo, GameObject& globe) const {
 
     // Push constants
     SkyboxPushConstantData push{};
-    push.modelMatrix = globe.getTransform().mat4();
+    push.modelMatrix = glm::scale(glm::mat4(1.0f), glm::vec3{100.f});
 
     vkCmdPushConstants(
         frameInfo.commandBuffer,
@@ -112,9 +119,9 @@ void SkyboxSystem::render(FrameInfo& frameInfo, GameObject& globe) const {
         &push);
 
     // Bind model and draw
-    if (globe.getModel()) {
-        globe.getModel()->bind(frameInfo.commandBuffer);
-        globe.getModel()->draw(frameInfo.commandBuffer);
+    if (skyboxModel) {
+        skyboxModel->bind(frameInfo.commandBuffer);
+        skyboxModel->draw(frameInfo.commandBuffer);
     }
 }
 
