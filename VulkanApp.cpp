@@ -17,6 +17,7 @@
 #include <cassert>
 #include <chrono>
 #include <stdexcept>
+#include <iostream>
 
 namespace rtg{
 
@@ -79,24 +80,29 @@ void VulkanApp::run() {
             .build(globalDescriptorSets[i]);
     }
 
+    std::cout << "Initializing RenderSystem..." << std::endl;
     renderSystem = std::make_unique<RenderSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout());
 
+    std::cout << "Initializing PointLightSystem..." << std::endl;
     pointLightSystem = std::make_unique<PointLightSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout());
     
+    std::cout << "Initializing SkyboxSystem..." << std::endl;
     skyboxSystem = std::make_unique<SkyboxSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
 
+    std::cout << "Loading Skybox assets..." << std::endl;
     skyboxSystem->loadSkybox("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
-
+    std::cout << "Initialization successful!" << std::endl;
+    
     Camera camera{};
 
     auto viewerObject = GameObject::createGameObject();

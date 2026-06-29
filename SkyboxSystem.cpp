@@ -108,7 +108,7 @@ void SkyboxSystem::render(FrameInfo& frameInfo) const {
 
     // Push constants
     SkyboxPushConstantData push{};
-    push.modelMatrix = glm::scale(glm::mat4(1.0f), glm::vec3{100.f});
+    push.modelMatrix = glm::scale(glm::mat4(1.0f), glm::vec3{10.f});
 
     vkCmdPushConstants(
         frameInfo.commandBuffer,
