@@ -61,24 +61,34 @@ void SkyboxSystem::createPipeline(VkRenderPass renderPass) {
 
     PipelineConfigInfo pipelineConfig{};
     VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);
-
-    // Skybox pipeline specific configuration
-    pipelineConfig.rasterizationInfo.cullMode = VK_CULL_MODE_FRONT_BIT; // Render inside of the sphere
     pipelineConfig.depthStencilInfo.depthWriteEnable = VK_FALSE;
     pipelineConfig.depthStencilInfo.depthCompareOp = VK_COMPARE_OP_LESS_OR_EQUAL;
-
     pipelineConfig.renderPass = renderPass;
     pipelineConfig.pipelineLayout = pipelineLayout;
     
-    pipeline = std::make_unique<VulkanPipeline>(
+    // Inside pipeline
+    pipelineConfig.rasterizationInfo.cullMode = VK_CULL_MODE_FRONT_BIT; // Render inside of the sphere
+    insidePipeline = std::make_unique<VulkanPipeline>(
+        device,
+        "shaders/skybox.vert.spv",
+        "shaders/skybox.frag.spv",
+        pipelineConfig);
+
+    // Outside pipeline
+    pipelineConfig.rasterizationInfo.cullMode = VK_CULL_MODE_BACK_BIT; // Render outside of the sphere
+    outsidePipeline = std::make_unique<VulkanPipeline>(
         device,
         "shaders/skybox.vert.spv",
         "shaders/skybox.frag.spv",
         pipelineConfig);
 }
 
-void SkyboxSystem::render(FrameInfo& frameInfo) const {
-    pipeline->bind(frameInfo.commandBuffer);
+void SkyboxSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) const {
+    if (glm::length(cameraPosition) < getGlobeRadius()) {
+        insidePipeline->bind(frameInfo.commandBuffer);
+    } else {
+        outsidePipeline->bind(frameInfo.commandBuffer);
+    }
 
     // Bind descriptor set 0 (Global UBO)
     vkCmdBindDescriptorSets(
@@ -108,7 +118,7 @@ void SkyboxSystem::render(FrameInfo& frameInfo) const {
 
     // Push constants
     SkyboxPushConstantData push{};
-    push.modelMatrix = glm::scale(glm::mat4(1.0f), glm::vec3{10.f});
+    push.modelMatrix = glm::scale(glm::mat4(1.0f), glm::vec3{getGlobeRadius()});
 
     vkCmdPushConstants(
         frameInfo.commandBuffer,

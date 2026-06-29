@@ -24,15 +24,16 @@ public:
     SkyboxSystem &operator=(const SkyboxSystem &) = delete;
 
     void loadSkybox(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool);
-    void render(FrameInfo& frameInfo) const;
-    float getGlobeRadius() const { return 100.f; }
+    void render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) const;
+    float getGlobeRadius() const { return 10.f; }
 
 private:
     void createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout);
     void createPipeline(VkRenderPass renderPass);
 
     VulkanDevice &device;
-    std::unique_ptr<VulkanPipeline> pipeline;
+    std::unique_ptr<VulkanPipeline> insidePipeline;
+    std::unique_ptr<VulkanPipeline> outsidePipeline;
     VkPipelineLayout pipelineLayout;
 
     std::shared_ptr<VulkanModel> skyboxModel;

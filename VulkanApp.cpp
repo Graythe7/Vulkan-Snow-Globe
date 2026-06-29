@@ -106,7 +106,7 @@ void VulkanApp::run() {
     Camera camera{};
 
     auto viewerObject = GameObject::createGameObject();
-    viewerObject.getTransform().translation.z = -2.5f;
+    viewerObject.getTransform().translation.z = -15.f;
 
     const MovementController cameraController{};
 
@@ -149,11 +149,7 @@ void VulkanApp::run() {
             
             // Check camera position and render globe
             float globeRadius = skyboxSystem->getGlobeRadius();
-            if (glm::length(viewerObject.getTransform().translation) < globeRadius) {
-                 skyboxSystem->render(frameInfo);
-            } else {
-                // TODO: Render translucent globe from outside
-            }
+            skyboxSystem->render(frameInfo, viewerObject.getTransform().translation);
             
             renderSystem->renderGameObjects(frameInfo);
             pointLightSystem->render(frameInfo);
