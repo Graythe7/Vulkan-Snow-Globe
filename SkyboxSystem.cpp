@@ -1,0 +1,121 @@
+#include "SkyboxSystem.hpp"
+#include "VulkanPipeline.hpp" // Make sure to include this
+
+#define GLM_FORCE_RADIANS
+#define GLM_FORCE_DEPTH_ZERO_TO_ONE
+#include <glm/glm.hpp>
+#include <glm/gtc/constants.hpp>
+
+#include <stdexcept>
+#include <cassert>
+
+namespace rtg {
+
+struct SkyboxPushConstantData {
+    glm::mat4 modelMatrix{1.f};
+};
+
+SkyboxSystem::SkyboxSystem(
+    VulkanDevice &device, 
+    VkRenderPass renderPass, 
+    VkDescriptorSetLayout globalSetLayout,
+    VkDescriptorSetLayout textureSetLayout)
+    : device{device} {
+    createPipelineLayout(globalSetLayout, textureSetLayout);
+    createPipeline(renderPass);
+}
+
+SkyboxSystem::~SkyboxSystem() {
+    vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+}
+
+void SkyboxSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout) {
+    VkPushConstantRange pushConstantRange{};
+    pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
+    pushConstantRange.offset = 0;
+    pushConstantRange.size = sizeof(SkyboxPushConstantData);
+
+    std::vector<VkDescriptorSetLayout> descriptorSetLayouts{globalSetLayout, textureSetLayout};
+
+    VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
+    pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
+    pipelineLayoutInfo.setLayoutCount = static_cast<uint32_t>(descriptorSetLayouts.size());
+    pipelineLayoutInfo.pSetLayouts = descriptorSetLayouts.data();
+    pipelineLayoutInfo.pushConstantRangeCount = 1;
+    pipelineLayoutInfo.pPushConstantRanges = &pushConstantRange;
+
+    if (vkCreatePipelineLayout(device.getDevice(), &pipelineLayoutInfo, nullptr, &pipelineLayout) != VK_SUCCESS) {
+        throw std::runtime_error("failed to create skybox pipeline layout!");
+    }
+}
+
+void SkyboxSystem::createPipeline(VkRenderPass renderPass) {
+    assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
+
+    PipelineConfigInfo pipelineConfig{};
+    VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);
+
+    // Skybox pipeline specific configuration
+    pipelineConfig.rasterizationInfo.cullMode = VK_CULL_MODE_FRONT_BIT; // Render inside of the sphere
+    pipelineConfig.depthStencilInfo.depthWriteEnable = VK_FALSE;
+    pipelineConfig.depthStencilInfo.depthCompareOp = VK_COMPARE_OP_LESS_OR_EQUAL;
+
+    pipelineConfig.renderPass = renderPass;
+    pipelineConfig.pipelineLayout = pipelineLayout;
+    
+    pipeline = std::make_unique<VulkanPipeline>(
+        device,
+        "shaders/skybox.vert.spv",
+        "shaders/skybox.frag.spv",
+        pipelineConfig);
+}
+
+void SkyboxSystem::render(FrameInfo& frameInfo, GameObject& globe) const {
+    pipeline->bind(frameInfo.commandBuffer);
+
+    // Bind descriptor set 0 (Global UBO)
+    vkCmdBindDescriptorSets(
+        frameInfo.commandBuffer,
+        VK_PIPELINE_BIND_POINT_GRAPHICS,
+        pipelineLayout,
+        0, 1,
+        &frameInfo.globalDescriptorSet,
+        0, nullptr);
+
+    // Bind descriptor set 1 (Texture)
+    // This part assumes GameObject has a way to get its texture descriptor set
+    VkDescriptorSet textureDescriptorSet = globe.getTextureDescriptorSet();
+    if (textureDescriptorSet == VK_NULL_HANDLE) {
+        // Don't render if the globe doesn't have a texture set.
+        // This could be changed to a default texture later.
+        return;
+    }
+
+    vkCmdBindDescriptorSets(
+        frameInfo.commandBuffer,
+        VK_PIPELINE_BIND_POINT_GRAPHICS,
+        pipelineLayout,
+        1, 1,
+        &textureDescriptorSet,
+        0, nullptr);
+
+    // Push constants
+    SkyboxPushConstantData push{};
+    push.modelMatrix = globe.getTransform().mat4();
+
+    vkCmdPushConstants(
+        frameInfo.commandBuffer,
+        pipelineLayout,
+        VK_SHADER_STAGE_VERTEX_BIT,
+        0,
+        sizeof(SkyboxPushConstantData),
+        &push);
+
+    // Bind model and draw
+    if (globe.getModel()) {
+        globe.getModel()->bind(frameInfo.commandBuffer);
+        globe.getModel()->draw(frameInfo.commandBuffer);
+    }
+}
+
+} // namespace rtg

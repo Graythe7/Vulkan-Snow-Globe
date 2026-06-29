@@ -10,6 +10,7 @@
 
 #include <glm/gtc/matrix_transform.hpp>
 
+#include <vulkan/vulkan.h>
 #include <memory>
 #include <unordered_map>
 
@@ -45,6 +46,10 @@ public:
     std::shared_ptr<VulkanModel> getModel() const { return model; }
     void setModel(std::shared_ptr<VulkanModel> newModel) { model = newModel; }
 
+    // Texture Descriptor Set Accessors
+    VkDescriptorSet getTextureDescriptorSet() const { return textureDescriptorSet; }
+    void setTextureDescriptorSet(VkDescriptorSet descriptorSet) { textureDescriptorSet = descriptorSet; }
+
     // Color Accessors
     const glm::vec3& getColor() const { return color; }
     void setColor(const glm::vec3& newColor) { color = newColor; }
@@ -52,14 +57,15 @@ public:
     // Transform Accessors
     const TransformComponent& getTransform() const { return transform; }
     void setTransform(const TransformComponent& newTransform) { transform = newTransform; }
+    TransformComponent& getTransform() { return transform; }
 private:
 
     explicit GameObject(id_t objId) : id{objId} {}
     id_t id;
 
-        // Fixed: Moved data members to private to adhere to OOP encapsulation principles
     std::shared_ptr<VulkanModel> model{};
     glm::vec3 color{};
     TransformComponent transform{};
+    VkDescriptorSet textureDescriptorSet{VK_NULL_HANDLE};
 };
 } // namespace rtg

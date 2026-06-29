@@ -70,9 +70,11 @@ add_executable(
     "Descriptors.cpp"
     "PointLightSystem.hpp"
     "PointLightSystem.cpp"
+    "SkyboxSystem.hpp"
+    "SkyboxSystem.cpp"
     #"config/scene.txt"
-    #"VulkanTexture.hpp"
-    #"VulkanTexture.cpp"
+    "VulkanTexture.hpp"
+    "VulkanTexture.cpp"
     )
 
 # --- Automate Runtime Asset Synchronization (POST-BUILD) ---
@@ -84,7 +86,10 @@ add_custom_command(TARGET VulkanApp POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/models"
         "$<TARGET_FILE_DIR:VulkanApp>/models"
-    COMMENT "Syncing runtime assets (config & models) to build output directory..."
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/textures"
+        "$<TARGET_FILE_DIR:VulkanApp>/textures"
+    COMMENT "Syncing runtime assets (config & models & textures) to build output directory..."
     
 )
 
@@ -123,6 +128,8 @@ set(SHADER_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/skybox.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/skybox.frag"
 )
 
 # Output directory for compiled SPV shaders

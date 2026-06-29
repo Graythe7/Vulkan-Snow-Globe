@@ -3,6 +3,7 @@
 #include "VulkanDevice.hpp"
 #include <string>
 
+namespace rtg {
 class VulkanTexture {
 public:
     VulkanTexture(VulkanDevice& device, const std::string& filePath);
@@ -14,6 +15,8 @@ public:
 
     VkImageView getImageView() const { return textureImageView; }
     VkSampler getSampler() const { return textureSampler; }
+
+    VkDescriptorImageInfo descriptorInfo() const;
 
 private:
     VulkanDevice& vulkanDevice;
@@ -32,3 +35,4 @@ private:
     void createTextureSampler();
     uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties);
 };
+} // namespace rtg

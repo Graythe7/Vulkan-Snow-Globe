@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <iostream>
 
+namespace rtg {
 VulkanTexture::VulkanTexture(VulkanDevice& device, const std::string& filePath) : vulkanDevice(device) {
     int texWidth, texHeight, texChannels;
     // Force 4 channels (RGBA) to ensure consistent layout parsing across GPUs
@@ -252,3 +253,8 @@ uint32_t VulkanTexture::findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlag
     }
     throw std::runtime_error("failed to isolate safe memory type page parameters for hardware image layout!");
 }
+
+VkDescriptorImageInfo VulkanTexture::descriptorInfo() const {
+    return {textureSampler, textureImageView, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+}
+} // namespace rtg

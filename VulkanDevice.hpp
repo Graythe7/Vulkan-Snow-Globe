@@ -47,6 +47,7 @@ public:
     VkSurfaceKHR getSurface() const { return surface; }
     VkQueue getGraphicsQueue() const { return graphicsQueue; }
     VkQueue getPresentQueue() const { return presentQueue; }
+    VkPhysicalDevice getPhysicalDevice() const { return physicalDevice; }
 
     SwapChainSupportDetails getSwapChainSupport() const { return querySwapChainSupport(physicalDevice); }
     uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties) const;

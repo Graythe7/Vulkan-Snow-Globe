@@ -53,6 +53,7 @@ void Camera::setViewDirection(const glm::vec3& position, const glm::vec3& direct
     const glm::vec3 v{glm::cross(w, u)};
 
     updateViewMatrix(viewMatrix, u, v, w, position);
+    this->position = position;
 }
 
 void Camera::setViewTarget(const glm::vec3& position, const glm::vec3& target, const glm::vec3& up) {
@@ -71,5 +72,6 @@ void Camera::setViewYXZ(const glm::vec3& position, const glm::vec3& rotation) {
     const glm::vec3 w{ (c2 * s1), (-s2), (c1 * c2) };
 
     updateViewMatrix(viewMatrix, u, v, w, position);
+    this->position = position;
 }
 } // namespace rtg
