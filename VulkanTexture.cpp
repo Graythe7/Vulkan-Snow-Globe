@@ -3,10 +3,12 @@
 // Define this exact macro BEFORE importing stb_image to compile the binary extraction code
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
+#include "Descriptors.hpp"
 
 #include <stdexcept>
 #include <iostream>
 
+namespace rtg {
 VulkanTexture::VulkanTexture(VulkanDevice& device, const std::string& filePath) : vulkanDevice(device) {
     int texWidth, texHeight, texChannels;
     // Force 4 channels (RGBA) to ensure consistent layout parsing across GPUs
@@ -64,6 +66,14 @@ VulkanTexture::~VulkanTexture() {
     vkDestroyImage(vulkanDevice.getDevice(), textureImage, nullptr);
     vkFreeMemory(vulkanDevice.getDevice(), textureImageMemory, nullptr);
 }
+
+void VulkanTexture::buildDescriptorSet(DescriptorSetLayout& layout, DescriptorPool& pool) {
+    auto imageInfo = descriptorInfo();
+    DescriptorWriter(layout, pool)
+        .writeImage(0, &imageInfo)
+        .build(descriptorSet);
+}
+
 
 void VulkanTexture::createImage(uint32_t width, uint32_t height, VkFormat format, VkImageTiling tiling, VkImageUsageFlags usage, VkMemoryPropertyFlags properties) {
     VkImageCreateInfo imageInfo{};
@@ -252,3 +262,8 @@ uint32_t VulkanTexture::findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlag
     }
     throw std::runtime_error("failed to isolate safe memory type page parameters for hardware image layout!");
 }
+
+VkDescriptorImageInfo VulkanTexture::descriptorInfo() const {
+    return {textureSampler, textureImageView, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL};
+}
+} // namespace rtg

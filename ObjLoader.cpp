@@ -62,6 +62,9 @@ bool ObjLoader::loadModel(const std::string& filepath, ObjModelData& outData, st
         else if (type == "f") {
             std::vector<std::string> faceTokens;
             std::string token;
+            // Map for vertex deduplication, moved outside the loops.
+            std::unordered_map<rtg::ObjModelData::Vertex, uint32_t, rtg::VertexHasher> uniqueVertices;
+
             while (ss >> token) {
                 faceTokens.push_back(token);
             }
@@ -112,12 +115,6 @@ bool ObjLoader::loadModel(const std::string& filepath, ObjModelData& outData, st
                     else if (vnIndex < 0) uniqueVertex.normal = rawNormals[rawNormals.size() + vnIndex];
 
                     // Map lookup for vertex deduplication to populate index buffers cleanly
-                    std::unordered_map<rtg::ObjModelData::Vertex, uint32_t, rtg::VertexHasher> uniqueVertices;
-                    
-                    // Reset cache map per new model file load setup
-                    if (outData.vertices.empty() && outData.indices.empty()) {
-                        uniqueVertices.clear();
-                    }
 
                     if (uniqueVertices.count(uniqueVertex) == 0) {
                         uniqueVertices[uniqueVertex] = static_cast<uint32_t>(outData.vertices.size());

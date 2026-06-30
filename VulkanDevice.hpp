@@ -47,6 +47,7 @@ public:
     VkSurfaceKHR getSurface() const { return surface; }
     VkQueue getGraphicsQueue() const { return graphicsQueue; }
     VkQueue getPresentQueue() const { return presentQueue; }
+    VkPhysicalDevice getPhysicalDevice() const { return physicalDevice; }
 
     SwapChainSupportDetails getSwapChainSupport() const { return querySwapChainSupport(physicalDevice); }
     uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties) const;
@@ -97,7 +98,11 @@ private:
     VkQueue presentQueue;
 
     const std::vector<const char *> validationLayers = {"VK_LAYER_KHRONOS_validation"};
+#ifdef __APPLE__
+    const std::vector<const char *> deviceExtensions = {VK_KHR_SWAPCHAIN_EXTENSION_NAME, "VK_KHR_portability_subset"};
+#else
     const std::vector<const char *> deviceExtensions = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
+#endif
 
     void createInstance();
     void setupDebugMessenger();

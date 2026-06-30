@@ -52,12 +52,12 @@ public:
     // Transform Accessors
     const TransformComponent& getTransform() const { return transform; }
     void setTransform(const TransformComponent& newTransform) { transform = newTransform; }
+    TransformComponent& getTransform() { return transform; }
 private:
 
     explicit GameObject(id_t objId) : id{objId} {}
     id_t id;
 
-        // Fixed: Moved data members to private to adhere to OOP encapsulation principles
     std::shared_ptr<VulkanModel> model{};
     glm::vec3 color{};
     TransformComponent transform{};
