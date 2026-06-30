@@ -18,6 +18,9 @@
 #include <chrono>
 #include <stdexcept>
 #include <iostream>
+#include <fstream>
+#include <sstream>
+
 
 namespace rtg{
 
@@ -174,26 +177,35 @@ void VulkanApp::run() {
 }
 
 void VulkanApp::loadGameObjects() {
-    std::shared_ptr<VulkanModel> vulkanModel =
-        VulkanModel::createModelFromFile(device, "models/tree.obj");
-    auto tree = GameObject::createGameObject();
-    tree.setModel(vulkanModel);
-    tree.getTransform().translation = { .2f, .0f, .0f };
-    tree.getTransform().scale = { .05f, .05f, .05f };
-    gameObjects.emplace(tree.getId(), std::move(tree));
+        std::ifstream configFile("config/objects.cfg");
+    if (!configFile.is_open()) {
+        throw std::runtime_error("Failed to open objects.cfg.");
+    }
 
-    vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
-    auto coloredCube = GameObject::createGameObject();
-    coloredCube.setModel(vulkanModel);
-    coloredCube.getTransform().translation = { 1.5f, 0.7f, .0f };
-    coloredCube.getTransform().scale = { .1f, .1f, .1f };
-    gameObjects.emplace(coloredCube.getId(), std::move(coloredCube));
+    // Read each line from the configuration file
+    std::string line;
+    while (std::getline(configFile, line)) {
+        if (line.empty() || line[0] == '#') { // Support comments and empty lines
+            continue;
+        }
 
-    vulkanModel = VulkanModel::createModelFromFile(device, "models/ground.obj");
-    auto ground = GameObject::createGameObject();
-    ground.setModel(vulkanModel);
-    ground.getTransform().translation = { .0f, .0f, .0f };
-    ground.getTransform().scale = { .025f, .025f, .025f };
-    gameObjects.emplace(ground.getId(), std::move(ground));
+        std::stringstream ss(line);
+        std::string modelPath;
+        glm::vec3 translation;
+        glm::vec3 scale;
+
+        if (!(ss >> modelPath >> translation.x >> translation.y >> translation.z >> scale.x >> scale.y >> scale.z)) {
+            std::cerr << "Error parsing line in objects.cfg: " << line << std::endl;
+            continue;
+        }
+
+        std::shared_ptr<VulkanModel> vulkanModel = VulkanModel::createModelFromFile(device, modelPath);
+        auto gameObject = GameObject::createGameObject();
+        gameObject.setModel(vulkanModel);
+        auto& transform = gameObject.getTransform();
+        transform.translation = translation;
+        transform.scale = scale;
+        gameObjects.emplace(gameObject.getId(), std::move(gameObject));
+    }
 }
 } // namespace rtg
