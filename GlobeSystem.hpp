@@ -41,7 +41,7 @@ private:
     std::shared_ptr<VulkanModel> globeModel;
     std::unique_ptr<VulkanTexture> globeTexture;
 
-    float m_scale{5.f};
+    float m_scale{4.f};
     glm::vec3 m_position{0.f, 0.f, 0.f};
 };
 } // namespace rtg
