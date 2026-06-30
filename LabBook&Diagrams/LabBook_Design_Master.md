@@ -12,6 +12,9 @@ classDiagram
         -device : VulkanDevice
         -vulkanRenderer : VulkanRenderer
         -globalPool : unique_ptr~DescriptorPool~
+        -renderSystem : unique_ptr~RenderSystem~
+        -pointLightSystem : unique_ptr~PointLightSystem~
+        -globeSystem : unique_ptr~GlobeSystem~
         -gameObjects : vector~GameObject~
         +VulkanApp()
         +~VulkanApp()
@@ -72,6 +75,33 @@ classDiagram
         -pipelineLayout : VkPipelineLayout
         +PointLightSystem(device: VulkanDevice&, renderPass: VkRenderPass, globalSetLayout: VkDescriptorSetLayout)
         +render(frameInfo: FrameInfo&) void
+    }
+
+    class GlobeSystem {
+        -device : VulkanDevice&
+        -insidePipeline : unique_ptr~VulkanPipeline~
+        -outsidePipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        -globeModel : shared_ptr~VulkanModel~
+        -globeTexture : unique_ptr~VulkanTexture~
+        -m_scale : float
+        -m_position : glm::vec3
+        +GlobeSystem(device: VulkanDevice&, rp: VkRenderPass, globalLayout: VkDescriptorSetLayout, texLayout: VkDescriptorSetLayout)
+        +loadGlobe(modelPath: string, texturePath: string, layout: DescriptorSetLayout&, pool: DescriptorPool&) void
+        +render(frameInfo: FrameInfo&, cameraPosition: const glm::vec3&) const void
+        +getScale() float
+    }
+
+    class VulkanTexture {
+        -vulkanDevice : VulkanDevice&
+        -textureImage : VkImage
+        -textureImageMemory : VkDeviceMemory
+        -textureImageView : VkImageView
+        -textureSampler : VkSampler
+        -descriptorSet : VkDescriptorSet
+        +VulkanTexture(device: VulkanDevice&, filePath: string)
+        +buildDescriptorSet(layout: DescriptorSetLayout&, pool: DescriptorPool&) void
+        +descriptorInfo() VkDescriptorImageInfo
     }
 
     class VulkanWindow {
@@ -233,12 +263,14 @@ classDiagram
     VulkanApp *-- VulkanDevice : contains (Composition)
     VulkanApp *-- VulkanRenderer : contains
     VulkanApp *-- GameObject : aggregates asset list (vector)
+    VulkanApp *-- RenderSystem : executes main render pass
+    VulkanApp *-- PointLightSystem : executes light rendering
+    VulkanApp *-- GlobeSystem : executes conditional background/foreground pass
 
     VulkanApp ..> Camera : creates on stack & calculates projection
     VulkanApp ..> MovementController : creates on stack
     VulkanApp ..> GameObject : creates viewerObject instance on stack
     VulkanApp ..> RenderSystem : instantiates inside loop execution scope
-    VulkanApp *-- PointLightSystem : instantiates on stack in run()
 
     VulkanApp *-- Buffer : allocates globalUboBuffer (Uniform Buffer Layer)
     VulkanApp ..> FrameInfo : constructs packet on stack per iteration
@@ -260,6 +292,13 @@ classDiagram
     RenderSystem ..> DescriptorSetLayout : pipeline layout definitions (Dependency)
 
     PointLightSystem ..> FrameInfo : additive light billboard pass (Dependency)
+
+    GlobeSystem *-- VulkanTexture : encapsulates image sampler resources (unique_ptr)
+    GlobeSystem --> VulkanModel : shares geometry allocations (shared_ptr)
+    GlobeSystem ..> FrameInfo : samples texture bindings into active pass
+    GlobeSystem --> VulkanDevice : couples descriptor rules
+    
+    VulkanTexture --> VulkanDevice : loads binary image layers to local VRAM
 
     VulkanRenderer ..> VulkanDevice : references
     VulkanRenderer *-- VulkanSwapchain : contains (unique_ptr)
