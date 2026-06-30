@@ -11,19 +11,19 @@
 namespace rtg {
 class VulkanPipeline; // Forward declaration
 
-class SkyboxSystem final {
+class GlobeSystem final {
 public:
-    SkyboxSystem(
+    GlobeSystem(
         VulkanDevice &device, 
         VkRenderPass renderPass, 
         VkDescriptorSetLayout globalSetLayout,
         VkDescriptorSetLayout textureSetLayout);
-    ~SkyboxSystem();
+    ~GlobeSystem();
 
-    SkyboxSystem(const SkyboxSystem &) = delete;
-    SkyboxSystem &operator=(const SkyboxSystem &) = delete;
+    GlobeSystem(const GlobeSystem &) = delete;
+    GlobeSystem &operator=(const GlobeSystem &) = delete;
 
-    void loadSkybox(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool);
+    void loadGlobe(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool);
     void render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) const;
 
     void setScale(float scale);
@@ -38,8 +38,8 @@ private:
     std::unique_ptr<VulkanPipeline> outsidePipeline;
     VkPipelineLayout pipelineLayout;
 
-    std::shared_ptr<VulkanModel> skyboxModel;
-    std::unique_ptr<VulkanTexture> skyboxTexture;
+    std::shared_ptr<VulkanModel> globeModel;
+    std::unique_ptr<VulkanTexture> globeTexture;
 
     float m_scale{10.f};
     glm::vec3 m_position{0.f, 0.f, 0.f};

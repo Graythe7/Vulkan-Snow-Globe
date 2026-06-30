@@ -5,7 +5,7 @@
 #include "Camera.hpp"
 #include "RenderSystem.hpp"
 #include "PointLightSystem.hpp"
-#include "SkyboxSystem.hpp"
+#include "GlobeSystem.hpp"
 #include "VulkanTexture.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -92,16 +92,16 @@ void VulkanApp::run() {
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout());
     
-    std::cout << "Initializing SkyboxSystem..." << std::endl;
-    skyboxSystem = std::make_unique<SkyboxSystem>(
+    std::cout << "Initializing GlobeSystem..." << std::endl;
+    globeSystem = std::make_unique<GlobeSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
 
-    std::cout << "Loading Skybox assets..." << std::endl;
-    skyboxSystem->loadSkybox("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
-    skyboxSystem->setScale(10.f);
+    std::cout << "Loading Globe assets..." << std::endl;
+    globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
+    // The default scale is now 100.f for a 200-unit diameter, so no need to set it manually.
     std::cout << "Initialization successful!" << std::endl;
     
     Camera camera{};
@@ -148,11 +148,22 @@ void VulkanApp::run() {
             // render
             vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
             
-            // Check camera position and render globe
-            skyboxSystem->render(frameInfo, viewerObject.getTransform().translation);
-            
-            renderSystem->renderGameObjects(frameInfo);
-            pointLightSystem->render(frameInfo);
+            // Conditional rendering for the globe system
+            const glm::vec3 globePosition = {0.f, 0.f, 0.f}; // Assuming globe is at origin
+            const float globeScale = 100.f; // The radius of the globe
+            const bool cameraIsInsideGlobe = glm::distance(viewerObject.getTransform().translation, globePosition) < globeScale;
+
+            if (cameraIsInsideGlobe) {
+                // Render globe first as a background
+                globeSystem->render(frameInfo, viewerObject.getTransform().translation);
+                renderSystem->renderGameObjects(frameInfo);
+                pointLightSystem->render(frameInfo);
+            } else {
+                // Render opaque objects first, then the translucent globe
+                renderSystem->renderGameObjects(frameInfo);
+                pointLightSystem->render(frameInfo);
+                globeSystem->render(frameInfo, viewerObject.getTransform().translation);
+            }
 
             vulkanRenderer.endSwapChainRenderPass(commandBuffer);
             vulkanRenderer.endFrame();
@@ -171,7 +182,7 @@ void VulkanApp::loadGameObjects() {
     tree.getTransform().scale = { .05f, .05f, .05f };
     gameObjects.emplace(tree.getId(), std::move(tree));
 
-    vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
+    vulkanModel = VulkanModel::createModelFromFile(device, "models/Sphere.obj");
     auto coloredCube = GameObject::createGameObject();
     coloredCube.setModel(vulkanModel);
     coloredCube.getTransform().translation = { 1.5f, 0.7f, .0f };

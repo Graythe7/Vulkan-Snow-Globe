@@ -15,7 +15,7 @@ namespace rtg{
 // Forward declarations to resolve undeclared identifier errors
 class RenderSystem;
 class PointLightSystem;
-class SkyboxSystem;
+class GlobeSystem;
 
 class VulkanApp final {
  public:
@@ -46,6 +46,6 @@ class VulkanApp final {
     // FIX: Make render systems members of the class
     std::unique_ptr<RenderSystem> renderSystem;
     std::unique_ptr<PointLightSystem> pointLightSystem;
-    std::unique_ptr<SkyboxSystem> skyboxSystem;
+    std::unique_ptr<GlobeSystem> globeSystem;
 };
 } // namespace rtg

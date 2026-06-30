@@ -1,4 +1,4 @@
-#include "SkyboxSystem.hpp"
+#include "GlobeSystem.hpp"
 #include "VulkanPipeline.hpp" // Make sure to include this
 #include "VulkanTexture.hpp"
 
@@ -12,11 +12,11 @@
 
 namespace rtg {
 
-struct SkyboxPushConstantData {
+struct GlobePushConstantData {
     glm::mat4 modelMatrix{1.f};
 };
 
-SkyboxSystem::SkyboxSystem(
+GlobeSystem::GlobeSystem(
     VulkanDevice &device, 
     VkRenderPass renderPass, 
     VkDescriptorSetLayout globalSetLayout,
@@ -26,15 +26,15 @@ SkyboxSystem::SkyboxSystem(
     createPipeline(renderPass);
 }
 
-SkyboxSystem::~SkyboxSystem() {
+GlobeSystem::~GlobeSystem() {
     vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
 }
 
-void SkyboxSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout) {
+void GlobeSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout) {
     VkPushConstantRange pushConstantRange{};
     pushConstantRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
     pushConstantRange.offset = 0;
-    pushConstantRange.size = sizeof(SkyboxPushConstantData);
+    pushConstantRange.size = sizeof(GlobePushConstantData);
 
     std::vector<VkDescriptorSetLayout> descriptorSetLayouts{globalSetLayout, textureSetLayout};
 
@@ -46,36 +46,49 @@ void SkyboxSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, V
     pipelineLayoutInfo.pPushConstantRanges = &pushConstantRange;
 
     if (vkCreatePipelineLayout(device.getDevice(), &pipelineLayoutInfo, nullptr, &pipelineLayout) != VK_SUCCESS) {
-        throw std::runtime_error("failed to create skybox pipeline layout!");
+        throw std::runtime_error("failed to create globe pipeline layout!");
     }
 }
 
-void SkyboxSystem::loadSkybox(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool) {
-    skyboxModel = VulkanModel::createModelFromFile(device, modelPath);
-    skyboxTexture = std::make_unique<VulkanTexture>(device, texturePath);
-    skyboxTexture->buildDescriptorSet(textureSetLayout, pool);
+void GlobeSystem::loadGlobe(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool) {
+    globeModel = VulkanModel::createModelFromFile(device, modelPath);
+    globeTexture = std::make_unique<VulkanTexture>(device, texturePath);
+    globeTexture->buildDescriptorSet(textureSetLayout, pool);
 }
 
-void SkyboxSystem::createPipeline(VkRenderPass renderPass) {
+void GlobeSystem::createPipeline(VkRenderPass renderPass) {
     assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
 
     PipelineConfigInfo pipelineConfig{};
     VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);
-    pipelineConfig.depthStencilInfo.depthWriteEnable = VK_FALSE;
-    pipelineConfig.depthStencilInfo.depthCompareOp = VK_COMPARE_OP_LESS_OR_EQUAL;
     pipelineConfig.renderPass = renderPass;
     pipelineConfig.pipelineLayout = pipelineLayout;
+    pipelineConfig.depthStencilInfo.depthCompareOp = VK_COMPARE_OP_LESS_OR_EQUAL;
     
-    // Inside pipeline
+    // Inside pipeline: Opaque from inside, rendered as a background
+    pipelineConfig.depthStencilInfo.depthWriteEnable = VK_FALSE;
     pipelineConfig.rasterizationInfo.cullMode = VK_CULL_MODE_FRONT_BIT; // Render inside of the sphere
+    pipelineConfig.colorBlendAttachment.blendEnable = VK_FALSE;
+
     insidePipeline = std::make_unique<VulkanPipeline>(
         device,
         "shaders/skybox.vert.spv",
         "shaders/skybox.frag.spv",
         pipelineConfig);
 
-    // Outside pipeline
+    // Outside pipeline: Translucent glass shell
+    pipelineConfig.depthStencilInfo.depthWriteEnable = VK_TRUE; // Write to depth buffer
     pipelineConfig.rasterizationInfo.cullMode = VK_CULL_MODE_BACK_BIT; // Render outside of the sphere
+    
+    // Enable and configure alpha blending
+    pipelineConfig.colorBlendAttachment.blendEnable = VK_TRUE;
+    pipelineConfig.colorBlendAttachment.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
+    pipelineConfig.colorBlendAttachment.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+    pipelineConfig.colorBlendAttachment.colorBlendOp = VK_BLEND_OP_ADD;
+    pipelineConfig.colorBlendAttachment.srcAlphaBlendFactor = VK_BLEND_FACTOR_ONE;
+    pipelineConfig.colorBlendAttachment.dstAlphaBlendFactor = VK_BLEND_FACTOR_ZERO;
+    pipelineConfig.colorBlendAttachment.alphaBlendOp = VK_BLEND_OP_ADD;
+
     outsidePipeline = std::make_unique<VulkanPipeline>(
         device,
         "shaders/skybox.vert.spv",
@@ -83,15 +96,15 @@ void SkyboxSystem::createPipeline(VkRenderPass renderPass) {
         pipelineConfig);
 }
 
-void SkyboxSystem::setScale(float scale) {
+void GlobeSystem::setScale(float scale) {
     m_scale = scale;
 }
 
-void SkyboxSystem::setPosition(const glm::vec3& position) {
+void GlobeSystem::setPosition(const glm::vec3& position) {
     m_position = position;
 }
 
-void SkyboxSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) const {
+void GlobeSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) const {
     if (glm::distance(cameraPosition, m_position) < m_scale) {
         insidePipeline->bind(frameInfo.commandBuffer);
     } else {
@@ -109,7 +122,7 @@ void SkyboxSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition)
 
     // Bind descriptor set 1 (Texture)
     // This part assumes GameObject has a way to get its texture descriptor set
-    VkDescriptorSet textureDescriptorSet = skyboxTexture->getDescriptorSet();
+    VkDescriptorSet textureDescriptorSet = globeTexture->getDescriptorSet();
     if (textureDescriptorSet == VK_NULL_HANDLE) {
         // Don't render if the globe doesn't have a texture set.
         // This could be changed to a default texture later.
@@ -125,7 +138,7 @@ void SkyboxSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition)
         0, nullptr);
 
     // Push constants
-    SkyboxPushConstantData push{};
+    GlobePushConstantData push{};
     glm::mat4 modelMatrix = glm::translate(glm::mat4(1.0f), m_position);
     modelMatrix = glm::scale(modelMatrix, glm::vec3(m_scale));
     push.modelMatrix = modelMatrix;
@@ -135,13 +148,13 @@ void SkyboxSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition)
         pipelineLayout,
         VK_SHADER_STAGE_VERTEX_BIT,
         0,
-        sizeof(SkyboxPushConstantData),
+        sizeof(GlobePushConstantData),
         &push);
 
     // Bind model and draw
-    if (skyboxModel) {
-        skyboxModel->bind(frameInfo.commandBuffer);
-        skyboxModel->draw(frameInfo.commandBuffer);
+    if (globeModel) {
+        globeModel->bind(frameInfo.commandBuffer);
+        globeModel->draw(frameInfo.commandBuffer);
     }
 }
 
