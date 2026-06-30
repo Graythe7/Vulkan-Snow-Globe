@@ -83,8 +83,16 @@ void SkyboxSystem::createPipeline(VkRenderPass renderPass) {
         pipelineConfig);
 }
 
+void SkyboxSystem::setScale(float scale) {
+    m_scale = scale;
+}
+
+void SkyboxSystem::setPosition(const glm::vec3& position) {
+    m_position = position;
+}
+
 void SkyboxSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) const {
-    if (glm::length(cameraPosition) < getGlobeRadius()) {
+    if (glm::distance(cameraPosition, m_position) < m_scale) {
         insidePipeline->bind(frameInfo.commandBuffer);
     } else {
         outsidePipeline->bind(frameInfo.commandBuffer);
@@ -118,7 +126,9 @@ void SkyboxSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition)
 
     // Push constants
     SkyboxPushConstantData push{};
-    push.modelMatrix = glm::scale(glm::mat4(1.0f), glm::vec3{getGlobeRadius()});
+    glm::mat4 modelMatrix = glm::translate(glm::mat4(1.0f), m_position);
+    modelMatrix = glm::scale(modelMatrix, glm::vec3(m_scale));
+    push.modelMatrix = modelMatrix;
 
     vkCmdPushConstants(
         frameInfo.commandBuffer,

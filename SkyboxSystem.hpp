@@ -25,7 +25,9 @@ public:
 
     void loadSkybox(const std::string& modelPath, const std::string& texturePath, DescriptorSetLayout& textureSetLayout, DescriptorPool& pool);
     void render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) const;
-    float getGlobeRadius() const { return 10.f; }
+
+    void setScale(float scale);
+    void setPosition(const glm::vec3& position);
 
 private:
     void createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout);
@@ -38,5 +40,8 @@ private:
 
     std::shared_ptr<VulkanModel> skyboxModel;
     std::unique_ptr<VulkanTexture> skyboxTexture;
+
+    float m_scale{10.f};
+    glm::vec3 m_position{0.f, 0.f, 0.f};
 };
 } // namespace rtg

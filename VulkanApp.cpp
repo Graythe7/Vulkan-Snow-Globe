@@ -101,6 +101,7 @@ void VulkanApp::run() {
 
     std::cout << "Loading Skybox assets..." << std::endl;
     skyboxSystem->loadSkybox("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
+    skyboxSystem->setScale(10.f);
     std::cout << "Initialization successful!" << std::endl;
     
     Camera camera{};
@@ -148,7 +149,6 @@ void VulkanApp::run() {
             vulkanRenderer.beginSwapChainRenderPass(commandBuffer);
             
             // Check camera position and render globe
-            float globeRadius = skyboxSystem->getGlobeRadius();
             skyboxSystem->render(frameInfo, viewerObject.getTransform().translation);
             
             renderSystem->renderGameObjects(frameInfo);
