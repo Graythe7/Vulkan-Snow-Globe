@@ -91,8 +91,8 @@ void GlobeSystem::createPipeline(VkRenderPass renderPass) {
 
     outsidePipeline = std::make_unique<VulkanPipeline>(
         device,
-        "shaders/simple_shader.vert.spv",
-        "shaders/simple_shader.frag.spv",
+        "shaders/translucent_globe.vert.spv",
+        "shaders/translucent_globe.frag.spv",
         pipelineConfig);
 }
 
