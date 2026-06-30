@@ -3,7 +3,6 @@
 #include "VulkanDevice.hpp"
 #include "VulkanModel.hpp"
 #include "FrameInfo.hpp"
-#include "GameObject.hpp"
 #include "VulkanTexture.hpp"
 
 #include <memory>
@@ -28,6 +27,7 @@ public:
 
     void setScale(float scale);
     void setPosition(const glm::vec3& position);
+    float getScale() const { return m_scale; }
 
 private:
     void createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout);
@@ -41,7 +41,7 @@ private:
     std::shared_ptr<VulkanModel> globeModel;
     std::unique_ptr<VulkanTexture> globeTexture;
 
-    float m_scale{10.f};
+    float m_scale{5.f};
     glm::vec3 m_position{0.f, 0.f, 0.f};
 };
 } // namespace rtg

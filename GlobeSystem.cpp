@@ -1,5 +1,5 @@
 #include "GlobeSystem.hpp"
-#include "VulkanPipeline.hpp" // Make sure to include this
+#include "VulkanPipeline.hpp" 
 #include "VulkanTexture.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -72,8 +72,8 @@ void GlobeSystem::createPipeline(VkRenderPass renderPass) {
 
     insidePipeline = std::make_unique<VulkanPipeline>(
         device,
-        "shaders/skybox.vert.spv",
-        "shaders/skybox.frag.spv",
+        "shaders/globe.vert.spv",
+        "shaders/globe.frag.spv",
         pipelineConfig);
 
     // Outside pipeline: Translucent glass shell

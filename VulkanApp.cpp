@@ -25,7 +25,7 @@ struct GlobalUbo {
   glm::mat4 projection{1.f};
   glm::mat4 view{1.f};
   glm::vec4 ambientLightColor{1.f, 1.f, 1.f, .02f};  // w is intensity
-  glm::vec3 lightPosition{1.f};
+  glm::vec3 lightPosition{3.f};
   alignas(16) glm::vec4 lightColor{1.f};  // w is light intensity
 };
 
@@ -150,7 +150,7 @@ void VulkanApp::run() {
             
             // Conditional rendering for the globe system
             const glm::vec3 globePosition = {0.f, 0.f, 0.f}; // Assuming globe is at origin
-            const float globeScale = 100.f; // The radius of the globe
+            const float globeScale = globeSystem->getScale(); // The radius of the globe
             const bool cameraIsInsideGlobe = glm::distance(viewerObject.getTransform().translation, globePosition) < globeScale;
 
             if (cameraIsInsideGlobe) {
@@ -182,7 +182,7 @@ void VulkanApp::loadGameObjects() {
     tree.getTransform().scale = { .05f, .05f, .05f };
     gameObjects.emplace(tree.getId(), std::move(tree));
 
-    vulkanModel = VulkanModel::createModelFromFile(device, "models/Sphere.obj");
+    vulkanModel = VulkanModel::createModelFromFile(device, "models/colored_cube.obj");
     auto coloredCube = GameObject::createGameObject();
     coloredCube.setModel(vulkanModel);
     coloredCube.getTransform().translation = { 1.5f, 0.7f, .0f };

@@ -128,8 +128,8 @@ set(SHADER_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.frag"
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/skybox.vert"
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/skybox.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/globe.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/globe.frag"
 )
 
 # Output directory for compiled SPV shaders
