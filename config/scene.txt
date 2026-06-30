@@ -1,9 +1,0 @@
-# Desert Scene Configuration
-# Format: ModelPath TexturePath PosX PosY PosZ Scale RotationY
-
-
-# The Ground Plane
-models/ground.obj textures/red_soil.png 0.0 0.0 0.0 1.0 0.0
-
-# The LowPoly Tree
-#models/tree.obj 0.0 0.0 0.0 1.0 0.0
