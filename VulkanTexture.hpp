@@ -1,8 +1,10 @@
 #pragma once
 
+#include "Descriptors.hpp"
 #include "VulkanDevice.hpp"
 #include <string>
 
+namespace rtg {
 class VulkanTexture {
 public:
     VulkanTexture(VulkanDevice& device, const std::string& filePath);
@@ -14,6 +16,11 @@ public:
 
     VkImageView getImageView() const { return textureImageView; }
     VkSampler getSampler() const { return textureSampler; }
+    VkDescriptorSet getDescriptorSet() const { return descriptorSet; }
+
+    VkDescriptorImageInfo descriptorInfo() const;
+
+    void buildDescriptorSet(DescriptorSetLayout& layout, DescriptorPool& pool);
 
 private:
     VulkanDevice& vulkanDevice;
@@ -22,6 +29,7 @@ private:
     VkDeviceMemory textureImageMemory = VK_NULL_HANDLE;
     VkImageView textureImageView = VK_NULL_HANDLE;
     VkSampler textureSampler = VK_NULL_HANDLE;
+    VkDescriptorSet descriptorSet = VK_NULL_HANDLE;
 
     // Helper utilities to isolate complex raw Vulkan image layouts
     void createImage(uint32_t width, uint32_t height, VkFormat format, VkImageTiling tiling,
@@ -32,3 +40,4 @@ private:
     void createTextureSampler();
     uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties);
 };
+} // namespace rtg

@@ -5,18 +5,25 @@
 #include "GameObject.hpp"
 #include "VulkanRenderer.hpp"
 #include "VulkanWindow.hpp"
+#include "VulkanTexture.hpp"
 
 #include <memory>
 #include <vector>
 
 namespace rtg{
+
+// Forward declarations to resolve undeclared identifier errors
+class RenderSystem;
+class PointLightSystem;
+class GlobeSystem;
+
 class VulkanApp final {
  public:
   static constexpr int WIDTH = 800;
   static constexpr int HEIGHT = 600;
 
   VulkanApp();
-  ~VulkanApp() = default;
+  ~VulkanApp();
 
   VulkanApp(const VulkanApp &) = delete;
   VulkanApp &operator=(const VulkanApp &) = delete;
@@ -25,6 +32,7 @@ class VulkanApp final {
 
  private:
     void loadGameObjects();
+    void cleanup();
 
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
     VulkanDevice device{window};
@@ -34,5 +42,10 @@ class VulkanApp final {
     // order of declarations matters
     std::unique_ptr<DescriptorPool> globalPool{};
     GameObject::Map gameObjects{};
+
+    // FIX: Make render systems members of the class
+    std::unique_ptr<RenderSystem> renderSystem;
+    std::unique_ptr<PointLightSystem> pointLightSystem;
+    std::unique_ptr<GlobeSystem> globeSystem;
 };
 } // namespace rtg
