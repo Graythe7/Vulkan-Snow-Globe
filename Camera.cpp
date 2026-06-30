@@ -1,6 +1,5 @@
 #include "Camera.hpp"
-
-//#include <glm/gtc/matrix_transform.hpp>
+#include "GameObject.hpp"
 
 #include <cassert>
 #include <limits>
@@ -73,5 +72,19 @@ void Camera::setViewYXZ(const glm::vec3& position, const glm::vec3& rotation) {
 
     updateViewMatrix(viewMatrix, u, v, w, position);
     this->position = position;
+}
+
+//Camera C1 
+void Camera::setViewGlobe(const glm::vec3& globePosition, float globeRadius) {
+    // Position the camera outside the globe to get a full view, looking at its center
+    glm::vec3 cameraPosition = globePosition + glm::vec3(0.f, -1.f, -globeRadius * 2.5f);
+    setViewTarget(cameraPosition, globePosition, glm::vec3(0.f, -1.f, 0.f));
+}
+
+//Camera C3
+void Camera::setViewCloseUp(const GameObject& target, const glm::vec3& offset) {
+    const glm::vec3 targetPosition = target.getTransform().translation;
+    const glm::vec3 cameraPosition = targetPosition + offset;
+    setViewTarget(cameraPosition, targetPosition, glm::vec3(0.f, -2.f, 1.f));
 }
 } // namespace rtg

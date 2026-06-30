@@ -24,6 +24,8 @@
 
 namespace rtg{
 
+enum class CameraMode { OVERVIEW, NAVIGATION, CLOSE_UP };
+
 struct GlobalUbo {
   glm::mat4 projection{1.f};
   glm::mat4 view{1.f};
@@ -108,24 +110,63 @@ void VulkanApp::run() {
     std::cout << "Initialization successful!" << std::endl;
     
     Camera camera{};
-
+    CameraMode currentCameraMode = CameraMode::NAVIGATION; // C2 is default
+ 
     auto viewerObject = GameObject::createGameObject();
-    viewerObject.getTransform().translation.z = -15.f;
-
+    // C2: Set initial position for navigation camera near a "tree"
+    // We'll just pick the first object from our loaded objects.
+    if (!gameObjects.empty()) {
+        viewerObject.getTransform().translation = gameObjects.begin()->second.getTransform().translation;
+        viewerObject.getTransform().translation.z -= 3.f; // Move back a bit to see it
+    } else {
+        viewerObject.getTransform().translation.z = -2.5f;
+    }
+ 
+    // C3: Select a target for the close-up camera
+    GameObject* closeUpTarget = nullptr;
+    if (!gameObjects.empty()) {
+        // Let's target the first object
+        closeUpTarget = &gameObjects.begin()->second;
+    }
+ 
     const MovementController cameraController{};
-
+ 
     auto currentTime = std::chrono::high_resolution_clock::now();
-
+ 
     while (!window.shouldClose()) {
         glfwPollEvents();
+
+        // Camera switching with keys 1, 2, 3
+        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_1) == GLFW_PRESS) {
+            currentCameraMode = CameraMode::OVERVIEW;
+        }
+        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_2) == GLFW_PRESS) {
+            currentCameraMode = CameraMode::NAVIGATION;
+        }
+        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_3) == GLFW_PRESS && closeUpTarget != nullptr) {
+            currentCameraMode = CameraMode::CLOSE_UP;
+        }
 
         const auto newTime = std::chrono::high_resolution_clock::now();
         const float frameTime =
             std::chrono::duration<float, std::chrono::seconds::period>(newTime - currentTime).count();
         currentTime = newTime;
 
-        cameraController.moveInPlaneXZ(window.getGLFWwindow(), frameTime, viewerObject);
-        camera.setViewYXZ(viewerObject.getTransform().translation, viewerObject.getTransform().rotation);
+        // Update camera based on mode
+        switch (currentCameraMode) {
+            case CameraMode::OVERVIEW: // C1
+                camera.setViewGlobe({0.f, 0.f, 0.f}, globeSystem->getScale());
+                break;
+            case CameraMode::NAVIGATION: // C2
+                cameraController.moveInPlaneXZ(window.getGLFWwindow(), frameTime, viewerObject);
+                camera.setViewYXZ(viewerObject.getTransform().translation, viewerObject.getTransform().rotation);
+                break;
+            case CameraMode::CLOSE_UP: // C3
+                if (closeUpTarget) {
+                    camera.setViewCloseUp(*closeUpTarget);
+                }
+                break;
+        }
 
         const float aspect = vulkanRenderer.getAspectRatio();
         // Increase far plane to ensure the 200-diameter globe is visible
