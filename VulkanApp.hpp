@@ -47,7 +47,6 @@ class VulkanApp final {
     GameObject::Map gameObjects{};
 
     std::unique_ptr<RenderSystem> renderSystem;
-    //std::unique_ptr<PointLightSystem> pointLightSystem;
     std::unique_ptr<GlobeSystem> globeSystem;
     std::unique_ptr<DayNightCycleSystem> dayNightCycleSystem;
 

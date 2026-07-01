@@ -14,7 +14,7 @@ classDiagram
         -vulkanRenderer : VulkanRenderer
         -globalPool : unique_ptr~DescriptorPool~
         -renderSystem : unique_ptr~RenderSystem~
-        -pointLightSystem : unique_ptr~PointLightSystem~
+        -DayNightCycleSystem: unique_ptr~DayNightCycleSystem~
         -globeSystem : unique_ptr~GlobeSystem~
         -gameObjects : vector~GameObject~
         +VulkanApp()
@@ -75,14 +75,6 @@ classDiagram
         -createPipeline(renderPass: VkRenderPass) void
     }
 
-    class PointLightSystem {
-        -vulkanDevice : VulkanDevice&
-        -vulkanPipeline : unique_ptr~VulkanPipeline~
-        -pipelineLayout : VkPipelineLayout
-        +PointLightSystem(device: VulkanDevice&, renderPass: VkRenderPass, globalSetLayout: VkDescriptorSetLayout)
-        +render(frameInfo: FrameInfo&) void
-    }
-
     class GlobeSystem {
         -device : VulkanDevice&
         -insidePipeline : unique_ptr~VulkanPipeline~
@@ -96,6 +88,28 @@ classDiagram
         +loadGlobe(modelPath: string, texturePath: string, layout: DescriptorSetLayout&, pool: DescriptorPool&) void
         +render(frameInfo: FrameInfo&, cameraPosition: const glm::vec3&) const void
         +getScale() float
+    }
+
+    class DayNightCycleSystem {
+        -m_timeOfDay : float
+        -m_timeSpeedFactor : float
+        -m_cycleDuration : float
+        +DayNightCycleSystem()
+        +update(frameTime: float, ubo: GlobalUbo&) void
+        +increaseTimeSpeed(factor: float) void
+        +decreaseTimeSpeed(factor: float) void
+    }
+
+    class GlobalUbo {
+        +projection : glm::mat4
+        +view : glm::mat4
+        +ambientLightColor : glm::vec4
+        +sunPosition : glm::vec3
+        +sunDirection : glm::vec3
+        +sunColor : glm::vec4
+        +moonPosition : glm::vec3
+        +moonDirection : glm::vec3
+        +moonColor : glm::vec4
     }
 
     class VulkanTexture {
@@ -270,7 +284,6 @@ classDiagram
     VulkanApp *-- VulkanRenderer : contains
     VulkanApp *-- GameObject : aggregates asset list (vector)
     VulkanApp *-- RenderSystem : executes main render pass
-    VulkanApp *-- PointLightSystem : executes light rendering
     VulkanApp *-- GlobeSystem : executes conditional background/foreground pass
     VulkanApp *-- AppController : contains (Composition)
 
@@ -278,15 +291,17 @@ classDiagram
     VulkanApp ..> MovementController : processes navigation on stack
     VulkanApp ..> GameObject : creates viewerObject instance on stack
     VulkanApp ..> RenderSystem : instantiates inside loop execution scope
+    VulkanApp ..> DayNightCycleSystem : instantiates on stack in run()
+    VulkanApp ..> GlobalUbo : structures CPU framing memory pages
 
     VulkanApp *-- Buffer : allocates globalUboBuffer (Uniform Buffer Layer)
     VulkanApp ..> FrameInfo : constructs packet on stack per iteration
-    VulkanApp ..> GlobalUbo : structures CPU frame memory
     VulkanApp *-- DescriptorPool : owns context resources (unique_ptr)
     VulkanApp ..> DescriptorSetLayout : defines layout topologies using Builder
     VulkanApp ..> DescriptorWriter : handles variable data registration sequences
 
     AppController ..> VulkanApp : modifies control state flags (Dependency)
+    AppController ..> DayNightCycleSystem : manipulates time factors (Dependency)
     MovementController ..> GameObject : updates structural translation nodes (Dependency)
     
     GameObject *-- TransformComponent : contains
@@ -299,7 +314,7 @@ classDiagram
     RenderSystem ..> FrameInfo : consumes transformation pipelines (Dependency)
     RenderSystem ..> DescriptorSetLayout : pipeline layout definitions (Dependency)
 
-    PointLightSystem ..> FrameInfo : additive light billboard pass (Dependency)
+    DayNightCycleSystem ..> GlobalUbo : mutates planetary rendering components (Dependency)
 
     GlobeSystem *-- VulkanTexture : encapsulates image sampler resources (unique_ptr)
     GlobeSystem --> VulkanModel : shares geometry allocations (shared_ptr)
