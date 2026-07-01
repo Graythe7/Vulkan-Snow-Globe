@@ -70,13 +70,15 @@ add_executable(
     "FrameInfo.hpp"
     "Descriptors.hpp"
     "Descriptors.cpp"
-    "PointLightSystem.hpp"
-    "PointLightSystem.cpp"
+    # "PointLightSystem.hpp"
+    # "PointLightSystem.cpp"
     "GlobeSystem.hpp"
     "GlobeSystem.cpp"
-    #"config/scene.txt"
     "VulkanTexture.hpp"
     "VulkanTexture.cpp"
+    "DayNightCycleSystem.hpp"
+    "DayNightCycleSystem.cpp"
+    "GlobalUbo.hpp"
     )
 
 # --- Automate Runtime Asset Synchronization (POST-BUILD) ---
