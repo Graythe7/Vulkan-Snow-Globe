@@ -142,15 +142,18 @@ void VulkanApp::run() {
     while (!window.shouldClose()) {
         glfwPollEvents();
 
-        // Camera switching with keys 1, 2, 3
-        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_1) == GLFW_PRESS) {
-            currentCameraMode = CameraMode::OVERVIEW;
+        // Camera switching with keys 1/F1, 2/F2, 3/F3
+        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_1) == GLFW_PRESS ||
+            glfwGetKey(window.getGLFWwindow(), GLFW_KEY_F1) == GLFW_PRESS) {
+            currentCameraMode = CameraMode::OVERVIEW; // C1
         }
-        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_2) == GLFW_PRESS) {
-            currentCameraMode = CameraMode::NAVIGATION;
+        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_2) == GLFW_PRESS ||
+            glfwGetKey(window.getGLFWwindow(), GLFW_KEY_F2) == GLFW_PRESS) {
+            currentCameraMode = CameraMode::NAVIGATION; // C2
         }
-        if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_3) == GLFW_PRESS && closeUpTarget != nullptr) {
-            currentCameraMode = CameraMode::CLOSE_UP;
+        if ((glfwGetKey(window.getGLFWwindow(), GLFW_KEY_3) == GLFW_PRESS ||
+             glfwGetKey(window.getGLFWwindow(), GLFW_KEY_F3) == GLFW_PRESS) && closeUpTarget != nullptr) {
+            currentCameraMode = CameraMode::CLOSE_UP; // C3
         }
 
         const auto newTime = std::chrono::high_resolution_clock::now();
