@@ -12,6 +12,7 @@
 
 #include <memory>
 #include <unordered_map>
+#include <string>
 
 namespace rtg {
 
@@ -45,6 +46,9 @@ public:
     std::shared_ptr<VulkanModel> getModel() const { return model; }
     void setModel(std::shared_ptr<VulkanModel> newModel) { model = newModel; }
 
+    const std::string& getModelPath() const { return modelPath; }
+    void setModelPath(const std::string& path) { modelPath = path; }
+
     // Color Accessors
     const glm::vec3& getColor() const { return color; }
     void setColor(const glm::vec3& newColor) { color = newColor; }
@@ -58,6 +62,7 @@ private:
     explicit GameObject(id_t objId) : id{objId} {}
     id_t id;
 
+    std::string modelPath{};
     std::shared_ptr<VulkanModel> model{};
     glm::vec3 color{};
     TransformComponent transform{};

@@ -124,9 +124,15 @@ void VulkanApp::run() {
  
     // C3: Select a target for the close-up camera
     GameObject* closeUpTarget = nullptr;
-    if (!gameObjects.empty()) {
-        // Let's target the first object
-        closeUpTarget = &gameObjects.begin()->second;
+    // To target a specific object, you can find it by its ID.
+    // The IDs are assigned in the order objects are loaded from the config file, starting from 0.
+    // For example, to target the second object loaded (ID 1):
+    const GameObject::id_t targetId = 1;
+    auto it = gameObjects.find(targetId);
+    if (it != gameObjects.end()) {
+        closeUpTarget = &it->second;
+        std::cout << "Close-up camera target (C3) is object ID " << targetId
+                  << ", using model: " << closeUpTarget->getModelPath() << std::endl;
     }
  
     const MovementController cameraController{};
@@ -243,6 +249,7 @@ void VulkanApp::loadGameObjects() {
         std::shared_ptr<VulkanModel> vulkanModel = VulkanModel::createModelFromFile(device, modelPath);
         auto gameObject = GameObject::createGameObject();
         gameObject.setModel(vulkanModel);
+        gameObject.setModelPath(modelPath);
         auto& transform = gameObject.getTransform();
         transform.translation = translation;
         transform.scale = scale;
