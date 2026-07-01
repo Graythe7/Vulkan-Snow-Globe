@@ -6,6 +6,7 @@
 #include "VulkanRenderer.hpp"
 #include "VulkanWindow.hpp"
 #include "VulkanTexture.hpp"
+#include "AppController.hpp"
 
 #include <memory>
 #include <vector>
@@ -29,6 +30,7 @@ class VulkanApp final {
   VulkanApp &operator=(const VulkanApp &) = delete;
 
   void run();
+  void reset() { m_resetFlag = true; }
 
  private:
     void loadGameObjects();
@@ -47,5 +49,8 @@ class VulkanApp final {
     std::unique_ptr<RenderSystem> renderSystem;
     std::unique_ptr<PointLightSystem> pointLightSystem;
     std::unique_ptr<GlobeSystem> globeSystem;
+
+    AppController appController{};
+    bool m_resetFlag = false;
 };
 } // namespace rtg

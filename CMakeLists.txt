@@ -61,6 +61,8 @@ add_executable(
     "Camera.cpp"
     "MovementController.hpp"
     "MovementController.cpp"
+    "AppController.hpp"
+    "AppController.cpp"
     "GameObject.hpp"
     "GameObject.cpp"
     "Buffer.hpp"
