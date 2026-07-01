@@ -5,6 +5,8 @@
 #include "RenderSystem.hpp"
 #include "PointLightSystem.hpp"
 #include "GlobeSystem.hpp"
+#include "DayNightCycleSystem.hpp"
+#include "GlobalUbo.hpp"
 #include "VulkanTexture.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -25,14 +27,6 @@ namespace rtg{
 
 enum class CameraMode { OVERVIEW, NAVIGATION, CLOSE_UP };
 
-struct GlobalUbo {
-  glm::mat4 projection{1.f};
-  glm::mat4 view{1.f};
-  glm::vec4 ambientLightColor{1.f, 1.f, 1.f, .02f};  // w is intensity
-  glm::vec3 lightPosition{3.f};
-  alignas(16) glm::vec4 lightColor{1.f};  // w is light intensity
-};
-
 VulkanApp::VulkanApp() {
   globalPool =
     DescriptorPool::Builder(device)
@@ -40,6 +34,8 @@ VulkanApp::VulkanApp() {
         .addPoolSize(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VulkanSwapchain::MAX_FRAMES_IN_FLIGHT)
         .addPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 10)
         .build();
+  
+  dayNightCycleSystem = std::make_unique<DayNightCycleSystem>();
   loadGameObjects();
 }
 
@@ -150,7 +146,7 @@ void VulkanApp::run() {
         }
 
         glfwPollEvents();
-        appController.processInput(*this, window.getGLFWwindow());
+        appController.processInput(*this, *dayNightCycleSystem, window.getGLFWwindow());
 
         // Camera switching with keys 1/F1, 2/F2, 3/F3
         if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_1) == GLFW_PRESS ||
@@ -205,6 +201,7 @@ void VulkanApp::run() {
             GlobalUbo ubo{};
             ubo.projection = camera.getProjection();
             ubo.view = camera.getView();
+            dayNightCycleSystem->update(frameTime, ubo);
             uboBuffers[frameIndex]->writeToBuffer(&ubo);
             uboBuffers[frameIndex]->flush();
 
