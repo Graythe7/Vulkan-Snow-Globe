@@ -46,9 +46,8 @@ class VulkanApp final {
     std::unique_ptr<DescriptorPool> globalPool{};
     GameObject::Map gameObjects{};
 
-    // FIX: Make render systems members of the class
     std::unique_ptr<RenderSystem> renderSystem;
-    std::unique_ptr<PointLightSystem> pointLightSystem;
+    //std::unique_ptr<PointLightSystem> pointLightSystem;
     std::unique_ptr<GlobeSystem> globeSystem;
     std::unique_ptr<DayNightCycleSystem> dayNightCycleSystem;
 

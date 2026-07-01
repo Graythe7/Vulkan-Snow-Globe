@@ -26,6 +26,10 @@ void DayNightCycleSystem::update(float frameTime, GlobalUbo& ubo) {
     // angle = 3PI/2  -> sunrise (sun from east, -X direction)
     ubo.lightDirection = glm::normalize(glm::vec3(sin(angle), -cos(angle), -0.2f));
 
+    // Position the light source object (sun/moon visualization) outside the globe
+    const float globeRadius = 100.f; // As per lab description
+    ubo.lightPosition = ubo.lightDirection * -(globeRadius + 300.f);
+
     // Day factor is 1.0 at noon and 0.0 at midnight
     const float dayFactor = glm::clamp(cos(angle), 0.0f, 1.0f);
 

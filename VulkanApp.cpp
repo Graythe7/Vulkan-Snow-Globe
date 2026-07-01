@@ -3,7 +3,7 @@
 #include "Buffer.hpp"
 #include "Camera.hpp"
 #include "RenderSystem.hpp"
-#include "PointLightSystem.hpp"
+//#include "PointLightSystem.hpp"
 #include "GlobeSystem.hpp"
 #include "DayNightCycleSystem.hpp"
 #include "GlobalUbo.hpp"
@@ -80,29 +80,25 @@ void VulkanApp::run() {
             .build(globalDescriptorSets[i]);
     }
 
-    std::cout << "Initializing RenderSystem..." << std::endl;
     renderSystem = std::make_unique<RenderSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout());
 
-    std::cout << "Initializing PointLightSystem..." << std::endl;
-    pointLightSystem = std::make_unique<PointLightSystem>(
-        device,
-        vulkanRenderer.getSwapChainRenderPass(),
-        globalSetLayout->getDescriptorSetLayout());
+    //pointLightSystem = std::make_unique<PointLightSystem>(
+    //    device,
+    //    vulkanRenderer.getSwapChainRenderPass(),
+    //    globalSetLayout->getDescriptorSetLayout());
     
-    std::cout << "Initializing GlobeSystem..." << std::endl;
     globeSystem = std::make_unique<GlobeSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
 
-    std::cout << "Loading Globe assets..." << std::endl;
     globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
-    // The default scale is now 100.f for a 200-unit diameter, so no need to set it manually.
-    std::cout << "Initialization successful!" << std::endl;
+    globeSystem->setScale(100.f); // Set globe radius to 100 units (200 diameter)
+
     
     // These will be initialized/reset inside the loop
     Camera camera{};
@@ -119,14 +115,8 @@ void VulkanApp::run() {
             camera = Camera{};
             currentCameraMode = CameraMode::NAVIGATION; // C2 is default
             viewerObject = GameObject::createGameObject();
-            // C2: Set initial position for navigation camera near a "tree"
-            // We'll just pick the first object from our loaded objects.
-            if (!gameObjects.empty()) {
-                viewerObject.getTransform().translation = gameObjects.begin()->second.getTransform().translation;
-                viewerObject.getTransform().translation.z -= 3.f; // Move back a bit to see it
-            } else {
-                viewerObject.getTransform().translation.z = -2.5f;
-            }
+            // C2: Set initial position for navigation camera outside the globe.
+            viewerObject.getTransform().translation = {0.f, 0.f, -120.f};
         
             // C3: Select a target for the close-up camera
             closeUpTarget = nullptr;
@@ -217,11 +207,11 @@ void VulkanApp::run() {
                 // Render globe first as a background
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
                 renderSystem->renderGameObjects(frameInfo);
-                pointLightSystem->render(frameInfo);
+                //pointLightSystem->render(frameInfo);
             } else {
                 // Render opaque objects first, then the translucent globe
                 renderSystem->renderGameObjects(frameInfo);
-                pointLightSystem->render(frameInfo);
+                //pointLightSystem->render(frameInfo);
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
             }
 

@@ -33,7 +33,7 @@ public:
 
 private:
     KeyMappings keys{};
-    float moveSpeed{3.f};
-    float lookSpeed{1.5f};
+    float moveSpeed{50.f};
+    float lookSpeed{2.f};
 };
 } // namespace rtg
