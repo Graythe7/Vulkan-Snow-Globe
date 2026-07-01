@@ -10,6 +10,7 @@ classDiagram
         +static constexpr int HEIGHT = 600
         -window : VulkanWindow
         -device : VulkanDevice
+        -appController : AppController
         -vulkanRenderer : VulkanRenderer
         -globalPool : unique_ptr~DescriptorPool~
         -renderSystem : unique_ptr~RenderSystem~
@@ -56,6 +57,11 @@ classDiagram
         +moveSpeed : float
         +lookSpeed : float
         +moveInPlaneXZ(window: GLFWwindow*, dt: float, gameObject: GameObject&) void
+    }
+
+    class AppController {
+        -keys : KeyMappings
+        +processInput(app: VulkanApp&, window: GLFWwindow*) void
     }
 
     class RenderSystem {
@@ -266,9 +272,10 @@ classDiagram
     VulkanApp *-- RenderSystem : executes main render pass
     VulkanApp *-- PointLightSystem : executes light rendering
     VulkanApp *-- GlobeSystem : executes conditional background/foreground pass
+    VulkanApp *-- AppController : contains (Composition)
 
     VulkanApp ..> Camera : creates on stack & calculates projection
-    VulkanApp ..> MovementController : creates on stack
+    VulkanApp ..> MovementController : processes navigation on stack
     VulkanApp ..> GameObject : creates viewerObject instance on stack
     VulkanApp ..> RenderSystem : instantiates inside loop execution scope
 
@@ -279,8 +286,9 @@ classDiagram
     VulkanApp ..> DescriptorSetLayout : defines layout topologies using Builder
     VulkanApp ..> DescriptorWriter : handles variable data registration sequences
 
-    MovementController ..> GameObject : mutates transform (Dependency)
-
+    AppController ..> VulkanApp : modifies control state flags (Dependency)
+    MovementController ..> GameObject : updates structural translation nodes (Dependency)
+    
     GameObject *-- TransformComponent : contains
     GameObject --> VulkanModel : references shared geometry
     VulkanModel *-- Vertex : Nested Struct
