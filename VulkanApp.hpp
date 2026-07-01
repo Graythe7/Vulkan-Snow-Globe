@@ -17,6 +17,7 @@ namespace rtg{
 class RenderSystem;
 class PointLightSystem;
 class GlobeSystem;
+class DayNightCycleSystem;
 
 class VulkanApp final {
  public:
@@ -45,10 +46,10 @@ class VulkanApp final {
     std::unique_ptr<DescriptorPool> globalPool{};
     GameObject::Map gameObjects{};
 
-    // FIX: Make render systems members of the class
     std::unique_ptr<RenderSystem> renderSystem;
-    std::unique_ptr<PointLightSystem> pointLightSystem;
+    //std::unique_ptr<PointLightSystem> pointLightSystem;
     std::unique_ptr<GlobeSystem> globeSystem;
+    std::unique_ptr<DayNightCycleSystem> dayNightCycleSystem;
 
     AppController appController{};
     bool m_resetFlag = false;
