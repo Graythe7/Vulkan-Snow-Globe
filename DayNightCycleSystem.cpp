@@ -15,32 +15,40 @@ DayNightCycleSystem::DayNightCycleSystem() = default;
 void DayNightCycleSystem::update(float frameTime, GlobalUbo& ubo) {
     m_timeOfDay += frameTime * m_timeSpeedFactor;
 
-    const float timeInCycle = fmod(m_timeOfDay, m_cycleDuration);
-    const float angle = (timeInCycle / m_cycleDuration) * glm::two_pi<float>();
+    const float timeInCycle = fmod(m_timeOfDay, m_cycleDuration); 
+    const float sunAngle = (timeInCycle / m_cycleDuration) * glm::two_pi<float>();
+    const float moonAngle = sunAngle + glm::pi<float>();
 
-    // The sun/moon direction rotates around the world's Z-axis.
-    // This calculation assumes a Y-up world; the view matrix handles camera orientation.
-    // angle = 0      -> noon (sun from above, -Y direction)
-    // angle = PI/2   -> sunset (sun from west, +X direction)
-    // angle = PI     -> midnight (moon from below, +Y direction)
-    // angle = 3PI/2  -> sunrise (sun from east, -X direction)
-    ubo.lightDirection = glm::normalize(glm::vec3(sin(angle), -cos(angle), -0.2f));
+    // --- Sun ---
+    // The sun's direction rotates around the world's Z-axis.
+    ubo.sunDirection = glm::normalize(glm::vec3(sin(sunAngle), -cos(sunAngle), -0.2f));
 
-    // Position the light source object (sun/moon visualization) outside the globe
-    const float globeRadius = 100.f; // As per lab description
-    ubo.lightPosition = ubo.lightDirection * -(globeRadius + 300.f);
+    // Sun intensity is 1.0 at noon (angle=0) and 0.0 at midnight (angle=PI).
+    const float sunIntensity = glm::clamp(cos(sunAngle), 0.0f, 1.0f);
+    const glm::vec4 sunBaseColor{1.0f, 0.95f, 0.8f, 1.0f};  // Bright, warm sun
+    ubo.sunColor = sunBaseColor * sunIntensity;
 
-    // Day factor is 1.0 at noon and 0.0 at midnight
-    const float dayFactor = glm::clamp(cos(angle), 0.0f, 1.0f);
+    // --- Moon ---
+    // The moon is on the opposite side of the world.
+    ubo.moonDirection = glm::normalize(glm::vec3(sin(moonAngle), -cos(moonAngle), -0.15f));
 
-    // Interpolate colors between sun and moon
-    const glm::vec4 sunColor{1.0f, 0.95f, 0.8f, 1.0f};  // Bright, warm sun
-    const glm::vec4 moonColor{0.6f, 0.8f, 1.0f, 0.05f}; // Dim, cool moon
-    ubo.lightColor = glm::mix(moonColor, sunColor, dayFactor);
+    // Moon intensity is 1.0 at midnight (angle=PI) and 0.0 at noon (angle=0).
+    const float moonIntensity = glm::clamp(cos(moonAngle), 0.0f, 1.0f);
+    const glm::vec4 moonBaseColor{0.6f, 0.8f, 1.0f, 0.1f}; // Dim, cool moon (increased intensity slightly)
+    ubo.moonColor = moonBaseColor * moonIntensity;
 
-    // Adjust ambient light to be darker at night
-    const float ambientIntensity = glm::mix(0.01f, 0.03f, dayFactor);
-    ubo.ambientLightColor = {1.f, 1.f, 1.f, ambientIntensity};
+    // --- Ambient Light ---
+    // Ambient light is stronger during the day.
+    const float dayAmbient = 0.03f;
+    const float nightAmbient = 0.01f;
+    ubo.ambientLightColor = {1.f, 1.f, 1.f, glm::mix(nightAmbient, dayAmbient, sunIntensity)};
+
+    // --- Visualization Positions ---
+    // Position the light source objects (sun/moon visualization) far outside the globe.
+    const float globeRadius = 100.f;
+    const float lightDistance = globeRadius + 300.f; // Place them far away
+    ubo.sunPosition = ubo.sunDirection * -lightDistance;
+    ubo.moonPosition = ubo.moonDirection * -lightDistance;
 }
 
 void DayNightCycleSystem::increaseTimeSpeed(float factor) {
