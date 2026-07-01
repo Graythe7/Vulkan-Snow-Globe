@@ -1,5 +1,4 @@
 #include "VulkanApp.hpp"
-
 #include "MovementController.hpp"
 #include "Buffer.hpp"
 #include "Camera.hpp"
@@ -109,38 +108,49 @@ void VulkanApp::run() {
     // The default scale is now 100.f for a 200-unit diameter, so no need to set it manually.
     std::cout << "Initialization successful!" << std::endl;
     
+    // These will be initialized/reset inside the loop
     Camera camera{};
-    CameraMode currentCameraMode = CameraMode::NAVIGATION; // C2 is default
- 
+    CameraMode currentCameraMode;
     auto viewerObject = GameObject::createGameObject();
-    // C2: Set initial position for navigation camera near a "tree"
-    // We'll just pick the first object from our loaded objects.
-    if (!gameObjects.empty()) {
-        viewerObject.getTransform().translation = gameObjects.begin()->second.getTransform().translation;
-        viewerObject.getTransform().translation.z -= 3.f; // Move back a bit to see it
-    } else {
-        viewerObject.getTransform().translation.z = -2.5f;
-    }
- 
-    // C3: Select a target for the close-up camera
     GameObject* closeUpTarget = nullptr;
-    // To target a specific object, you can find it by its ID.
-    // The IDs are assigned in the order objects are loaded from the config file, starting from 0.
-    // For example, to target the second object loaded (ID 1):
-    const GameObject::id_t targetId = 1;
-    auto it = gameObjects.find(targetId);
-    if (it != gameObjects.end()) {
-        closeUpTarget = &it->second;
-        std::cout << "Close-up camera target (C3) is object ID " << targetId
-                  << ", using model: " << closeUpTarget->getModelPath() << std::endl;
-    }
- 
+    auto currentTime = std::chrono::high_resolution_clock::now();
     const MovementController cameraController{};
  
-    auto currentTime = std::chrono::high_resolution_clock::now();
+    m_resetFlag = true; // Initial reset
  
     while (!window.shouldClose()) {
+        if (m_resetFlag) {
+            camera = Camera{};
+            currentCameraMode = CameraMode::NAVIGATION; // C2 is default
+            viewerObject = GameObject::createGameObject();
+            // C2: Set initial position for navigation camera near a "tree"
+            // We'll just pick the first object from our loaded objects.
+            if (!gameObjects.empty()) {
+                viewerObject.getTransform().translation = gameObjects.begin()->second.getTransform().translation;
+                viewerObject.getTransform().translation.z -= 3.f; // Move back a bit to see it
+            } else {
+                viewerObject.getTransform().translation.z = -2.5f;
+            }
+        
+            // C3: Select a target for the close-up camera
+            closeUpTarget = nullptr;
+            // To target a specific object, you can find it by its ID.
+            // The IDs are assigned in the order objects are loaded from the config file, starting from 0.
+            // For example, to target the second object loaded (ID 1):
+            const GameObject::id_t targetId = 1;
+            auto it = gameObjects.find(targetId);
+            if (it != gameObjects.end()) {
+                closeUpTarget = &it->second;
+                std::cout << "Close-up camera target (C3) is object ID " << targetId
+                          << ", using model: " << closeUpTarget->getModelPath() << std::endl;
+            }
+            
+            currentTime = std::chrono::high_resolution_clock::now();
+            m_resetFlag = false;
+        }
+
         glfwPollEvents();
+        appController.processInput(*this, window.getGLFWwindow());
 
         // Camera switching with keys 1/F1, 2/F2, 3/F3
         if (glfwGetKey(window.getGLFWwindow(), GLFW_KEY_1) == GLFW_PRESS ||
