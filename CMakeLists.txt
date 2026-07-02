@@ -84,9 +84,9 @@ add_executable(
 # --- Automate Runtime Asset Synchronization (POST-BUILD) ---
 # This ensures that the 'config' directory is always copied to the build output directory after building the executable.
 add_custom_command(TARGET VulkanApp POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_CURRENT_SOURCE_DIR}/config"
-        "$<TARGET_FILE_DIR:VulkanApp>/config"
+COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/config/objects.cfg"
+        "$<TARGET_FILE_DIR:VulkanApp>/config/objects.cfg"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/models"
         "$<TARGET_FILE_DIR:VulkanApp>/models"

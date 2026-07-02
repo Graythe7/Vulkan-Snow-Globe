@@ -90,11 +90,11 @@ void VulkanApp::run() {
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
-        100.f, 
-        50.f);
+        100.f, // Globe radius
+        50.f); // Light distance from the globe center
 
     globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
-    globeSystem->setScale(100.f); // Set globe radius to 100 units (200 diameter)
+    globeSystem->setScale(100.f);
 
     
     // These will be initialized/reset inside the loop
