@@ -86,13 +86,12 @@ void VulkanApp::run() {
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
 
-    // Initialize DayNightCycleSystem. We can pass in the globe radius and light distance.
     dayNightCycleSystem = std::make_unique<DayNightCycleSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         100.f, 
-        300.f);
+        50.f);
 
     globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
     globeSystem->setScale(100.f); // Set globe radius to 100 units (200 diameter)
@@ -173,7 +172,7 @@ void VulkanApp::run() {
 
         const float aspect = vulkanRenderer.getAspectRatio();
         // Increase far plane to ensure the 200-diameter globe is visible
-        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 400.f); 
+        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 500.f); 
 
         if (const auto commandBuffer = vulkanRenderer.beginFrame()) {
             const int frameIndex = vulkanRenderer.getFrameIndex();
