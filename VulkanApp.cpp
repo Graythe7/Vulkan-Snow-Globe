@@ -3,7 +3,6 @@
 #include "Buffer.hpp"
 #include "Camera.hpp"
 #include "RenderSystem.hpp"
-//#include "PointLightSystem.hpp"
 #include "GlobeSystem.hpp"
 #include "DayNightCycleSystem.hpp"
 #include "GlobalUbo.hpp"
@@ -34,8 +33,6 @@ VulkanApp::VulkanApp() {
         .addPoolSize(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VulkanSwapchain::MAX_FRAMES_IN_FLIGHT)
         .addPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 10)
         .build();
-  
-  dayNightCycleSystem = std::make_unique<DayNightCycleSystem>();
   loadGameObjects();
 }
 
@@ -70,8 +67,6 @@ void VulkanApp::run() {
             .addBinding(0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_SHADER_STAGE_FRAGMENT_BIT)
             .build();
 
-    //loadGameObjects();
-
     std::vector<VkDescriptorSet> globalDescriptorSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
     for (int i = 0; i < globalDescriptorSets.size(); i++) {
         auto bufferInfo = uboBuffers[i]->descriptorInfo();
@@ -84,17 +79,20 @@ void VulkanApp::run() {
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout());
-
-    //pointLightSystem = std::make_unique<PointLightSystem>(
-    //    device,
-    //    vulkanRenderer.getSwapChainRenderPass(),
-    //    globalSetLayout->getDescriptorSetLayout());
     
     globeSystem = std::make_unique<GlobeSystem>(
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
+
+    // Initialize DayNightCycleSystem. We can pass in the globe radius and light distance.
+    dayNightCycleSystem = std::make_unique<DayNightCycleSystem>(
+        device,
+        vulkanRenderer.getSwapChainRenderPass(),
+        globalSetLayout->getDescriptorSetLayout(),
+        100.f, 
+        300.f);
 
     globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
     globeSystem->setScale(100.f); // Set globe radius to 100 units (200 diameter)
@@ -116,7 +114,7 @@ void VulkanApp::run() {
             currentCameraMode = CameraMode::NAVIGATION; // C2 is default
             viewerObject = GameObject::createGameObject();
             // C2: Set initial position for navigation camera outside the globe.
-            viewerObject.getTransform().translation = {0.f, 0.f, -120.f};
+            viewerObject.getTransform().translation = {0.f, 0.f, -150.f};
         
             // C3: Select a target for the close-up camera
             closeUpTarget = nullptr;
@@ -175,7 +173,7 @@ void VulkanApp::run() {
 
         const float aspect = vulkanRenderer.getAspectRatio();
         // Increase far plane to ensure the 200-diameter globe is visible
-        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 320.f); 
+        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 400.f); 
 
         if (const auto commandBuffer = vulkanRenderer.beginFrame()) {
             const int frameIndex = vulkanRenderer.getFrameIndex();
@@ -207,11 +205,11 @@ void VulkanApp::run() {
                 // Render globe first as a background
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
                 renderSystem->renderGameObjects(frameInfo);
-                //pointLightSystem->render(frameInfo);
+                dayNightCycleSystem->render(frameInfo, ubo);
             } else {
                 // Render opaque objects first, then the translucent globe
                 renderSystem->renderGameObjects(frameInfo);
-                //pointLightSystem->render(frameInfo);
+                dayNightCycleSystem->render(frameInfo, ubo);
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
             }
 
