@@ -175,7 +175,7 @@ void VulkanApp::run() {
 
         const float aspect = vulkanRenderer.getAspectRatio();
         // Increase far plane to ensure the 200-diameter globe is visible
-        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 220.f); 
+        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 320.f); 
 
         if (const auto commandBuffer = vulkanRenderer.beginFrame()) {
             const int frameIndex = vulkanRenderer.getFrameIndex();
