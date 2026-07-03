@@ -5,6 +5,7 @@
 #include "RenderSystem.hpp"
 #include "GlobeSystem.hpp"
 #include "DayNightCycleSystem.hpp"
+#include "GroundSystem.hpp"
 #include "GlobalUbo.hpp"
 #include "VulkanTexture.hpp"
 
@@ -91,12 +92,20 @@ void VulkanApp::run() {
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         100.f, // Globe radius
-        50.f); // Light distance from the globe center
+        50.f);  // Light distance from the globe center
+
+    groundSystem = std::make_unique<GroundSystem>(
+        device,
+        vulkanRenderer.getSwapChainRenderPass(),
+        globalSetLayout->getDescriptorSetLayout(),
+        textureSetLayout->getDescriptorSetLayout());
 
     globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
     globeSystem->setScale(100.f);
 
-    
+    groundSystem->loadGround("textures/red_soil.png", *textureSetLayout, *globalPool);
+
+
     // These will be initialized/reset inside the loop
     Camera camera{};
     CameraMode currentCameraMode;
@@ -120,7 +129,7 @@ void VulkanApp::run() {
             // To target a specific object, you can find it by its ID.
             // The IDs are assigned in the order objects are loaded from the config file, starting from 0.
             // For example, to target the second object loaded (ID 1):
-            const GameObject::id_t targetId = 3;
+            const GameObject::id_t targetId = 2;
             auto it = gameObjects.find(targetId);
             if (it != gameObjects.end()) {
                 closeUpTarget = &it->second;
@@ -203,11 +212,13 @@ void VulkanApp::run() {
             if (cameraIsInsideGlobe) {
                 // Render globe first as a background
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
+                groundSystem->render(frameInfo);
                 renderSystem->renderGameObjects(frameInfo);
                 dayNightCycleSystem->render(frameInfo, ubo);
             } else {
                 // Render opaque objects first, then the translucent globe
                 renderSystem->renderGameObjects(frameInfo);
+                groundSystem->render(frameInfo);
                 dayNightCycleSystem->render(frameInfo, ubo);
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
             }

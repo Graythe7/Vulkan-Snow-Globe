@@ -17,6 +17,7 @@ namespace rtg{
 class RenderSystem;
 class PointLightSystem;
 class GlobeSystem;
+class GroundSystem;
 class DayNightCycleSystem;
 
 class VulkanApp final {
@@ -49,6 +50,7 @@ class VulkanApp final {
     std::unique_ptr<RenderSystem> renderSystem;
     std::unique_ptr<GlobeSystem> globeSystem;
     std::unique_ptr<DayNightCycleSystem> dayNightCycleSystem;
+    std::unique_ptr<GroundSystem> groundSystem;
 
     AppController appController{};
     bool m_resetFlag = false;
