@@ -22,6 +22,8 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <cstdlib>
+#include <ctime>
 
 
 namespace rtg{
@@ -119,6 +121,10 @@ void VulkanApp::run() {
     GameObject* closeUpTarget = nullptr;
     auto currentTime = std::chrono::high_resolution_clock::now();
     const MovementController cameraController{};
+
+    float fireTriggerTimer = 0.0f;
+    const float fireTriggerInterval = 5.0f; // Check every 5 seconds
+    srand(time(nullptr)); // Seed random number generator
  
     m_resetFlag = true; // Initial reset
  
@@ -169,6 +175,8 @@ void VulkanApp::run() {
             std::chrono::duration<float, std::chrono::seconds::period>(newTime - currentTime).count();
         currentTime = newTime;
 
+        fireTriggerTimer += frameTime;
+
         // Update camera based on mode
         switch (currentCameraMode) {
             case CameraMode::OVERVIEW: // C1
@@ -204,6 +212,27 @@ void VulkanApp::run() {
             ubo.projection = camera.getProjection();
             ubo.view = camera.getView();
             dayNightCycleSystem->update(frameTime, ubo);
+
+            // Randomly trigger fire during the day
+            if (fireTriggerTimer >= fireTriggerInterval) {
+                fireTriggerTimer = 0.0f;
+                float sunIntensity = ubo.sunColor.a;
+                // Check for daytime and a 25% chance to trigger fire
+                if (sunIntensity > 0.1f && (rand() % 4) == 0) {
+                    if (!gameObjects.empty()) {
+                        // Pick a random game object
+                        auto it = gameObjects.begin();
+                        int randomIndex = rand() % gameObjects.size();
+                        std::advance(it, randomIndex);
+                        
+                        if (it != gameObjects.end()) {
+                            GameObject::id_t randomObjectId = it->first;
+                            std::cout << "Randomly setting fire to object ID " << randomObjectId << std::endl;
+                            triggerFireOnObject(randomObjectId);
+                        }
+                    }
+                }
+            }
 
             if (closeUpTarget) {
                 auto& plantState = closeUpTarget->getEnvironmentalState();
