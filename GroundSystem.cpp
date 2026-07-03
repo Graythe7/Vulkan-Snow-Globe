@@ -55,15 +55,48 @@ void GroundSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, V
 
 void GroundSystem::createGroundModel() {
     VulkanModel::Builder builder{};
+    const int gridSize = 50;
+    const float terrainHeightScale = 3.0f;
+    const float terrainFrequency = 0.2f;
+    const float uvScale = 10.0f;
 
-    builder.vertices = {
-        // position             // color              // normal             // uv
-        {{-1.0f, 0.0f,  1.0f}, {1.0f, 1.0f, 1.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f}},
-        {{ 1.0f, 0.0f,  1.0f}, {1.0f, 1.0f, 1.0f}, {0.0f, 1.0f, 0.0f}, {1.0f, 0.0f}},
-        {{ 1.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f}, {0.0f, 1.0f, 0.0f}, {1.0f, 1.0f}},
-        {{-1.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 1.0f}}
-    };
-    builder.indices = {0, 1, 2, 2, 3, 0};
+    for (int i = 0; i <= gridSize; ++i) {
+        for (int j = 0; j <= gridSize; ++j) {
+            float x = static_cast<float>(j - gridSize / 2);
+            float z = static_cast<float>(i - gridSize / 2);
+
+            // Calculate height (y-coordinate) using sine waves for simple hills
+            float y = terrainHeightScale * (sin(terrainFrequency * x) * cos(terrainFrequency * z));
+
+            // Calculate normal using partial derivatives for smooth lighting
+            float dYdX = terrainHeightScale * terrainFrequency * cos(terrainFrequency * x) * cos(terrainFrequency * z);
+            float dYdZ = -terrainHeightScale * terrainFrequency * sin(terrainFrequency * x) * sin(terrainFrequency * z);
+            glm::vec3 normal = glm::normalize(glm::vec3(-dYdX, 1.0f, -dYdZ));
+
+            builder.vertices.push_back({
+                {x, y, z},
+                {1.0f, 1.0f, 1.0f},
+                normal,
+                {static_cast<float>(j) / gridSize * uvScale, static_cast<float>(i) / gridSize * uvScale}
+            });
+        }
+    }
+
+    for (int i = 0; i < gridSize; ++i) {
+        for (int j = 0; j < gridSize; ++j) {
+            int topLeft = i * (gridSize + 1) + j;
+            int topRight = topLeft + 1;
+            int bottomLeft = (i + 1) * (gridSize + 1) + j;
+            int bottomRight = bottomLeft + 1;
+
+            builder.indices.push_back(topLeft);
+            builder.indices.push_back(bottomLeft);
+            builder.indices.push_back(topRight);
+            builder.indices.push_back(topRight);
+            builder.indices.push_back(bottomLeft);
+            builder.indices.push_back(bottomRight);
+        }
+    }
 
     groundModel = std::make_shared<VulkanModel>(device, builder);
 }
@@ -115,7 +148,7 @@ void GroundSystem::render(FrameInfo& frameInfo) const {
 
     GroundPushConstantData push{};
     glm::mat4 modelMatrix = glm::translate(glm::mat4(1.0f), {0.f, 0.f, 0.f});
-    modelMatrix = glm::scale(modelMatrix, glm::vec3(100.f));
+    modelMatrix = glm::scale(modelMatrix, glm::vec3(4.f));
     push.modelMatrix = modelMatrix;
     push.normalMatrix = glm::transpose(glm::inverse(glm::mat3(modelMatrix)));
 
