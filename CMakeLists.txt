@@ -78,6 +78,8 @@ add_executable(
     "VulkanTexture.cpp"
     "DayNightCycleSystem.hpp"
     "DayNightCycleSystem.cpp"
+    "ParticleSystem.hpp"
+    "ParticleSystem.cpp"
     "GlobalUbo.hpp"
     )
 
@@ -138,6 +140,8 @@ set(SHADER_FILES
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/skybox.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/translucent_globe.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/translucent_globe.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/particle.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/particle.frag"
 )
 
 # Output directory for compiled SPV shaders

@@ -74,6 +74,20 @@ void DayNightCycleSystem::createPipeline(VkRenderPass renderPass) {
 
 void DayNightCycleSystem::update(float frameTime, GlobalUbo& ubo) {
     m_timeOfDay += frameTime * m_timeSpeedFactor;
+    m_timeOfYear += frameTime * m_timeSpeedFactor;
+    m_timeOfYear = fmod(m_timeOfYear, m_yearDuration);
+
+    // Simple seasonal logic: 0-0.25 spring, 0.25-0.5 summer, 0.5-0.75 autumn, 0.75-1.0 winter
+    const float season = m_timeOfYear / m_yearDuration;
+    if (season > 0.25f && season < 0.5f) { // "Summer"
+        // 50% chance of rain in summer
+        m_currentWeather = (fmod(m_timeOfYear, 20.f) > 10.f) ? WeatherType::RAIN : WeatherType::CLEAR;
+    } else if (season > 0.75f) { // "Winter"
+        // 50% chance of snow in winter
+        m_currentWeather = (fmod(m_timeOfYear, 30.f) > 15.f) ? WeatherType::SNOW : WeatherType::CLEAR;
+    } else {
+        m_currentWeather = WeatherType::CLEAR;
+    }
 
     const float timeInCycle = fmod(m_timeOfDay, m_cycleDuration); 
     const float sunAngle = (timeInCycle / m_cycleDuration) * glm::two_pi<float>();

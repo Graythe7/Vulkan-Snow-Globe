@@ -18,6 +18,7 @@ class RenderSystem;
 class PointLightSystem;
 class GlobeSystem;
 class GroundSystem;
+class ParticleSystem;
 class DayNightCycleSystem;
 
 class VulkanApp final {
@@ -51,6 +52,7 @@ class VulkanApp final {
     std::unique_ptr<GlobeSystem> globeSystem;
     std::unique_ptr<DayNightCycleSystem> dayNightCycleSystem;
     std::unique_ptr<GroundSystem> groundSystem;
+    std::unique_ptr<ParticleSystem> particleSystem;
 
     AppController appController{};
     bool m_resetFlag = false;

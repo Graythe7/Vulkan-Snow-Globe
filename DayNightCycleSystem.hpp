@@ -15,6 +15,12 @@ class VulkanPipeline;
 
 namespace rtg {
 
+enum class WeatherType {
+    CLEAR,
+    RAIN,
+    SNOW
+};
+
 class DayNightCycleSystem {
 public:
     DayNightCycleSystem(
@@ -33,12 +39,17 @@ public:
 
     void increaseTimeSpeed(float factor = 0.1f);
     void decreaseTimeSpeed(float factor = 0.1f);
+    WeatherType getWeather() const { return m_currentWeather; }
 
 private:
     void createPipelineLayout(VkDescriptorSetLayout globalSetLayout);
     void createPipeline(VkRenderPass renderPass);
 
     float m_timeOfDay = 15.0f; // Start at noon (cycle duration / 4)
+    float m_timeOfYear = 0.0f;
+    float m_yearDuration = 240.0f; // A full year is 4 minutes
+    WeatherType m_currentWeather = WeatherType::CLEAR;
+
     float m_timeSpeedFactor = 1.0f;
     float m_cycleDuration = 60.0f; // A full day-night cycle takes 60 seconds
     float m_globeRadius;

@@ -6,6 +6,7 @@
 #include "GlobeSystem.hpp"
 #include "DayNightCycleSystem.hpp"
 #include "GroundSystem.hpp"
+#include "ParticleSystem.hpp"
 #include "GlobalUbo.hpp"
 #include "VulkanTexture.hpp"
 
@@ -99,6 +100,11 @@ void VulkanApp::run() {
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
+
+    particleSystem = std::make_unique<ParticleSystem>(
+        device,
+        vulkanRenderer.getSwapChainRenderPass(),
+        globalSetLayout->getDescriptorSetLayout());
 
     globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
     globeSystem->setScale(100.f);
@@ -198,6 +204,11 @@ void VulkanApp::run() {
             ubo.projection = camera.getProjection();
             ubo.view = camera.getView();
             dayNightCycleSystem->update(frameTime, ubo);
+            particleSystem->update(
+                frameTime,
+                dayNightCycleSystem->getWeather(),
+                viewerObject.getTransform().translation);
+
             uboBuffers[frameIndex]->writeToBuffer(&ubo);
             uboBuffers[frameIndex]->flush();
 
@@ -215,12 +226,14 @@ void VulkanApp::run() {
                 groundSystem->render(frameInfo);
                 renderSystem->renderGameObjects(frameInfo);
                 dayNightCycleSystem->render(frameInfo, ubo);
+                particleSystem->render(frameInfo);
             } else {
                 // Render opaque objects first, then the translucent globe
                 renderSystem->renderGameObjects(frameInfo);
                 groundSystem->render(frameInfo);
                 dayNightCycleSystem->render(frameInfo, ubo);
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
+                particleSystem->render(frameInfo);
             }
 
             vulkanRenderer.endSwapChainRenderPass(commandBuffer);
