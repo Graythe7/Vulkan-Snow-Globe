@@ -17,6 +17,8 @@ namespace rtg{
 class RenderSystem;
 class PointLightSystem;
 class GlobeSystem;
+class GroundSystem;
+class ParticleSystem;
 class DayNightCycleSystem;
 
 class VulkanApp final {
@@ -32,6 +34,7 @@ class VulkanApp final {
 
   void run();
   void reset() { m_resetFlag = true; }
+  void triggerFireOnObject(GameObject::id_t objectId);
 
  private:
     void loadGameObjects();
@@ -49,6 +52,8 @@ class VulkanApp final {
     std::unique_ptr<RenderSystem> renderSystem;
     std::unique_ptr<GlobeSystem> globeSystem;
     std::unique_ptr<DayNightCycleSystem> dayNightCycleSystem;
+    std::unique_ptr<GroundSystem> groundSystem;
+    std::unique_ptr<ParticleSystem> particleSystem;
 
     AppController appController{};
     bool m_resetFlag = false;

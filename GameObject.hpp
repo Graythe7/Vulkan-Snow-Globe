@@ -24,6 +24,12 @@ struct TransformComponent {
     glm::mat3 normalMatrix() const;
 };
 
+struct EnvironmentalState {
+    float moisture = 1.0f;
+    float burnProgress = 0.0f;
+    bool isBurning = false;
+};
+
 class GameObject final  {
 public:
     using id_t = unsigned int;
@@ -57,6 +63,10 @@ public:
     const TransformComponent& getTransform() const { return transform; }
     void setTransform(const TransformComponent& newTransform) { transform = newTransform; }
     TransformComponent& getTransform() { return transform; }
+
+    // Environmental state
+    EnvironmentalState& getEnvironmentalState() { return environmentalState; }
+    const EnvironmentalState& getEnvironmentalState() const { return environmentalState; }
 private:
 
     explicit GameObject(id_t objId) : id{objId} {}
@@ -66,5 +76,6 @@ private:
     std::shared_ptr<VulkanModel> model{};
     glm::vec3 color{};
     TransformComponent transform{};
+    EnvironmentalState environmentalState{};
 };
 } // namespace rtg

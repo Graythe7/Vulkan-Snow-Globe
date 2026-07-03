@@ -91,25 +91,23 @@ classDiagram
     }
 
     class DayNightCycleSystem {
+        -device : VulkanDevice&
+        -pipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        -sunModel : unique_ptr~VulkanModel~
+        -moonModel : unique_ptr~VulkanModel~
         -m_timeOfDay : float
         -m_timeSpeedFactor : float
         -m_cycleDuration : float
-        +DayNightCycleSystem()
+        -m_globeRadius : float
+        -m_lightDistance : float
+        +DayNightCycleSystem(device: VulkanDevice&, rp: VkRenderPass, layout: VkDescriptorSetLayout, radius: float, dist: float)
         +update(frameTime: float, ubo: GlobalUbo&) void
+        +render(frameInfo: FrameInfo&, ubo: const GlobalUbo&) void
         +increaseTimeSpeed(factor: float) void
         +decreaseTimeSpeed(factor: float) void
-    }
-
-    class GlobalUbo {
-        +projection : glm::mat4
-        +view : glm::mat4
-        +ambientLightColor : glm::vec4
-        +sunPosition : glm::vec3
-        +sunDirection : glm::vec3
-        +sunColor : glm::vec4
-        +moonPosition : glm::vec3
-        +moonDirection : glm::vec3
-        +moonColor : glm::vec4
+        -createPipelineLayout(globalSetLayout: VkDescriptorSetLayout) void
+        -createPipeline(renderPass: VkRenderPass) void
     }
 
     class VulkanTexture {
@@ -249,8 +247,15 @@ classDiagram
     }
 
     class GlobalUbo {
-        +projectionView : glm::mat4
-        +lightDirection : glm::vec3
+        +projection : glm::mat4
+        +view : glm::mat4
+        +ambientLightColor : glm::vec4
+        +sunPosition : glm::vec3
+        +sunColor : glm::vec4
+        +moonPosition : glm::vec3
+        +moonColor : glm::vec4
+        +sunScale : float
+        +moonScale : float
     }
 
     class DescriptorSetLayout {
@@ -320,6 +325,13 @@ classDiagram
     GlobeSystem --> VulkanModel : shares geometry allocations (shared_ptr)
     GlobeSystem ..> FrameInfo : samples texture bindings into active pass
     GlobeSystem --> VulkanDevice : couples descriptor rules
+
+    DayNightCycleSystem *-- VulkanModel : uniquely owns orbital visual meshes (unique_ptr)
+    DayNightCycleSystem *-- PointLightPushConstants : Nested Layout Struct
+    DayNightCycleSystem ..> PointLightPushConstants : loads active vertex offsets
+    DayNightCycleSystem ..> GlobalUbo : mutates astronomical parameters (Dependency)
+    DayNightCycleSystem ..> FrameInfo : reads draw recording channels (Dependency)
+    DayNightCycleSystem --> VulkanDevice : context layout links
     
     VulkanTexture --> VulkanDevice : loads binary image layers to local VRAM
 

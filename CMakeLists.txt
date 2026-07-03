@@ -70,23 +70,25 @@ add_executable(
     "FrameInfo.hpp"
     "Descriptors.hpp"
     "Descriptors.cpp"
-    # "PointLightSystem.hpp"
-    # "PointLightSystem.cpp"
     "GlobeSystem.hpp"
     "GlobeSystem.cpp"
+    "GroundSystem.hpp"
+    "GroundSystem.cpp"
     "VulkanTexture.hpp"
     "VulkanTexture.cpp"
     "DayNightCycleSystem.hpp"
     "DayNightCycleSystem.cpp"
+    "ParticleSystem.hpp"
+    "ParticleSystem.cpp"
     "GlobalUbo.hpp"
     )
 
 # --- Automate Runtime Asset Synchronization (POST-BUILD) ---
 # This ensures that the 'config' directory is always copied to the build output directory after building the executable.
 add_custom_command(TARGET VulkanApp POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_CURRENT_SOURCE_DIR}/config"
-        "$<TARGET_FILE_DIR:VulkanApp>/config"
+COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/config/objects.cfg"
+        "$<TARGET_FILE_DIR:VulkanApp>/config/objects.cfg"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${CMAKE_CURRENT_SOURCE_DIR}/models"
         "$<TARGET_FILE_DIR:VulkanApp>/models"
@@ -128,14 +130,18 @@ if(NOT GLSLC)
 endif()
 
 set(SHADER_FILES
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.vert"
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/phong_shading.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/phong_shading.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/ground.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/ground.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/skybox.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/skybox.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/translucent_globe.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/translucent_globe.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/particle.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/particle.frag"
 )
 
 # Output directory for compiled SPV shaders

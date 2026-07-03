@@ -463,10 +463,10 @@ SL||68
 I|c=7|5
 T|c=13|,
 SL||69
-T|c=7:sl=1|"shaders/simple_shader.vert.spv"
+T|c=7:sl=1|"shaders/phong_shading.vert.spv"
 T|c=39|,
 SL||70
-T|c=7:sl=1|"shaders/simple_shader.frag.spv"
+T|c=7:sl=1|"shaders/phong_shading.frag.spv"
 T|c=39|,
 SL||71
 I|c=7:s_Z=1:e_Z=1|55

@@ -3,9 +3,10 @@
 #include "Buffer.hpp"
 #include "Camera.hpp"
 #include "RenderSystem.hpp"
-//#include "PointLightSystem.hpp"
 #include "GlobeSystem.hpp"
 #include "DayNightCycleSystem.hpp"
+#include "GroundSystem.hpp"
+#include "ParticleSystem.hpp"
 #include "GlobalUbo.hpp"
 #include "VulkanTexture.hpp"
 
@@ -21,6 +22,8 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <cstdlib>
+#include <ctime>
 
 
 namespace rtg{
@@ -34,8 +37,6 @@ VulkanApp::VulkanApp() {
         .addPoolSize(VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, VulkanSwapchain::MAX_FRAMES_IN_FLIGHT)
         .addPoolSize(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 10)
         .build();
-  
-  dayNightCycleSystem = std::make_unique<DayNightCycleSystem>();
   loadGameObjects();
 }
 
@@ -70,8 +71,6 @@ void VulkanApp::run() {
             .addBinding(0, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, VK_SHADER_STAGE_FRAGMENT_BIT)
             .build();
 
-    //loadGameObjects();
-
     std::vector<VkDescriptorSet> globalDescriptorSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
     for (int i = 0; i < globalDescriptorSets.size(); i++) {
         auto bufferInfo = uboBuffers[i]->descriptorInfo();
@@ -84,11 +83,6 @@ void VulkanApp::run() {
         device,
         vulkanRenderer.getSwapChainRenderPass(),
         globalSetLayout->getDescriptorSetLayout());
-
-    //pointLightSystem = std::make_unique<PointLightSystem>(
-    //    device,
-    //    vulkanRenderer.getSwapChainRenderPass(),
-    //    globalSetLayout->getDescriptorSetLayout());
     
     globeSystem = std::make_unique<GlobeSystem>(
         device,
@@ -96,10 +90,30 @@ void VulkanApp::run() {
         globalSetLayout->getDescriptorSetLayout(),
         textureSetLayout->getDescriptorSetLayout());
 
-    globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
-    globeSystem->setScale(100.f); // Set globe radius to 100 units (200 diameter)
+    dayNightCycleSystem = std::make_unique<DayNightCycleSystem>(
+        device,
+        vulkanRenderer.getSwapChainRenderPass(),
+        globalSetLayout->getDescriptorSetLayout(),
+        100.f, // Globe radius
+        50.f);  // Light distance from the globe center
 
-    
+    groundSystem = std::make_unique<GroundSystem>(
+        device,
+        vulkanRenderer.getSwapChainRenderPass(),
+        globalSetLayout->getDescriptorSetLayout(),
+        textureSetLayout->getDescriptorSetLayout());
+
+    particleSystem = std::make_unique<ParticleSystem>(
+        device,
+        vulkanRenderer.getSwapChainRenderPass(),
+        globalSetLayout->getDescriptorSetLayout());
+
+    globeSystem->loadGlobe("models/sphere.obj", "textures/sky.png", *textureSetLayout, *globalPool);
+    globeSystem->setScale(100.f);
+
+    groundSystem->loadGround("textures/red_soil.png", *textureSetLayout, *globalPool);
+
+
     // These will be initialized/reset inside the loop
     Camera camera{};
     CameraMode currentCameraMode;
@@ -107,6 +121,10 @@ void VulkanApp::run() {
     GameObject* closeUpTarget = nullptr;
     auto currentTime = std::chrono::high_resolution_clock::now();
     const MovementController cameraController{};
+
+    float fireTriggerTimer = 0.0f;
+    const float fireTriggerInterval = 5.0f; // Check every 5 seconds
+    srand(time(nullptr)); // Seed random number generator
  
     m_resetFlag = true; // Initial reset
  
@@ -116,14 +134,14 @@ void VulkanApp::run() {
             currentCameraMode = CameraMode::NAVIGATION; // C2 is default
             viewerObject = GameObject::createGameObject();
             // C2: Set initial position for navigation camera outside the globe.
-            viewerObject.getTransform().translation = {0.f, 0.f, -120.f};
+            viewerObject.getTransform().translation = {0.f, 0.f, -150.f};
         
             // C3: Select a target for the close-up camera
             closeUpTarget = nullptr;
             // To target a specific object, you can find it by its ID.
             // The IDs are assigned in the order objects are loaded from the config file, starting from 0.
             // For example, to target the second object loaded (ID 1):
-            const GameObject::id_t targetId = 1;
+            const GameObject::id_t targetId = 2;
             auto it = gameObjects.find(targetId);
             if (it != gameObjects.end()) {
                 closeUpTarget = &it->second;
@@ -157,6 +175,8 @@ void VulkanApp::run() {
             std::chrono::duration<float, std::chrono::seconds::period>(newTime - currentTime).count();
         currentTime = newTime;
 
+        fireTriggerTimer += frameTime;
+
         // Update camera based on mode
         switch (currentCameraMode) {
             case CameraMode::OVERVIEW: // C1
@@ -175,7 +195,7 @@ void VulkanApp::run() {
 
         const float aspect = vulkanRenderer.getAspectRatio();
         // Increase far plane to ensure the 200-diameter globe is visible
-        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 220.f); 
+        camera.setPerspectiveProjection(glm::radians(50.f), aspect, 0.1f, 500.f); 
 
         if (const auto commandBuffer = vulkanRenderer.beginFrame()) {
             const int frameIndex = vulkanRenderer.getFrameIndex();
@@ -192,6 +212,71 @@ void VulkanApp::run() {
             ubo.projection = camera.getProjection();
             ubo.view = camera.getView();
             dayNightCycleSystem->update(frameTime, ubo);
+
+            // Randomly trigger fire during the day
+            if (fireTriggerTimer >= fireTriggerInterval) {
+                fireTriggerTimer = 0.0f;
+                float sunIntensity = ubo.sunColor.a;
+                // Check for daytime and a 25% chance to trigger fire
+                if (sunIntensity > 0.1f && (rand() % 4) == 0) {
+                    if (!gameObjects.empty()) {
+                        // Pick a random game object
+                        auto it = gameObjects.begin();
+                        int randomIndex = rand() % gameObjects.size();
+                        std::advance(it, randomIndex);
+                        
+                        if (it != gameObjects.end()) {
+                            GameObject::id_t randomObjectId = it->first;
+                            std::cout << "Randomly setting fire to object ID " << randomObjectId << std::endl;
+                            triggerFireOnObject(randomObjectId);
+                        }
+                    }
+                }
+            }
+
+            if (closeUpTarget) {
+                auto& plantState = closeUpTarget->getEnvironmentalState();
+                auto& plantTransform = closeUpTarget->getTransform();
+                WeatherType currentWeather = dayNightCycleSystem->getWeather();
+                float sunIntensity = ubo.sunColor.a;
+
+                // 1. Moisture update
+                if (currentWeather == WeatherType::RAIN || currentWeather == WeatherType::SNOW) {
+                    plantState.moisture += 0.5f * frameTime;
+                } else if (sunIntensity > 0.1f) {
+                    plantState.moisture -= 0.2f * sunIntensity * frameTime;
+                }
+                plantState.moisture = glm::clamp(plantState.moisture, 0.0f, 2.0f);
+
+                // 2. Growth update
+                if (plantState.moisture > 1.2f && sunIntensity > 0.2f) {
+                    plantTransform.scale += glm::vec3(0.1f * frameTime);
+                }
+
+                // 3. Burning and shrinking
+                const float burnMoistureThreshold = 0.1f;
+                const float sunBurnIntensityThreshold = 0.8f;
+                if (plantState.moisture < burnMoistureThreshold && sunIntensity > sunBurnIntensityThreshold && currentWeather == WeatherType::CLEAR) {
+                    plantState.burnProgress += 0.2f * frameTime;
+                } else {
+                    plantState.burnProgress -= 0.1f * frameTime;
+                }
+                plantState.burnProgress = glm::clamp(plantState.burnProgress, 0.0f, 1.0f);
+
+                if (plantState.burnProgress > 0.01f) {
+                    plantTransform.scale -= glm::vec3(0.05f * frameTime * plantState.burnProgress);
+                    int particleCount = static_cast<int>(plantState.burnProgress * 20.0f);
+                    particleSystem->emitFire(plantTransform.translation, plantTransform.scale.y, particleCount);
+                }
+
+                plantTransform.scale = glm::clamp(plantTransform.scale, glm::vec3(0.1f), glm::vec3(3.0f));
+            }
+
+            particleSystem->update(
+                frameTime,
+                dayNightCycleSystem->getWeather(),
+                viewerObject.getTransform().translation);
+
             uboBuffers[frameIndex]->writeToBuffer(&ubo);
             uboBuffers[frameIndex]->flush();
 
@@ -206,13 +291,17 @@ void VulkanApp::run() {
             if (cameraIsInsideGlobe) {
                 // Render globe first as a background
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
+                groundSystem->render(frameInfo);
                 renderSystem->renderGameObjects(frameInfo);
-                //pointLightSystem->render(frameInfo);
+                dayNightCycleSystem->render(frameInfo, ubo);
+                particleSystem->render(frameInfo);
             } else {
                 // Render opaque objects first, then the translucent globe
                 renderSystem->renderGameObjects(frameInfo);
-                //pointLightSystem->render(frameInfo);
+                groundSystem->render(frameInfo);
+                dayNightCycleSystem->render(frameInfo, ubo);
                 globeSystem->render(frameInfo, viewerObject.getTransform().translation);
+                particleSystem->render(frameInfo);
             }
 
             vulkanRenderer.endSwapChainRenderPass(commandBuffer);
@@ -256,4 +345,15 @@ void VulkanApp::loadGameObjects() {
         gameObjects.emplace(gameObject.getId(), std::move(gameObject));
     }
 }
+
+void VulkanApp::triggerFireOnObject(GameObject::id_t objectId) {
+    auto it = gameObjects.find(objectId);
+    if (it != gameObjects.end()) {
+        GameObject& obj = it->second;
+        const float radius = 2.0f;
+        const int count = 200;
+        particleSystem->emitFire(obj.getTransform().translation, radius, count);
+    }
+}
+
 } // namespace rtg
