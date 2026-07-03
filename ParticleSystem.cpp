@@ -181,4 +181,32 @@ void ParticleSystem::render(FrameInfo& frameInfo) {
     vkCmdDraw(frameInfo.commandBuffer, activeParticles, 1, 0, 0);
 }
 
+void ParticleSystem::emitFire(const glm::vec3& position, float radius, int count) {
+    if (activeParticles + count > maxParticles) {
+        count = maxParticles - activeParticles;
+    }
+
+    for (int i = 0; i < count; ++i) {
+        Particle& p = particles[activeParticles];
+
+        const float x_offset = (static_cast<float>(rand()) / RAND_MAX - 0.5f) * radius;
+        const float y_offset = (static_cast<float>(rand()) / RAND_MAX) * radius * 1.5f;
+        const float z_offset = (static_cast<float>(rand()) / RAND_MAX - 0.5f) * radius;
+
+        p.position = position + glm::vec3(x_offset, y_offset, z_offset);
+        p.life = 0.4f + (static_cast<float>(rand()) / RAND_MAX) * 0.4f; // 0.4 to 0.8 seconds
+        p.velocity = glm::vec3(0.0f, 8.0f, 0.0f); // Upwards
+
+        // Mix of red, orange, yellow for fire/smoke
+        if (rand() % 3 == 0) {
+            p.color = glm::vec4(0.2f, 0.2f, 0.2f, 0.5f); // Smoke
+        } else if (rand() % 2 == 0) {
+            p.color = glm::vec4(1.0f, 0.2f, 0.0f, 0.8f); // Orange/Red
+        } else {
+            p.color = glm::vec4(1.0f, 0.8f, 0.0f, 0.7f); // Yellow
+        }
+        activeParticles++;
+    }
+}
+
 } // namespace rtg

@@ -204,6 +204,45 @@ void VulkanApp::run() {
             ubo.projection = camera.getProjection();
             ubo.view = camera.getView();
             dayNightCycleSystem->update(frameTime, ubo);
+
+            if (closeUpTarget) {
+                auto& plantState = closeUpTarget->getEnvironmentalState();
+                auto& plantTransform = closeUpTarget->getTransform();
+                WeatherType currentWeather = dayNightCycleSystem->getWeather();
+                float sunIntensity = ubo.sunColor.a;
+
+                // 1. Moisture update
+                if (currentWeather == WeatherType::RAIN || currentWeather == WeatherType::SNOW) {
+                    plantState.moisture += 0.5f * frameTime;
+                } else if (sunIntensity > 0.1f) {
+                    plantState.moisture -= 0.2f * sunIntensity * frameTime;
+                }
+                plantState.moisture = glm::clamp(plantState.moisture, 0.0f, 2.0f);
+
+                // 2. Growth update
+                if (plantState.moisture > 1.2f && sunIntensity > 0.2f) {
+                    plantTransform.scale += glm::vec3(0.1f * frameTime);
+                }
+
+                // 3. Burning and shrinking
+                const float burnMoistureThreshold = 0.1f;
+                const float sunBurnIntensityThreshold = 0.8f;
+                if (plantState.moisture < burnMoistureThreshold && sunIntensity > sunBurnIntensityThreshold && currentWeather == WeatherType::CLEAR) {
+                    plantState.burnProgress += 0.2f * frameTime;
+                } else {
+                    plantState.burnProgress -= 0.1f * frameTime;
+                }
+                plantState.burnProgress = glm::clamp(plantState.burnProgress, 0.0f, 1.0f);
+
+                if (plantState.burnProgress > 0.01f) {
+                    plantTransform.scale -= glm::vec3(0.05f * frameTime * plantState.burnProgress);
+                    int particleCount = static_cast<int>(plantState.burnProgress * 20.0f);
+                    particleSystem->emitFire(plantTransform.translation, plantTransform.scale.y, particleCount);
+                }
+
+                plantTransform.scale = glm::clamp(plantTransform.scale, glm::vec3(0.1f), glm::vec3(3.0f));
+            }
+
             particleSystem->update(
                 frameTime,
                 dayNightCycleSystem->getWeather(),
@@ -277,4 +316,15 @@ void VulkanApp::loadGameObjects() {
         gameObjects.emplace(gameObject.getId(), std::move(gameObject));
     }
 }
+
+void VulkanApp::triggerFireOnObject(GameObject::id_t objectId) {
+    auto it = gameObjects.find(objectId);
+    if (it != gameObjects.end()) {
+        GameObject& obj = it->second;
+        const float radius = 2.0f;
+        const int count = 200;
+        particleSystem->emitFire(obj.getTransform().translation, radius, count);
+    }
+}
+
 } // namespace rtg

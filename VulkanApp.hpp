@@ -34,6 +34,7 @@ class VulkanApp final {
 
   void run();
   void reset() { m_resetFlag = true; }
+  void triggerFireOnObject(GameObject::id_t objectId);
 
  private:
     void loadGameObjects();

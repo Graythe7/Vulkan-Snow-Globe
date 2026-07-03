@@ -31,6 +31,7 @@ public:
 
     void update(float dt, WeatherType weather, const glm::vec3& cameraPosition);
     void render(FrameInfo& frameInfo);
+    void emitFire(const glm::vec3& position, float radius, int count);
 
 private:
     void createPipelineLayout(VkDescriptorSetLayout globalSetLayout);
