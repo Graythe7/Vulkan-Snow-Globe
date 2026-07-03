@@ -29,17 +29,26 @@ layout(push_constant) uniform Push {
 
 void main() {
     vec3 normal = normalize(fragNormalWorld);
-    vec3 totalDiffuseLight = vec3(0.0);
+    vec3 viewDir = normalize(inverse(ubo.view)[3].xyz - fragPosWorld);
+
+    // Ambient lighting
+    vec3 ambientLight = ubo.ambientLightColor.xyz * ubo.ambientLightColor.w;
 
     // Sun lighting
-    vec3 directionToSun = -normalize(ubo.sunDirection); // Directional light, so direction is constant
-    totalDiffuseLight += ubo.sunColor.xyz * ubo.sunColor.w * max(dot(normal, directionToSun), 0.0);
+    vec3 directionToSun = -normalize(ubo.sunDirection);
+    float diffuseSun = max(dot(normal, directionToSun), 0.0);
+    vec3 reflectSunDir = reflect(-directionToSun, normal);
+    float specSun = pow(max(dot(viewDir, reflectSunDir), 0.0), 32.0); // 32.0 is shininess
 
     // Moon lighting
-    vec3 directionToMoon = -normalize(ubo.moonDirection); // Directional light
-    totalDiffuseLight += ubo.moonColor.xyz * ubo.moonColor.w * max(dot(normal, directionToMoon), 0.0);
+    vec3 directionToMoon = -normalize(ubo.moonDirection);
+    float diffuseMoon = max(dot(normal, directionToMoon), 0.0);
+    vec3 reflectMoonDir = reflect(-directionToMoon, normal);
+    float specMoon = pow(max(dot(viewDir, reflectMoonDir), 0.0), 32.0);
 
-    vec3 ambientLight = ubo.ambientLightColor.xyz * ubo.ambientLightColor.w; // Ambient light is global
+    // Combine lighting components
+    vec3 totalDiffuseLight = (ubo.sunColor.xyz * ubo.sunColor.w * diffuseSun) + (ubo.moonColor.xyz * ubo.moonColor.w * diffuseMoon);
+    vec3 totalSpecularLight = (ubo.sunColor.xyz * ubo.sunColor.w * specSun * 0.5) + (ubo.moonColor.xyz * ubo.moonColor.w * specMoon * 0.5); // 0.5 is specular strength
 
-    outColor = vec4((totalDiffuseLight + ambientLight) * fragColor, 1.0);
+    outColor = vec4((ambientLight + totalDiffuseLight) * fragColor + totalSpecularLight, 1.0);
 }
