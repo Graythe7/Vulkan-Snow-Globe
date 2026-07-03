@@ -14,7 +14,7 @@ classDiagram
         -vulkanRenderer : VulkanRenderer
         -globalPool : unique_ptr~DescriptorPool~
         -renderSystem : unique_ptr~RenderSystem~
-        -pointLightSystem : unique_ptr~PointLightSystem~
+        -DayNightCycleSystem: unique_ptr~DayNightCycleSystem~
         -globeSystem : unique_ptr~GlobeSystem~
         -gameObjects : vector~GameObject~
         +VulkanApp()
@@ -289,7 +289,6 @@ classDiagram
     VulkanApp *-- VulkanRenderer : contains
     VulkanApp *-- GameObject : aggregates asset list (vector)
     VulkanApp *-- RenderSystem : executes main render pass
-    VulkanApp *-- DayNightCycleSystem : manages dynamic celestial systems (unique_ptr)
     VulkanApp *-- GlobeSystem : executes conditional background/foreground pass
     VulkanApp *-- AppController : contains (Composition)
 
@@ -297,15 +296,17 @@ classDiagram
     VulkanApp ..> MovementController : processes navigation on stack
     VulkanApp ..> GameObject : creates viewerObject instance on stack
     VulkanApp ..> RenderSystem : instantiates inside loop execution scope
+    VulkanApp ..> DayNightCycleSystem : instantiates on stack in run()
+    VulkanApp ..> GlobalUbo : structures CPU framing memory pages
 
     VulkanApp *-- Buffer : allocates globalUboBuffer (Uniform Buffer Layer)
     VulkanApp ..> FrameInfo : constructs packet on stack per iteration
-    VulkanApp ..> GlobalUbo : structures CPU frame memory
     VulkanApp *-- DescriptorPool : owns context resources (unique_ptr)
     VulkanApp ..> DescriptorSetLayout : defines layout topologies using Builder
     VulkanApp ..> DescriptorWriter : handles variable data registration sequences
 
     AppController ..> VulkanApp : modifies control state flags (Dependency)
+    AppController ..> DayNightCycleSystem : manipulates time factors (Dependency)
     MovementController ..> GameObject : updates structural translation nodes (Dependency)
     
     GameObject *-- TransformComponent : contains
@@ -318,7 +319,7 @@ classDiagram
     RenderSystem ..> FrameInfo : consumes transformation pipelines (Dependency)
     RenderSystem ..> DescriptorSetLayout : pipeline layout definitions (Dependency)
 
-    PointLightSystem ..> FrameInfo : additive light billboard pass (Dependency)
+    DayNightCycleSystem ..> GlobalUbo : mutates planetary rendering components (Dependency)
 
     GlobeSystem *-- VulkanTexture : encapsulates image sampler resources (unique_ptr)
     GlobeSystem --> VulkanModel : shares geometry allocations (shared_ptr)
