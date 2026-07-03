@@ -66,8 +66,8 @@ void RenderSystem::createPipeline(VkRenderPass renderPass) {
   pipelineConfig.pipelineLayout = pipelineLayout;
   pipeline = std::make_unique<VulkanPipeline>(
       device,
-      "shaders/simple_shader.vert.spv",
-      "shaders/simple_shader.frag.spv",
+      "shaders/phong_shading.vert.spv",
+      "shaders/phong_shading.frag.spv",
       pipelineConfig);
 }
 

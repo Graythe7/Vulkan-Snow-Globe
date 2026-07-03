@@ -280,6 +280,11 @@ namespace rtg {
         const char** glfwExtensions;
         glfwExtensions = glfwGetRequiredInstanceExtensions(&glfwExtensionCount);
 
+        if (glfwExtensions == nullptr) {
+            // This can happen if Vulkan is not available or no window surface creation extensions were found.
+            return {};
+        }
+
         std::vector<const char*> extensions(glfwExtensions, glfwExtensions + glfwExtensionCount);
 
         if (enableValidationLayers) {

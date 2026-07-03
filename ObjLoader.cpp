@@ -21,6 +21,9 @@ bool ObjLoader::loadModel(const std::string& filepath, ObjModelData& outData, st
     std::vector<glm::vec3> rawNormals;
     std::vector<glm::vec2> rawUVs;
 
+    // Map for vertex deduplication
+    std::unordered_map<rtg::ObjModelData::Vertex, uint32_t, rtg::VertexHasher> uniqueVertices;
+
     std::string line;
     while (std::getline(file, line)) {
         // Handle comments or empty lines
@@ -62,8 +65,6 @@ bool ObjLoader::loadModel(const std::string& filepath, ObjModelData& outData, st
         else if (type == "f") {
             std::vector<std::string> faceTokens;
             std::string token;
-            // Map for vertex deduplication, moved outside the loops.
-            std::unordered_map<rtg::ObjModelData::Vertex, uint32_t, rtg::VertexHasher> uniqueVertices;
 
             while (ss >> token) {
                 faceTokens.push_back(token);
@@ -78,7 +79,7 @@ bool ObjLoader::loadModel(const std::string& filepath, ObjModelData& outData, st
                     std::replace(cornerTokens[c].begin(), cornerTokens[c].end(), '/', ' ');
                     std::stringstream tokenStream(cornerTokens[c]);
 
-                    int vIndex = -1, vtIndex = -1, vnIndex = -1;
+                    int vIndex = 0, vtIndex = 0, vnIndex = 0;
 
                     // Handle different Wavefront OBJ face token styles:
                     // 1. v

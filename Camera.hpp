@@ -25,7 +25,7 @@ public:
     void setViewYXZ(const glm::vec3& position, const glm::vec3& rotation);
 
     void setViewGlobe(const glm::vec3& globePosition, float globeRadius);
-    void setViewCloseUp(const GameObject& target, const glm::vec3& offset = {0.f, -2.f, -5.f});
+    void setViewCloseUp(const GameObject& target, const glm::vec3& offset = {0.f, 1.f, 20.f});
 
     const glm::mat4& getProjection() const { return projectionMatrix; }
     const glm::mat4& getView() const { return viewMatrix; }

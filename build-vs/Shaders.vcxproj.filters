@@ -7,10 +7,10 @@
     <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\79b48a02871981ac85596c828d18d759\point_light.vert.spv.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
-    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\79b48a02871981ac85596c828d18d759\simple_shader.frag.spv.rule">
+    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\79b48a02871981ac85596c828d18d759\phong_shading.frag.spv.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
-    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\79b48a02871981ac85596c828d18d759\simple_shader.vert.spv.rule">
+    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\79b48a02871981ac85596c828d18d759\phong_shading.vert.spv.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
     <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\7bb71dd31955f1fc421c9562f58feacf\Shaders.rule">

@@ -19,6 +19,16 @@ void AppController::processInput(VulkanApp& app, DayNightCycleSystem& dayNightSy
     if (glfwGetKey(window, keys.decreaseTime) == GLFW_PRESS) {
         dayNightSystem.decreaseTimeSpeed();
     }
+
+    // Trigger fire effect on object with ID 2 (Sakura flower)
+    if (glfwGetKey(window, keys.fireEffect) == GLFW_PRESS || glfwGetKey(window, GLFW_KEY_F4) == GLFW_PRESS) {
+        if (!fireEffectKeyPressed) {
+            app.triggerFireOnObject(2);
+            fireEffectKeyPressed = true;
+        }
+    } else {
+        fireEffectKeyPressed = false;
+    }
 }
 
 } // namespace rtg

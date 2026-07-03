@@ -18,5 +18,8 @@ struct GlobalUbo {
   glm::vec3 moonPosition;
   alignas(16) glm::vec3 moonDirection;
   alignas(16) glm::vec4 moonColor;
+
+  float sunScale{20.f};
+  float moonScale{5.f};
 };
 } // namespace rtg

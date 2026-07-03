@@ -75,14 +75,6 @@ classDiagram
         -createPipeline(renderPass: VkRenderPass) void
     }
 
-    class PointLightSystem {
-        -vulkanDevice : VulkanDevice&
-        -vulkanPipeline : unique_ptr~VulkanPipeline~
-        -pipelineLayout : VkPipelineLayout
-        +PointLightSystem(device: VulkanDevice&, renderPass: VkRenderPass, globalSetLayout: VkDescriptorSetLayout)
-        +render(frameInfo: FrameInfo&) void
-    }
-
     class GlobeSystem {
         -device : VulkanDevice&
         -insidePipeline : unique_ptr~VulkanPipeline~
@@ -96,6 +88,26 @@ classDiagram
         +loadGlobe(modelPath: string, texturePath: string, layout: DescriptorSetLayout&, pool: DescriptorPool&) void
         +render(frameInfo: FrameInfo&, cameraPosition: const glm::vec3&) const void
         +getScale() float
+    }
+
+    class DayNightCycleSystem {
+        -device : VulkanDevice&
+        -pipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        -sunModel : unique_ptr~VulkanModel~
+        -moonModel : unique_ptr~VulkanModel~
+        -m_timeOfDay : float
+        -m_timeSpeedFactor : float
+        -m_cycleDuration : float
+        -m_globeRadius : float
+        -m_lightDistance : float
+        +DayNightCycleSystem(device: VulkanDevice&, rp: VkRenderPass, layout: VkDescriptorSetLayout, radius: float, dist: float)
+        +update(frameTime: float, ubo: GlobalUbo&) void
+        +render(frameInfo: FrameInfo&, ubo: const GlobalUbo&) void
+        +increaseTimeSpeed(factor: float) void
+        +decreaseTimeSpeed(factor: float) void
+        -createPipelineLayout(globalSetLayout: VkDescriptorSetLayout) void
+        -createPipeline(renderPass: VkRenderPass) void
     }
 
     class VulkanTexture {
@@ -235,8 +247,15 @@ classDiagram
     }
 
     class GlobalUbo {
-        +projectionView : glm::mat4
-        +lightDirection : glm::vec3
+        +projection : glm::mat4
+        +view : glm::mat4
+        +ambientLightColor : glm::vec4
+        +sunPosition : glm::vec3
+        +sunColor : glm::vec4
+        +moonPosition : glm::vec3
+        +moonColor : glm::vec4
+        +sunScale : float
+        +moonScale : float
     }
 
     class DescriptorSetLayout {
@@ -270,7 +289,7 @@ classDiagram
     VulkanApp *-- VulkanRenderer : contains
     VulkanApp *-- GameObject : aggregates asset list (vector)
     VulkanApp *-- RenderSystem : executes main render pass
-    VulkanApp *-- PointLightSystem : executes light rendering
+    VulkanApp *-- DayNightCycleSystem : manages dynamic celestial systems (unique_ptr)
     VulkanApp *-- GlobeSystem : executes conditional background/foreground pass
     VulkanApp *-- AppController : contains (Composition)
 
@@ -305,6 +324,13 @@ classDiagram
     GlobeSystem --> VulkanModel : shares geometry allocations (shared_ptr)
     GlobeSystem ..> FrameInfo : samples texture bindings into active pass
     GlobeSystem --> VulkanDevice : couples descriptor rules
+
+    DayNightCycleSystem *-- VulkanModel : uniquely owns orbital visual meshes (unique_ptr)
+    DayNightCycleSystem *-- PointLightPushConstants : Nested Layout Struct
+    DayNightCycleSystem ..> PointLightPushConstants : loads active vertex offsets
+    DayNightCycleSystem ..> GlobalUbo : mutates astronomical parameters (Dependency)
+    DayNightCycleSystem ..> FrameInfo : reads draw recording channels (Dependency)
+    DayNightCycleSystem --> VulkanDevice : context layout links
     
     VulkanTexture --> VulkanDevice : loads binary image layers to local VRAM
 
