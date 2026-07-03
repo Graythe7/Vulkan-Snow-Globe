@@ -120,7 +120,7 @@ void VulkanApp::run() {
             // To target a specific object, you can find it by its ID.
             // The IDs are assigned in the order objects are loaded from the config file, starting from 0.
             // For example, to target the second object loaded (ID 1):
-            const GameObject::id_t targetId = 1;
+            const GameObject::id_t targetId = 3;
             auto it = gameObjects.find(targetId);
             if (it != gameObjects.end()) {
                 closeUpTarget = &it->second;
