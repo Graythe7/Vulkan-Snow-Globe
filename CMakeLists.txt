@@ -130,8 +130,8 @@ if(NOT GLSLC)
 endif()
 
 set(SHADER_FILES
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.vert"
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/simple_shader.frag"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/phong_shading.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/phong_shading.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/ground.vert"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/ground.frag"
     "${CMAKE_CURRENT_SOURCE_DIR}/shaders/point_light.vert"
