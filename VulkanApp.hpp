@@ -38,7 +38,7 @@ class VulkanApp final {
 
  private:
     void loadGameObjects();
-    void cleanup();
+    void cleanup() const;
 
     VulkanWindow window{WIDTH, HEIGHT, "Vulkan App"};
     VulkanDevice device{window};
