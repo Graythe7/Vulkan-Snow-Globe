@@ -21,7 +21,7 @@ enum class WeatherType {
     SNOW
 };
 
-class DayNightCycleSystem {
+class DayNightCycleSystem final{
 public:
     DayNightCycleSystem(
         VulkanDevice& device,
@@ -35,7 +35,7 @@ public:
     DayNightCycleSystem& operator=(const DayNightCycleSystem&) = delete;
 
     void update(float frameTime, GlobalUbo& ubo);
-    void render(FrameInfo& frameInfo, const GlobalUbo& ubo);
+    void render(FrameInfo& frameInfo, const GlobalUbo& ubo) const;
 
     void increaseTimeSpeed(float factor = 0.1f);
     void decreaseTimeSpeed(float factor = 0.1f);

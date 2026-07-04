@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <ResultsSession>
-   <SessionData configName="700120 rule set 2024" configPseudoUrl="c++test.user://700120 rule set 2024" enabledAnalysis="Static" enabledHandlers="com.parasoft.xtest.checkers.api.scope.factory;com.parasoft.xtest.checkers.api.standards.factory" hasViols="true" header="??:VulkanApp:??true??false??" runId="" startTime="1783179548636" tool="c++test">
+   <SessionData configName="700120 rule set 2024" configPseudoUrl="c++test.user://700120 rule set 2024" enabledAnalysis="Static" enabledHandlers="com.parasoft.xtest.checkers.api.scope.factory;com.parasoft.xtest.checkers.api.standards.factory" hasViols="true" header="??:VulkanApp:??true??false??" runId="" startTime="1783180369074" tool="c++test">
       <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
       <Authors>
          <Author id="dev1" name="965098"/>
       </Authors>
       <Selection>
-         <Res id="VulkanPortable/VulkanApp/Source Files/GlobeSystem.cpp"/>
-         <Res id="VulkanPortable/VulkanApp/Header Files/GlobeSystem.hpp"/>
+         <Res id="VulkanPortable/VulkanApp/Source Files/DayNightCycleSystem.cpp"/>
+         <Res id="VulkanPortable/VulkanApp/Header Files/DayNightCycleSystem.hpp"/>
       </Selection>
       <XmlDataFiles file0="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\.parasoft.dat\.solutions\VulkanPortable\session_results_report_xml\cs_violations.xml"/>
    </SessionData>
    <Locations>
-      <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\GlobeSystem.cpp" loc="VulkanPortable/VulkanApp/Source Files/GlobeSystem.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
-      <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\GlobeSystem.hpp" loc="VulkanPortable/VulkanApp/Header Files/GlobeSystem.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\DayNightCycleSystem.cpp" loc="VulkanPortable/VulkanApp/Source Files/DayNightCycleSystem.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
+      <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\DayNightCycleSystem.hpp" loc="VulkanPortable/VulkanApp/Header Files/DayNightCycleSystem.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
    </Locations>
    <CodingStandards>
       <TestedFilesDetails>
-         <Total name="Suppressed / Total" supp="0" total="4">
-            <Project name="VulkanApp" supp="0" total="4">
-               <Res name="Source Files" supp="0" total="3">
-                  <Res loc="VulkanPortable/VulkanApp/Source Files/GlobeSystem.cpp" locType="sr" name="GlobeSystem.cpp" supp="0" total="3"/>
+         <Total name="Suppressed / Total" supp="0" total="3">
+            <Project name="VulkanApp" supp="0" total="3">
+               <Res name="Source Files" supp="0" total="2">
+                  <Res loc="VulkanPortable/VulkanApp/Source Files/DayNightCycleSystem.cpp" locType="sr" name="DayNightCycleSystem.cpp" supp="0" total="2"/>
                </Res>
                <Res name="Header Files" supp="0" total="1">
-                  <Res loc="VulkanPortable/VulkanApp/Header Files/GlobeSystem.hpp" locType="sr" name="GlobeSystem.hpp" supp="0" total="1"/>
+                  <Res loc="VulkanPortable/VulkanApp/Header Files/DayNightCycleSystem.hpp" locType="sr" name="DayNightCycleSystem.hpp" supp="0" total="1"/>
                </Res>
             </Project>
          </Total>

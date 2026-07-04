@@ -228532,11 +228532,20 @@ EOR
 
 H 190 C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\DayNightCycleSystem.cpp
 
+K o
+I VK_NULL_HANDLE
+F 190
+L 36
+S 36
+f 101
+l 43
+EOR
+
 K f
 I assert
 F 190
-L 59
-S 59
+L 69
+S 69
 f 19
 l 39
 EOR
@@ -228544,8 +228553,8 @@ EOR
 K o
 I VK_FALSE
 F 190
-L 65
-S 65
+L 75
+S 75
 f 101
 l 129
 EOR
@@ -228553,8 +228562,8 @@ EOR
 K o
 I VK_FALSE
 F 190
-L 66
-S 66
+L 76
+S 76
 f 101
 l 129
 EOR

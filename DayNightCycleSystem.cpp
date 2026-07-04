@@ -19,12 +19,12 @@ struct PointLightPushConstants {
 };
 
 DayNightCycleSystem::DayNightCycleSystem(
-    VulkanDevice& device,
+    VulkanDevice& vulkanDevice,
     VkRenderPass renderPass,
     VkDescriptorSetLayout globalSetLayout,
     float globeRadius,
     float lightDistance)
-    : device{device}, m_globeRadius(globeRadius), m_lightDistance(lightDistance) {
+    : m_globeRadius(globeRadius), m_lightDistance(lightDistance), device{ vulkanDevice } {
     createPipelineLayout(globalSetLayout);
     createPipeline(renderPass);
     sunModel = VulkanModel::createModelFromFile(this->device, "models/sphere.obj");
@@ -32,7 +32,17 @@ DayNightCycleSystem::DayNightCycleSystem(
 }
 
 DayNightCycleSystem::~DayNightCycleSystem() {
-    vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    try {
+        if (pipelineLayout != VK_NULL_HANDLE) {
+            vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+        }
+    }
+    catch (const std::exception& e) {
+        std::cerr << "Exception caught in ~DayNightCycleSystem: " << e.what() << std::endl;
+    }
+    catch (...) {
+        std::cerr << "Unknown exception caught in ~DayNightCycleSystem." << std::endl;
+    }
 }
 
 void DayNightCycleSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout) {
@@ -123,7 +133,7 @@ void DayNightCycleSystem::update(float frameTime, GlobalUbo& ubo) {
     ubo.moonScale = m_moonScale;
 }
 
-void DayNightCycleSystem::render(FrameInfo& frameInfo, const GlobalUbo& ubo) {
+void DayNightCycleSystem::render(FrameInfo& frameInfo, const GlobalUbo& ubo) const {
     pipeline->bind(frameInfo.commandBuffer);
 
     vkCmdBindDescriptorSets(

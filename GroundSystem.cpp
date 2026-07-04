@@ -20,17 +20,23 @@ struct GroundPushConstantData {
 };
 
 GroundSystem::GroundSystem(
-    VulkanDevice &device, 
-    VkRenderPass renderPass, 
+    VulkanDevice& vulkanDevice,
+    VkRenderPass renderPass,
     VkDescriptorSetLayout globalSetLayout,
     VkDescriptorSetLayout textureSetLayout)
-    : device{device} {
+    : device{ vulkanDevice } {
     createPipelineLayout(globalSetLayout, textureSetLayout);
     createPipeline(renderPass);
 }
 
 GroundSystem::~GroundSystem() {
-    vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    try {
+        vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    }
+    catch (...) {
+        // Destructors must never throw exceptions. 
+        // Catching everything prevents unexpected program termination.
+    }
 }
 
 void GroundSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout) {
