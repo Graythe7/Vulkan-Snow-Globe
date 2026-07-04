@@ -1,0 +1,5890 @@
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure 'VkExtensionProperties' in a translation unit 'context.c'
+<l>165
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure '_GLFWerror' in a translation unit 'context.c'
+<l>229
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure '_GLFWmonitor' in a translation unit 'context.c'
+<l>425
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure '_GLFWcursor' in a translation unit 'context.c'
+<l>449
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure '_GLFWmapping' in a translation unit 'context.c'
+<l>469
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure '_GLFWjoystick' in a translation unit 'context.c'
+<l>479
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure 'GLFWimage' in a translation unit 'context.c'
+<l>1720
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure 'GLFWgamepadstate' in a translation unit 'context.c'
+<l>1744
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_joystick.h
+<c>CODSTA-115
+<b>Consider hiding the implementation of the structure '_GLFWjoyobjectWin32' in a translation unit 'context.c'
+<l>35
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The left hand operand of the '&' operator has essentially signed type: int
+<l>476
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The left hand operand of the '&' operator has essentially signed type: int
+<l>479
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The left hand operand of the '&' operator has essentially signed type: int
+<l>490
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The left hand operand of the '&' operator has essentially signed type: int
+<l>501
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The left hand operand of the '&' operator has essentially signed type: int
+<l>503
+<k>22
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The right hand operand of the '&' operator has essentially signed type: signed char
+<l>476
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The right hand operand of the '&' operator has essentially signed type: signed char
+<l>479
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The right hand operand of the '&' operator has essentially signed type: signed char
+<l>490
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The right hand operand of the '&' operator has essentially signed type: signed char
+<l>501
+<k>17
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-161_e
+<b>The right hand operand of the '&' operator has essentially signed type: signed char
+<l>503
+<k>22
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-CPP-53
+<b>Declare local variable 'window' as const
+<l>611
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-CPP-53
+<b>Declare local variable 'window' as const
+<l>643
+<k>18
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-CPP-53
+<b>Declare local variable 'en' as const
+<l>707
+<k>25
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\context.c
+<c>CODSTA-CPP-53
+<b>Declare local variable 'extensions' as const
+<l>724
+<k>21
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'description' of structure '_GLFWerror' are declared in suboptimal order for memory layout
+<l>229
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'ns' of structure '_GLFWinitconfig' are declared in suboptimal order for memory layout
+<l>240
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'title' of structure '_GLFWwndconfig' are declared in suboptimal order for memory layout
+<l>255
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'ns, x11' of structure '_GLFWwndconfig' are declared in suboptimal order for memory layout
+<l>255
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'frameName' of structure are declared in suboptimal order for memory layout
+<l>270
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'share' of structure '_GLFWctxconfig' are declared in suboptimal order for memory layout
+<l>286
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'nsgl' of structure '_GLFWctxconfig' are declared in suboptimal order for memory layout
+<l>286
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'handle' of structure '_GLFWfbconfig' are declared in suboptimal order for memory layout
+<l>312
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'GetIntegerv, GetString, GetStringi, destroy, extensionSupported, getProcAddress, makeCurrent, swapBuffers, swapInterval' of structure '_GLFWcontext' are declared in suboptimal order for memory layout
+<l>335
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'egl, osmesa, wgl' of structure '_GLFWcontext' are declared in suboptimal order for memory layout
+<l>335
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'cursor, monitor, userPointer' of structure '_GLFWwindow' are declared in suboptimal order for memory layout
+<l>366
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'callbacks, context, keys, mouseButtons, videoMode, win32' of structure '_GLFWwindow' are declared in suboptimal order for memory layout
+<l>366
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'modes, window' of structure '_GLFWmonitor' are declared in suboptimal order for memory layout
+<l>425
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'currentMode, currentRamp, originalRamp, win32' of structure '_GLFWmonitor' are declared in suboptimal order for memory layout
+<l>425
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'win32' of structure '_GLFWcursor' are declared in suboptimal order for memory layout
+<l>449
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'axes, buttons, hats, mapping, userPointer' of structure '_GLFWjoystick' are declared in suboptimal order for memory layout
+<l>479
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'guid, name, win32' of structure '_GLFWjoystick' are declared in suboptimal order for memory layout
+<l>479
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'cursorListHead, errorListHead, mappings, monitors, windowListHead' of structure '_GLFWlibrary' are declared in suboptimal order for memory layout
+<l>516
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'callbacks, contextSlot, egl, errorLock, errorSlot, hints, joysticks, osmesa, timer, vk, wgl, win32' of structure '_GLFWlibrary' are declared in suboptimal order for memory layout
+<l>516
+<k>8
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'win32' of structure are declared in suboptimal order for memory layout
+<l>543
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'EnumerateInstanceExtensionProperties, GetInstanceProcAddr, handle' of structure are declared in suboptimal order for memory layout
+<l>549
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>OPT-13
+<b>Members 'extensions' of structure are declared in suboptimal order for memory layout
+<l>549
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-build\src\glfw_config.h
+<c>PFO-08
+<b>Every include file must contain a mechanism that prevents multiple inclusion
+<l>1
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>OPT-13
+<b>Members 'pixels' of structure 'GLFWimage' are declared in suboptimal order for memory layout
+<l>1720
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>PFO-08
+<b>Whole code in file should be secured from multiple inclusion
+<l>292
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>OPT-13
+<b>Members 'hRgnBlur' of structure 'DWM_BLURBEHIND' are declared in suboptimal order for memory layout
+<l>140
+<k>3
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>OPT-13
+<b>Members 'hinstance, hwnd' of structure 'VkWin32SurfaceCreateInfoKHR' are declared in suboptimal order for memory layout
+<l>271
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>OPT-13
+<b>Members 'clipboardString, disabledCursorWindow, rawInput' of structure '_GLFWlibraryWin32' are declared in suboptimal order for memory layout
+<l>335
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>OPT-13
+<b>Members 'dinput8, dwmapi, keycodes, keynames, ntdll, scancodes, shcore, user32, xinput' of structure '_GLFWlibraryWin32' are declared in suboptimal order for memory layout
+<l>335
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>OPT-13
+<b>Members 'adapterName, displayName, publicAdapterName, publicDisplayName' of structure '_GLFWmonitorWin32' are declared in suboptimal order for memory layout
+<l>399
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>OPT-13
+<b>Members 'index' of structure '_GLFWtlsWin32' are declared in suboptimal order for memory layout
+<l>427
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>OPT-13
+<b>Members 'section' of structure '_GLFWmutexWin32' are declared in suboptimal order for memory layout
+<l>435
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_joystick.h
+<c>PFO-08
+<b>Every include file must contain a mechanism that prevents multiple inclusion
+<l>1
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_joystick.h
+<c>OPT-13
+<b>Members 'device, index' of structure '_GLFWjoystickWin32' are declared in suboptimal order for memory layout
+<l>43
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_joystick.h
+<c>OPT-13
+<b>Members 'guid' of structure '_GLFWjoystickWin32' are declared in suboptimal order for memory layout
+<l>43
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>PFO-08
+<b>Every include file must contain a mechanism that prevents multiple inclusion
+<l>1
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>PFO-08
+<b>Every include file must contain a mechanism that prevents multiple inclusion
+<l>1
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>OPT-13
+<b>Members 'BindAPI, CreateContext, CreateWindowSurface, DestroyContext, DestroySurface, GetConfigAttrib, GetConfigs, GetDisplay, GetError, GetProcAddress, Initialize, MakeCurrent, QueryString, SwapBuffers, SwapInterval, Terminate, handle' of structure '_GLFWlibraryEGL' are declared in suboptimal order for memory layout
+<l>172
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>PFO-08
+<b>Every include file must contain a mechanism that prevents multiple inclusion
+<l>1
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>OPT-13
+<b>Members 'buffer' of structure '_GLFWcontextOSMesa' are declared in suboptimal order for memory layout
+<l>63
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>NAMING-01
+<b>'_glfw3_h_' isn't in uppercase
+<l>30
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_VERSION_MAJOR' using 'const' or 'enum' instead of '#define'
+<l>287
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_VERSION_MINOR' using 'const' or 'enum' instead of '#define'
+<l>294
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_VERSION_REVISION' using 'const' or 'enum' instead of '#define'
+<l>301
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_TRUE' using 'const' or 'enum' instead of '#define'
+<l>312
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_FALSE' using 'const' or 'enum' instead of '#define'
+<l>321
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_RELEASE' using 'const' or 'enum' instead of '#define'
+<l>331
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_PRESS' using 'const' or 'enum' instead of '#define'
+<l>338
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_REPEAT' using 'const' or 'enum' instead of '#define'
+<l>345
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HAT_CENTERED' using 'const' or 'enum' instead of '#define'
+<l>355
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HAT_UP' using 'const' or 'enum' instead of '#define'
+<l>356
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HAT_RIGHT' using 'const' or 'enum' instead of '#define'
+<l>357
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HAT_DOWN' using 'const' or 'enum' instead of '#define'
+<l>358
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HAT_LEFT' using 'const' or 'enum' instead of '#define'
+<l>359
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_UNKNOWN' using 'const' or 'enum' instead of '#define'
+<l>391
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_SPACE' using 'const' or 'enum' instead of '#define'
+<l>394
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_APOSTROPHE' using 'const' or 'enum' instead of '#define'
+<l>395
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_COMMA' using 'const' or 'enum' instead of '#define'
+<l>396
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_MINUS' using 'const' or 'enum' instead of '#define'
+<l>397
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_PERIOD' using 'const' or 'enum' instead of '#define'
+<l>398
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_SLASH' using 'const' or 'enum' instead of '#define'
+<l>399
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_0' using 'const' or 'enum' instead of '#define'
+<l>400
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_1' using 'const' or 'enum' instead of '#define'
+<l>401
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_2' using 'const' or 'enum' instead of '#define'
+<l>402
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_3' using 'const' or 'enum' instead of '#define'
+<l>403
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_4' using 'const' or 'enum' instead of '#define'
+<l>404
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_5' using 'const' or 'enum' instead of '#define'
+<l>405
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_6' using 'const' or 'enum' instead of '#define'
+<l>406
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_7' using 'const' or 'enum' instead of '#define'
+<l>407
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_8' using 'const' or 'enum' instead of '#define'
+<l>408
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_9' using 'const' or 'enum' instead of '#define'
+<l>409
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_SEMICOLON' using 'const' or 'enum' instead of '#define'
+<l>410
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_EQUAL' using 'const' or 'enum' instead of '#define'
+<l>411
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_A' using 'const' or 'enum' instead of '#define'
+<l>412
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_B' using 'const' or 'enum' instead of '#define'
+<l>413
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_C' using 'const' or 'enum' instead of '#define'
+<l>414
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_D' using 'const' or 'enum' instead of '#define'
+<l>415
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_E' using 'const' or 'enum' instead of '#define'
+<l>416
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F' using 'const' or 'enum' instead of '#define'
+<l>417
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_G' using 'const' or 'enum' instead of '#define'
+<l>418
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_H' using 'const' or 'enum' instead of '#define'
+<l>419
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_I' using 'const' or 'enum' instead of '#define'
+<l>420
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_J' using 'const' or 'enum' instead of '#define'
+<l>421
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_K' using 'const' or 'enum' instead of '#define'
+<l>422
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_L' using 'const' or 'enum' instead of '#define'
+<l>423
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_M' using 'const' or 'enum' instead of '#define'
+<l>424
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_N' using 'const' or 'enum' instead of '#define'
+<l>425
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_O' using 'const' or 'enum' instead of '#define'
+<l>426
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_P' using 'const' or 'enum' instead of '#define'
+<l>427
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_Q' using 'const' or 'enum' instead of '#define'
+<l>428
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_R' using 'const' or 'enum' instead of '#define'
+<l>429
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_S' using 'const' or 'enum' instead of '#define'
+<l>430
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_T' using 'const' or 'enum' instead of '#define'
+<l>431
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_U' using 'const' or 'enum' instead of '#define'
+<l>432
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_V' using 'const' or 'enum' instead of '#define'
+<l>433
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_W' using 'const' or 'enum' instead of '#define'
+<l>434
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_X' using 'const' or 'enum' instead of '#define'
+<l>435
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_Y' using 'const' or 'enum' instead of '#define'
+<l>436
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_Z' using 'const' or 'enum' instead of '#define'
+<l>437
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_LEFT_BRACKET' using 'const' or 'enum' instead of '#define'
+<l>438
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_BACKSLASH' using 'const' or 'enum' instead of '#define'
+<l>439
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_RIGHT_BRACKET' using 'const' or 'enum' instead of '#define'
+<l>440
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_GRAVE_ACCENT' using 'const' or 'enum' instead of '#define'
+<l>441
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_WORLD_1' using 'const' or 'enum' instead of '#define'
+<l>442
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_WORLD_2' using 'const' or 'enum' instead of '#define'
+<l>443
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_ESCAPE' using 'const' or 'enum' instead of '#define'
+<l>446
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_ENTER' using 'const' or 'enum' instead of '#define'
+<l>447
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_TAB' using 'const' or 'enum' instead of '#define'
+<l>448
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_BACKSPACE' using 'const' or 'enum' instead of '#define'
+<l>449
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_INSERT' using 'const' or 'enum' instead of '#define'
+<l>450
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_DELETE' using 'const' or 'enum' instead of '#define'
+<l>451
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_RIGHT' using 'const' or 'enum' instead of '#define'
+<l>452
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_LEFT' using 'const' or 'enum' instead of '#define'
+<l>453
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_DOWN' using 'const' or 'enum' instead of '#define'
+<l>454
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_UP' using 'const' or 'enum' instead of '#define'
+<l>455
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_PAGE_UP' using 'const' or 'enum' instead of '#define'
+<l>456
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_PAGE_DOWN' using 'const' or 'enum' instead of '#define'
+<l>457
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_HOME' using 'const' or 'enum' instead of '#define'
+<l>458
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_END' using 'const' or 'enum' instead of '#define'
+<l>459
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_CAPS_LOCK' using 'const' or 'enum' instead of '#define'
+<l>460
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_SCROLL_LOCK' using 'const' or 'enum' instead of '#define'
+<l>461
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_NUM_LOCK' using 'const' or 'enum' instead of '#define'
+<l>462
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_PRINT_SCREEN' using 'const' or 'enum' instead of '#define'
+<l>463
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_PAUSE' using 'const' or 'enum' instead of '#define'
+<l>464
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F1' using 'const' or 'enum' instead of '#define'
+<l>465
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F2' using 'const' or 'enum' instead of '#define'
+<l>466
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F3' using 'const' or 'enum' instead of '#define'
+<l>467
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F4' using 'const' or 'enum' instead of '#define'
+<l>468
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F5' using 'const' or 'enum' instead of '#define'
+<l>469
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F6' using 'const' or 'enum' instead of '#define'
+<l>470
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F7' using 'const' or 'enum' instead of '#define'
+<l>471
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F8' using 'const' or 'enum' instead of '#define'
+<l>472
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F9' using 'const' or 'enum' instead of '#define'
+<l>473
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F10' using 'const' or 'enum' instead of '#define'
+<l>474
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F11' using 'const' or 'enum' instead of '#define'
+<l>475
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F12' using 'const' or 'enum' instead of '#define'
+<l>476
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F13' using 'const' or 'enum' instead of '#define'
+<l>477
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F14' using 'const' or 'enum' instead of '#define'
+<l>478
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F15' using 'const' or 'enum' instead of '#define'
+<l>479
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F16' using 'const' or 'enum' instead of '#define'
+<l>480
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F17' using 'const' or 'enum' instead of '#define'
+<l>481
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F18' using 'const' or 'enum' instead of '#define'
+<l>482
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F19' using 'const' or 'enum' instead of '#define'
+<l>483
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F20' using 'const' or 'enum' instead of '#define'
+<l>484
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F21' using 'const' or 'enum' instead of '#define'
+<l>485
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F22' using 'const' or 'enum' instead of '#define'
+<l>486
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F23' using 'const' or 'enum' instead of '#define'
+<l>487
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F24' using 'const' or 'enum' instead of '#define'
+<l>488
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_F25' using 'const' or 'enum' instead of '#define'
+<l>489
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_0' using 'const' or 'enum' instead of '#define'
+<l>490
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_1' using 'const' or 'enum' instead of '#define'
+<l>491
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_2' using 'const' or 'enum' instead of '#define'
+<l>492
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_3' using 'const' or 'enum' instead of '#define'
+<l>493
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_4' using 'const' or 'enum' instead of '#define'
+<l>494
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_5' using 'const' or 'enum' instead of '#define'
+<l>495
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_6' using 'const' or 'enum' instead of '#define'
+<l>496
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_7' using 'const' or 'enum' instead of '#define'
+<l>497
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_8' using 'const' or 'enum' instead of '#define'
+<l>498
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_9' using 'const' or 'enum' instead of '#define'
+<l>499
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_DECIMAL' using 'const' or 'enum' instead of '#define'
+<l>500
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_DIVIDE' using 'const' or 'enum' instead of '#define'
+<l>501
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_MULTIPLY' using 'const' or 'enum' instead of '#define'
+<l>502
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_SUBTRACT' using 'const' or 'enum' instead of '#define'
+<l>503
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_ADD' using 'const' or 'enum' instead of '#define'
+<l>504
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_ENTER' using 'const' or 'enum' instead of '#define'
+<l>505
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_KP_EQUAL' using 'const' or 'enum' instead of '#define'
+<l>506
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_LEFT_SHIFT' using 'const' or 'enum' instead of '#define'
+<l>507
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_LEFT_CONTROL' using 'const' or 'enum' instead of '#define'
+<l>508
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_LEFT_ALT' using 'const' or 'enum' instead of '#define'
+<l>509
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_LEFT_SUPER' using 'const' or 'enum' instead of '#define'
+<l>510
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_RIGHT_SHIFT' using 'const' or 'enum' instead of '#define'
+<l>511
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_RIGHT_CONTROL' using 'const' or 'enum' instead of '#define'
+<l>512
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_RIGHT_ALT' using 'const' or 'enum' instead of '#define'
+<l>513
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_RIGHT_SUPER' using 'const' or 'enum' instead of '#define'
+<l>514
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_KEY_MENU' using 'const' or 'enum' instead of '#define'
+<l>515
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOD_SHIFT' using 'const' or 'enum' instead of '#define'
+<l>533
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOD_CONTROL' using 'const' or 'enum' instead of '#define'
+<l>538
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOD_ALT' using 'const' or 'enum' instead of '#define'
+<l>543
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOD_SUPER' using 'const' or 'enum' instead of '#define'
+<l>548
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOD_CAPS_LOCK' using 'const' or 'enum' instead of '#define'
+<l>554
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOD_NUM_LOCK' using 'const' or 'enum' instead of '#define'
+<l>560
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_1' using 'const' or 'enum' instead of '#define'
+<l>571
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_2' using 'const' or 'enum' instead of '#define'
+<l>572
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_3' using 'const' or 'enum' instead of '#define'
+<l>573
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_4' using 'const' or 'enum' instead of '#define'
+<l>574
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_5' using 'const' or 'enum' instead of '#define'
+<l>575
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_6' using 'const' or 'enum' instead of '#define'
+<l>576
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_7' using 'const' or 'enum' instead of '#define'
+<l>577
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MOUSE_BUTTON_8' using 'const' or 'enum' instead of '#define'
+<l>578
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_1' using 'const' or 'enum' instead of '#define'
+<l>592
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_2' using 'const' or 'enum' instead of '#define'
+<l>593
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_3' using 'const' or 'enum' instead of '#define'
+<l>594
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_4' using 'const' or 'enum' instead of '#define'
+<l>595
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_5' using 'const' or 'enum' instead of '#define'
+<l>596
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_6' using 'const' or 'enum' instead of '#define'
+<l>597
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_7' using 'const' or 'enum' instead of '#define'
+<l>598
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_8' using 'const' or 'enum' instead of '#define'
+<l>599
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_9' using 'const' or 'enum' instead of '#define'
+<l>600
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_10' using 'const' or 'enum' instead of '#define'
+<l>601
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_11' using 'const' or 'enum' instead of '#define'
+<l>602
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_12' using 'const' or 'enum' instead of '#define'
+<l>603
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_13' using 'const' or 'enum' instead of '#define'
+<l>604
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_14' using 'const' or 'enum' instead of '#define'
+<l>605
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_15' using 'const' or 'enum' instead of '#define'
+<l>606
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_16' using 'const' or 'enum' instead of '#define'
+<l>607
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_A' using 'const' or 'enum' instead of '#define'
+<l>618
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_B' using 'const' or 'enum' instead of '#define'
+<l>619
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_X' using 'const' or 'enum' instead of '#define'
+<l>620
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_Y' using 'const' or 'enum' instead of '#define'
+<l>621
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_LEFT_BUMPER' using 'const' or 'enum' instead of '#define'
+<l>622
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_RIGHT_BUMPER' using 'const' or 'enum' instead of '#define'
+<l>623
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_BACK' using 'const' or 'enum' instead of '#define'
+<l>624
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_START' using 'const' or 'enum' instead of '#define'
+<l>625
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_GUIDE' using 'const' or 'enum' instead of '#define'
+<l>626
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_LEFT_THUMB' using 'const' or 'enum' instead of '#define'
+<l>627
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_RIGHT_THUMB' using 'const' or 'enum' instead of '#define'
+<l>628
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_DPAD_UP' using 'const' or 'enum' instead of '#define'
+<l>629
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_DPAD_RIGHT' using 'const' or 'enum' instead of '#define'
+<l>630
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_DPAD_DOWN' using 'const' or 'enum' instead of '#define'
+<l>631
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_BUTTON_DPAD_LEFT' using 'const' or 'enum' instead of '#define'
+<l>632
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_AXIS_LEFT_X' using 'const' or 'enum' instead of '#define'
+<l>648
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_AXIS_LEFT_Y' using 'const' or 'enum' instead of '#define'
+<l>649
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_AXIS_RIGHT_X' using 'const' or 'enum' instead of '#define'
+<l>650
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_AXIS_RIGHT_Y' using 'const' or 'enum' instead of '#define'
+<l>651
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_AXIS_LEFT_TRIGGER' using 'const' or 'enum' instead of '#define'
+<l>652
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER' using 'const' or 'enum' instead of '#define'
+<l>653
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NO_ERROR' using 'const' or 'enum' instead of '#define'
+<l>670
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NOT_INITIALIZED' using 'const' or 'enum' instead of '#define'
+<l>679
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NO_CURRENT_CONTEXT' using 'const' or 'enum' instead of '#define'
+<l>689
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_INVALID_ENUM' using 'const' or 'enum' instead of '#define'
+<l>697
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_INVALID_VALUE' using 'const' or 'enum' instead of '#define'
+<l>708
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OUT_OF_MEMORY' using 'const' or 'enum' instead of '#define'
+<l>716
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_API_UNAVAILABLE' using 'const' or 'enum' instead of '#define'
+<l>732
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_VERSION_UNAVAILABLE' using 'const' or 'enum' instead of '#define'
+<l>749
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_PLATFORM_ERROR' using 'const' or 'enum' instead of '#define'
+<l>760
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_FORMAT_UNAVAILABLE' using 'const' or 'enum' instead of '#define'
+<l>779
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NO_WINDOW_CONTEXT' using 'const' or 'enum' instead of '#define'
+<l>787
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_FOCUSED' using 'const' or 'enum' instead of '#define'
+<l>797
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ICONIFIED' using 'const' or 'enum' instead of '#define'
+<l>802
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_RESIZABLE' using 'const' or 'enum' instead of '#define'
+<l>808
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_VISIBLE' using 'const' or 'enum' instead of '#define'
+<l>814
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_DECORATED' using 'const' or 'enum' instead of '#define'
+<l>820
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_AUTO_ICONIFY' using 'const' or 'enum' instead of '#define'
+<l>826
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_FLOATING' using 'const' or 'enum' instead of '#define'
+<l>832
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_MAXIMIZED' using 'const' or 'enum' instead of '#define'
+<l>838
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CENTER_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>843
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_TRANSPARENT_FRAMEBUFFER' using 'const' or 'enum' instead of '#define'
+<l>850
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HOVERED' using 'const' or 'enum' instead of '#define'
+<l>855
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_FOCUS_ON_SHOW' using 'const' or 'enum' instead of '#define'
+<l>861
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_RED_BITS' using 'const' or 'enum' instead of '#define'
+<l>867
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_GREEN_BITS' using 'const' or 'enum' instead of '#define'
+<l>872
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_BLUE_BITS' using 'const' or 'enum' instead of '#define'
+<l>877
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ALPHA_BITS' using 'const' or 'enum' instead of '#define'
+<l>882
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_DEPTH_BITS' using 'const' or 'enum' instead of '#define'
+<l>887
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_STENCIL_BITS' using 'const' or 'enum' instead of '#define'
+<l>892
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ACCUM_RED_BITS' using 'const' or 'enum' instead of '#define'
+<l>897
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ACCUM_GREEN_BITS' using 'const' or 'enum' instead of '#define'
+<l>902
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ACCUM_BLUE_BITS' using 'const' or 'enum' instead of '#define'
+<l>907
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ACCUM_ALPHA_BITS' using 'const' or 'enum' instead of '#define'
+<l>912
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_AUX_BUFFERS' using 'const' or 'enum' instead of '#define'
+<l>917
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_STEREO' using 'const' or 'enum' instead of '#define'
+<l>922
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_SAMPLES' using 'const' or 'enum' instead of '#define'
+<l>927
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_SRGB_CAPABLE' using 'const' or 'enum' instead of '#define'
+<l>932
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_REFRESH_RATE' using 'const' or 'enum' instead of '#define'
+<l>937
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_DOUBLEBUFFER' using 'const' or 'enum' instead of '#define'
+<l>942
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CLIENT_API' using 'const' or 'enum' instead of '#define'
+<l>949
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONTEXT_VERSION_MAJOR' using 'const' or 'enum' instead of '#define'
+<l>955
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONTEXT_VERSION_MINOR' using 'const' or 'enum' instead of '#define'
+<l>961
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONTEXT_REVISION' using 'const' or 'enum' instead of '#define'
+<l>967
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONTEXT_ROBUSTNESS' using 'const' or 'enum' instead of '#define'
+<l>973
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_FORWARD_COMPAT' using 'const' or 'enum' instead of '#define'
+<l>979
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_DEBUG_CONTEXT' using 'const' or 'enum' instead of '#define'
+<l>985
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_PROFILE' using 'const' or 'enum' instead of '#define'
+<l>991
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONTEXT_RELEASE_BEHAVIOR' using 'const' or 'enum' instead of '#define'
+<l>997
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONTEXT_NO_ERROR' using 'const' or 'enum' instead of '#define'
+<l>1003
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONTEXT_CREATION_API' using 'const' or 'enum' instead of '#define'
+<l>1009
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_SCALE_TO_MONITOR' using 'const' or 'enum' instead of '#define'
+<l>1013
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_COCOA_RETINA_FRAMEBUFFER' using 'const' or 'enum' instead of '#define'
+<l>1017
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_COCOA_FRAME_NAME' using 'const' or 'enum' instead of '#define'
+<l>1021
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_COCOA_GRAPHICS_SWITCHING' using 'const' or 'enum' instead of '#define'
+<l>1025
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_X11_CLASS_NAME' using 'const' or 'enum' instead of '#define'
+<l>1029
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_X11_INSTANCE_NAME' using 'const' or 'enum' instead of '#define'
+<l>1033
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NO_API' using 'const' or 'enum' instead of '#define'
+<l>1036
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_API' using 'const' or 'enum' instead of '#define'
+<l>1037
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_ES_API' using 'const' or 'enum' instead of '#define'
+<l>1038
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NO_ROBUSTNESS' using 'const' or 'enum' instead of '#define'
+<l>1040
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NO_RESET_NOTIFICATION' using 'const' or 'enum' instead of '#define'
+<l>1041
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_LOSE_CONTEXT_ON_RESET' using 'const' or 'enum' instead of '#define'
+<l>1042
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_ANY_PROFILE' using 'const' or 'enum' instead of '#define'
+<l>1044
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_CORE_PROFILE' using 'const' or 'enum' instead of '#define'
+<l>1045
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OPENGL_COMPAT_PROFILE' using 'const' or 'enum' instead of '#define'
+<l>1046
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>1048
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_STICKY_KEYS' using 'const' or 'enum' instead of '#define'
+<l>1049
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_STICKY_MOUSE_BUTTONS' using 'const' or 'enum' instead of '#define'
+<l>1050
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_LOCK_KEY_MODS' using 'const' or 'enum' instead of '#define'
+<l>1051
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_RAW_MOUSE_MOTION' using 'const' or 'enum' instead of '#define'
+<l>1052
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CURSOR_NORMAL' using 'const' or 'enum' instead of '#define'
+<l>1054
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CURSOR_HIDDEN' using 'const' or 'enum' instead of '#define'
+<l>1055
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CURSOR_DISABLED' using 'const' or 'enum' instead of '#define'
+<l>1056
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ANY_RELEASE_BEHAVIOR' using 'const' or 'enum' instead of '#define'
+<l>1058
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_RELEASE_BEHAVIOR_FLUSH' using 'const' or 'enum' instead of '#define'
+<l>1059
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_RELEASE_BEHAVIOR_NONE' using 'const' or 'enum' instead of '#define'
+<l>1060
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_NATIVE_CONTEXT_API' using 'const' or 'enum' instead of '#define'
+<l>1062
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_EGL_CONTEXT_API' using 'const' or 'enum' instead of '#define'
+<l>1063
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_OSMESA_CONTEXT_API' using 'const' or 'enum' instead of '#define'
+<l>1064
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_ARROW_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>1078
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_IBEAM_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>1083
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CROSSHAIR_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>1088
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HAND_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>1093
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_HRESIZE_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>1098
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_VRESIZE_CURSOR' using 'const' or 'enum' instead of '#define'
+<l>1103
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_CONNECTED' using 'const' or 'enum' instead of '#define'
+<l>1106
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_DISCONNECTED' using 'const' or 'enum' instead of '#define'
+<l>1107
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_JOYSTICK_HAT_BUTTONS' using 'const' or 'enum' instead of '#define'
+<l>1115
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_COCOA_CHDIR_RESOURCES' using 'const' or 'enum' instead of '#define'
+<l>1120
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_COCOA_MENUBAR' using 'const' or 'enum' instead of '#define'
+<l>1125
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\include\GLFW\glfw3.h
+<c>CODSTA-03
+<b>Define constant 'GLFW_DONT_CARE' using 'const' or 'enum' instead of '#define'
+<l>1128
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_SUCCESS' using 'const' or 'enum' instead of '#define'
+<l>50
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_NOT_INITIALIZED' using 'const' or 'enum' instead of '#define'
+<l>51
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_ACCESS' using 'const' or 'enum' instead of '#define'
+<l>52
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_ALLOC' using 'const' or 'enum' instead of '#define'
+<l>53
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_ATTRIBUTE' using 'const' or 'enum' instead of '#define'
+<l>54
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_CONFIG' using 'const' or 'enum' instead of '#define'
+<l>55
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_CONTEXT' using 'const' or 'enum' instead of '#define'
+<l>56
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_CURRENT_SURFACE' using 'const' or 'enum' instead of '#define'
+<l>57
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_DISPLAY' using 'const' or 'enum' instead of '#define'
+<l>58
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_MATCH' using 'const' or 'enum' instead of '#define'
+<l>59
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_NATIVE_PIXMAP' using 'const' or 'enum' instead of '#define'
+<l>60
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_NATIVE_WINDOW' using 'const' or 'enum' instead of '#define'
+<l>61
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_PARAMETER' using 'const' or 'enum' instead of '#define'
+<l>62
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BAD_SURFACE' using 'const' or 'enum' instead of '#define'
+<l>63
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_LOST' using 'const' or 'enum' instead of '#define'
+<l>64
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_COLOR_BUFFER_TYPE' using 'const' or 'enum' instead of '#define'
+<l>65
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_RGB_BUFFER' using 'const' or 'enum' instead of '#define'
+<l>66
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_SURFACE_TYPE' using 'const' or 'enum' instead of '#define'
+<l>67
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_WINDOW_BIT' using 'const' or 'enum' instead of '#define'
+<l>68
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_RENDERABLE_TYPE' using 'const' or 'enum' instead of '#define'
+<l>69
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_OPENGL_ES_BIT' using 'const' or 'enum' instead of '#define'
+<l>70
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_OPENGL_ES2_BIT' using 'const' or 'enum' instead of '#define'
+<l>71
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_OPENGL_BIT' using 'const' or 'enum' instead of '#define'
+<l>72
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_ALPHA_SIZE' using 'const' or 'enum' instead of '#define'
+<l>73
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_BLUE_SIZE' using 'const' or 'enum' instead of '#define'
+<l>74
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_GREEN_SIZE' using 'const' or 'enum' instead of '#define'
+<l>75
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_RED_SIZE' using 'const' or 'enum' instead of '#define'
+<l>76
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_DEPTH_SIZE' using 'const' or 'enum' instead of '#define'
+<l>77
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_STENCIL_SIZE' using 'const' or 'enum' instead of '#define'
+<l>78
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_SAMPLES' using 'const' or 'enum' instead of '#define'
+<l>79
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_OPENGL_ES_API' using 'const' or 'enum' instead of '#define'
+<l>80
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_OPENGL_API' using 'const' or 'enum' instead of '#define'
+<l>81
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_NONE' using 'const' or 'enum' instead of '#define'
+<l>82
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_RENDER_BUFFER' using 'const' or 'enum' instead of '#define'
+<l>83
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_SINGLE_BUFFER' using 'const' or 'enum' instead of '#define'
+<l>84
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_EXTENSIONS' using 'const' or 'enum' instead of '#define'
+<l>85
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_CLIENT_VERSION' using 'const' or 'enum' instead of '#define'
+<l>86
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_NATIVE_VISUAL_ID' using 'const' or 'enum' instead of '#define'
+<l>87
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_FORWARD_COMPATIBLE_BIT_KHR' using 'const' or 'enum' instead of '#define'
+<l>93
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_CORE_PROFILE_BIT_KHR' using 'const' or 'enum' instead of '#define'
+<l>94
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_COMPATIBILITY_PROFILE_BIT_KHR' using 'const' or 'enum' instead of '#define'
+<l>95
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_DEBUG_BIT_KHR' using 'const' or 'enum' instead of '#define'
+<l>96
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_RESET_NOTIFICATION_STRATEGY_KHR' using 'const' or 'enum' instead of '#define'
+<l>97
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_NO_RESET_NOTIFICATION_KHR' using 'const' or 'enum' instead of '#define'
+<l>98
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_LOSE_CONTEXT_ON_RESET_KHR' using 'const' or 'enum' instead of '#define'
+<l>99
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_ROBUST_ACCESS_BIT_KHR' using 'const' or 'enum' instead of '#define'
+<l>100
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_MAJOR_VERSION_KHR' using 'const' or 'enum' instead of '#define'
+<l>101
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_MINOR_VERSION_KHR' using 'const' or 'enum' instead of '#define'
+<l>102
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_PROFILE_MASK_KHR' using 'const' or 'enum' instead of '#define'
+<l>103
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_FLAGS_KHR' using 'const' or 'enum' instead of '#define'
+<l>104
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_OPENGL_NO_ERROR_KHR' using 'const' or 'enum' instead of '#define'
+<l>105
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_GL_COLORSPACE_KHR' using 'const' or 'enum' instead of '#define'
+<l>106
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_GL_COLORSPACE_SRGB_KHR' using 'const' or 'enum' instead of '#define'
+<l>107
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_RELEASE_BEHAVIOR_KHR' using 'const' or 'enum' instead of '#define'
+<l>108
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_RELEASE_BEHAVIOR_NONE_KHR' using 'const' or 'enum' instead of '#define'
+<l>109
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_CONTEXT_RELEASE_BEHAVIOR_FLUSH_KHR' using 'const' or 'enum' instead of '#define'
+<l>110
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>CODSTA-03
+<b>Define constant 'EGL_PRESENT_OPAQUE_EXT' using 'const' or 'enum' instead of '#define'
+<l>111
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglGetConfigAttrib' isn't in uppercase
+<l>138
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglGetConfigs' isn't in uppercase
+<l>139
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglGetDisplay' isn't in uppercase
+<l>140
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglGetError' isn't in uppercase
+<l>141
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglInitialize' isn't in uppercase
+<l>142
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglTerminate' isn't in uppercase
+<l>143
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglBindAPI' isn't in uppercase
+<l>144
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglCreateContext' isn't in uppercase
+<l>145
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglDestroySurface' isn't in uppercase
+<l>146
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglDestroyContext' isn't in uppercase
+<l>147
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglCreateWindowSurface' isn't in uppercase
+<l>148
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglMakeCurrent' isn't in uppercase
+<l>149
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglSwapBuffers' isn't in uppercase
+<l>150
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglSwapInterval' isn't in uppercase
+<l>151
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglQueryString' isn't in uppercase
+<l>152
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\egl_context.h
+<c>NAMING-01
+<b>'eglGetProcAddress' isn't in uppercase
+<l>153
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant '_GLFW_INSERT_FIRST' using 'const' or 'enum' instead of '#define'
+<l>51
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant '_GLFW_INSERT_LAST' using 'const' or 'enum' instead of '#define'
+<l>52
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant '_GLFW_POLL_PRESENCE' using 'const' or 'enum' instead of '#define'
+<l>54
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant '_GLFW_POLL_AXES' using 'const' or 'enum' instead of '#define'
+<l>55
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant '_GLFW_POLL_BUTTONS' using 'const' or 'enum' instead of '#define'
+<l>56
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant '_GLFW_MESSAGE_SIZE' using 'const' or 'enum' instead of '#define'
+<l>59
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_VERSION' using 'const' or 'enum' instead of '#define'
+<l>86
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_NONE' using 'const' or 'enum' instead of '#define'
+<l>87
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_COLOR_BUFFER_BIT' using 'const' or 'enum' instead of '#define'
+<l>88
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_UNSIGNED_BYTE' using 'const' or 'enum' instead of '#define'
+<l>89
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_EXTENSIONS' using 'const' or 'enum' instead of '#define'
+<l>90
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_NUM_EXTENSIONS' using 'const' or 'enum' instead of '#define'
+<l>91
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_FLAGS' using 'const' or 'enum' instead of '#define'
+<l>92
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_FLAG_FORWARD_COMPATIBLE_BIT' using 'const' or 'enum' instead of '#define'
+<l>93
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_FLAG_DEBUG_BIT' using 'const' or 'enum' instead of '#define'
+<l>94
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_PROFILE_MASK' using 'const' or 'enum' instead of '#define'
+<l>95
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_COMPATIBILITY_PROFILE_BIT' using 'const' or 'enum' instead of '#define'
+<l>96
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_CORE_PROFILE_BIT' using 'const' or 'enum' instead of '#define'
+<l>97
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_RESET_NOTIFICATION_STRATEGY_ARB' using 'const' or 'enum' instead of '#define'
+<l>98
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_LOSE_CONTEXT_ON_RESET_ARB' using 'const' or 'enum' instead of '#define'
+<l>99
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_NO_RESET_NOTIFICATION_ARB' using 'const' or 'enum' instead of '#define'
+<l>100
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_RELEASE_BEHAVIOR' using 'const' or 'enum' instead of '#define'
+<l>101
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_RELEASE_BEHAVIOR_FLUSH' using 'const' or 'enum' instead of '#define'
+<l>102
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'GL_CONTEXT_FLAG_NO_ERROR_BIT_KHR' using 'const' or 'enum' instead of '#define'
+<l>103
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>CODSTA-03
+<b>Define constant 'VK_NULL_HANDLE' using 'const' or 'enum' instead of '#define'
+<l>116
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>NAMING-01
+<b>'vkEnumerateInstanceExtensionProperties' isn't in uppercase
+<l>179
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>NAMING-01
+<b>'vkGetInstanceProcAddr' isn't in uppercase
+<l>180
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _GLFW_CONCAT_VERSION
+<l>198
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _GLFW_MAKE_VERSION
+<l>199
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _GLFW_REQUIRE_INIT
+<l>205
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _GLFW_REQUIRE_INIT_OR_RETURN
+<l>211
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\internal.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _GLFW_SWAP_POINTERS
+<l>219
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_RGBA' using 'const' or 'enum' instead of '#define'
+<l>28
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_FORMAT' using 'const' or 'enum' instead of '#define'
+<l>29
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_DEPTH_BITS' using 'const' or 'enum' instead of '#define'
+<l>30
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_STENCIL_BITS' using 'const' or 'enum' instead of '#define'
+<l>31
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_ACCUM_BITS' using 'const' or 'enum' instead of '#define'
+<l>32
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_PROFILE' using 'const' or 'enum' instead of '#define'
+<l>33
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_CORE_PROFILE' using 'const' or 'enum' instead of '#define'
+<l>34
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_COMPAT_PROFILE' using 'const' or 'enum' instead of '#define'
+<l>35
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_CONTEXT_MAJOR_VERSION' using 'const' or 'enum' instead of '#define'
+<l>36
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>CODSTA-03
+<b>Define constant 'OSMESA_CONTEXT_MINOR_VERSION' using 'const' or 'enum' instead of '#define'
+<l>37
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>NAMING-01
+<b>'OSMesaCreateContextExt' isn't in uppercase
+<l>49
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>NAMING-01
+<b>'OSMesaCreateContextAttribs' isn't in uppercase
+<l>50
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>NAMING-01
+<b>'OSMesaDestroyContext' isn't in uppercase
+<l>51
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>NAMING-01
+<b>'OSMesaMakeCurrent' isn't in uppercase
+<l>52
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>NAMING-01
+<b>'OSMesaGetColorBuffer' isn't in uppercase
+<l>53
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>NAMING-01
+<b>'OSMesaGetDepthBuffer' isn't in uppercase
+<l>54
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\osmesa_context.h
+<c>NAMING-01
+<b>'OSMesaGetProcAddress' isn't in uppercase
+<l>55
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_NUMBER_PIXEL_FORMATS_ARB' using 'const' or 'enum' instead of '#define'
+<l>28
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_SUPPORT_OPENGL_ARB' using 'const' or 'enum' instead of '#define'
+<l>29
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_DRAW_TO_WINDOW_ARB' using 'const' or 'enum' instead of '#define'
+<l>30
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_PIXEL_TYPE_ARB' using 'const' or 'enum' instead of '#define'
+<l>31
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_TYPE_RGBA_ARB' using 'const' or 'enum' instead of '#define'
+<l>32
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ACCELERATION_ARB' using 'const' or 'enum' instead of '#define'
+<l>33
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_NO_ACCELERATION_ARB' using 'const' or 'enum' instead of '#define'
+<l>34
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_RED_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>35
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_RED_SHIFT_ARB' using 'const' or 'enum' instead of '#define'
+<l>36
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_GREEN_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>37
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_GREEN_SHIFT_ARB' using 'const' or 'enum' instead of '#define'
+<l>38
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_BLUE_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>39
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_BLUE_SHIFT_ARB' using 'const' or 'enum' instead of '#define'
+<l>40
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ALPHA_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>41
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ALPHA_SHIFT_ARB' using 'const' or 'enum' instead of '#define'
+<l>42
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ACCUM_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>43
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ACCUM_RED_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>44
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ACCUM_GREEN_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>45
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ACCUM_BLUE_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>46
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_ACCUM_ALPHA_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>47
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_DEPTH_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>48
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_STENCIL_BITS_ARB' using 'const' or 'enum' instead of '#define'
+<l>49
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_AUX_BUFFERS_ARB' using 'const' or 'enum' instead of '#define'
+<l>50
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_STEREO_ARB' using 'const' or 'enum' instead of '#define'
+<l>51
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_DOUBLE_BUFFER_ARB' using 'const' or 'enum' instead of '#define'
+<l>52
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_SAMPLES_ARB' using 'const' or 'enum' instead of '#define'
+<l>53
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_FRAMEBUFFER_SRGB_CAPABLE_ARB' using 'const' or 'enum' instead of '#define'
+<l>54
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_DEBUG_BIT_ARB' using 'const' or 'enum' instead of '#define'
+<l>55
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_FORWARD_COMPATIBLE_BIT_ARB' using 'const' or 'enum' instead of '#define'
+<l>56
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_PROFILE_MASK_ARB' using 'const' or 'enum' instead of '#define'
+<l>57
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_CORE_PROFILE_BIT_ARB' using 'const' or 'enum' instead of '#define'
+<l>58
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_COMPATIBILITY_PROFILE_BIT_ARB' using 'const' or 'enum' instead of '#define'
+<l>59
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_MAJOR_VERSION_ARB' using 'const' or 'enum' instead of '#define'
+<l>60
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_MINOR_VERSION_ARB' using 'const' or 'enum' instead of '#define'
+<l>61
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_FLAGS_ARB' using 'const' or 'enum' instead of '#define'
+<l>62
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_ES2_PROFILE_BIT_EXT' using 'const' or 'enum' instead of '#define'
+<l>63
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_ROBUST_ACCESS_BIT_ARB' using 'const' or 'enum' instead of '#define'
+<l>64
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_LOSE_CONTEXT_ON_RESET_ARB' using 'const' or 'enum' instead of '#define'
+<l>65
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_RESET_NOTIFICATION_STRATEGY_ARB' using 'const' or 'enum' instead of '#define'
+<l>66
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_NO_RESET_NOTIFICATION_ARB' using 'const' or 'enum' instead of '#define'
+<l>67
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_RELEASE_BEHAVIOR_ARB' using 'const' or 'enum' instead of '#define'
+<l>68
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_RELEASE_BEHAVIOR_NONE_ARB' using 'const' or 'enum' instead of '#define'
+<l>69
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_RELEASE_BEHAVIOR_FLUSH_ARB' using 'const' or 'enum' instead of '#define'
+<l>70
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_CONTEXT_OPENGL_NO_ERROR_ARB' using 'const' or 'enum' instead of '#define'
+<l>71
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_COLORSPACE_EXT' using 'const' or 'enum' instead of '#define'
+<l>72
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'WGL_COLORSPACE_SRGB_EXT' using 'const' or 'enum' instead of '#define'
+<l>73
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'ERROR_INVALID_VERSION_ARB' using 'const' or 'enum' instead of '#define'
+<l>75
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'ERROR_INVALID_PROFILE_ARB' using 'const' or 'enum' instead of '#define'
+<l>76
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>CODSTA-03
+<b>Define constant 'ERROR_INCOMPATIBLE_DEVICE_CONTEXTS_ARB' using 'const' or 'enum' instead of '#define'
+<l>77
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglSwapIntervalEXT' isn't in uppercase
+<l>85
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglGetPixelFormatAttribivARB' isn't in uppercase
+<l>86
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglGetExtensionsStringEXT' isn't in uppercase
+<l>87
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglGetExtensionsStringARB' isn't in uppercase
+<l>88
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglCreateContextAttribsARB' isn't in uppercase
+<l>89
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglCreateContext' isn't in uppercase
+<l>99
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglDeleteContext' isn't in uppercase
+<l>100
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglGetProcAddress' isn't in uppercase
+<l>101
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglGetCurrentDC' isn't in uppercase
+<l>102
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglGetCurrentContext' isn't in uppercase
+<l>103
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglMakeCurrent' isn't in uppercase
+<l>104
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\wgl_context.h
+<c>NAMING-01
+<b>'wglShareLists' isn't in uppercase
+<l>105
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WINVER' using 'const' or 'enum' instead of '#define'
+<l>54
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant '_WIN32_WINNT' using 'const' or 'enum' instead of '#define'
+<l>58
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'DIRECTINPUT_VERSION' using 'const' or 'enum' instead of '#define'
+<l>62
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WM_MOUSEHWHEEL' using 'const' or 'enum' instead of '#define'
+<l>75
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WM_DWMCOMPOSITIONCHANGED' using 'const' or 'enum' instead of '#define'
+<l>78
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WM_DWMCOLORIZATIONCOLORCHANGED' using 'const' or 'enum' instead of '#define'
+<l>81
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WM_COPYGLOBALDATA' using 'const' or 'enum' instead of '#define'
+<l>84
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WM_UNICHAR' using 'const' or 'enum' instead of '#define'
+<l>87
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'UNICODE_NOCHAR' using 'const' or 'enum' instead of '#define'
+<l>90
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WM_DPICHANGED' using 'const' or 'enum' instead of '#define'
+<l>93
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: GET_XBUTTON_WPARAM
+<l>96
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'EDS_ROTATEDMODE' using 'const' or 'enum' instead of '#define'
+<l>99
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'DISPLAY_DEVICE_ACTIVE' using 'const' or 'enum' instead of '#define'
+<l>102
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant '_WIN32_WINNT_WINBLUE' using 'const' or 'enum' instead of '#define'
+<l>105
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant '_WIN32_WINNT_WIN8' using 'const' or 'enum' instead of '#define'
+<l>108
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'WM_GETDPISCALEDSIZE' using 'const' or 'enum' instead of '#define'
+<l>111
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'USER_DEFAULT_SCREEN_DPI' using 'const' or 'enum' instead of '#define'
+<l>114
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'OCR_HAND' using 'const' or 'enum' instead of '#define'
+<l>117
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'MSGFLT_ALLOW' using 'const' or 'enum' instead of '#define'
+<l>127
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'DWM_BB_ENABLE' using 'const' or 'enum' instead of '#define'
+<l>132
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'DWM_BB_BLURREGION' using 'const' or 'enum' instead of '#define'
+<l>133
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-38
+<b>Do not use arithmetic operations in the 'DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2' macro definition
+<l>162
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: IsWindowsXPOrGreater
+<l>168
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'IsWindowsXPOrGreater' isn't in uppercase
+<l>168
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: IsWindowsVistaOrGreater
+<l>171
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'IsWindowsVistaOrGreater' isn't in uppercase
+<l>171
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: IsWindows7OrGreater
+<l>174
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'IsWindows7OrGreater' isn't in uppercase
+<l>174
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: IsWindows8OrGreater
+<l>177
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'IsWindows8OrGreater' isn't in uppercase
+<l>177
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: IsWindows8Point1OrGreater
+<l>180
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'IsWindows8Point1OrGreater' isn't in uppercase
+<l>180
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _glfwIsWindows10AnniversaryUpdateOrGreaterWin32
+<l>184
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'_glfwIsWindows10AnniversaryUpdateOrGreaterWin32' isn't in uppercase
+<l>184
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _glfwIsWindows10CreatorsUpdateOrGreaterWin32
+<l>186
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'_glfwIsWindows10CreatorsUpdateOrGreaterWin32' isn't in uppercase
+<l>186
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_CAPS_WIRELESS' using 'const' or 'enum' instead of '#define'
+<l>191
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_DEVSUBTYPE_WHEEL' using 'const' or 'enum' instead of '#define'
+<l>194
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_DEVSUBTYPE_ARCADE_STICK' using 'const' or 'enum' instead of '#define'
+<l>197
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_DEVSUBTYPE_FLIGHT_STICK' using 'const' or 'enum' instead of '#define'
+<l>200
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_DEVSUBTYPE_DANCE_PAD' using 'const' or 'enum' instead of '#define'
+<l>203
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_DEVSUBTYPE_GUITAR' using 'const' or 'enum' instead of '#define'
+<l>206
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_DEVSUBTYPE_DRUM_KIT' using 'const' or 'enum' instead of '#define'
+<l>209
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XINPUT_DEVSUBTYPE_ARCADE_PAD' using 'const' or 'enum' instead of '#define'
+<l>212
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'XUSER_MAX_COUNT' using 'const' or 'enum' instead of '#define'
+<l>215
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>CODSTA-03
+<b>Define constant 'DIDFT_OPTIONAL' using 'const' or 'enum' instead of '#define'
+<l>220
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'XInputGetCapabilities' isn't in uppercase
+<l>226
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'XInputGetState' isn't in uppercase
+<l>227
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'DirectInput8Create' isn't in uppercase
+<l>231
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'SetProcessDPIAware' isn't in uppercase
+<l>241
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'ChangeWindowMessageFilterEx' isn't in uppercase
+<l>242
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'EnableNonClientDpiScaling' isn't in uppercase
+<l>243
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'SetProcessDpiAwarenessContext' isn't in uppercase
+<l>244
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'GetDpiForWindow' isn't in uppercase
+<l>245
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'AdjustWindowRectExForDpi' isn't in uppercase
+<l>246
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'GetSystemMetricsForDpi' isn't in uppercase
+<l>247
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'DwmIsCompositionEnabled' isn't in uppercase
+<l>254
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'DwmFlush' isn't in uppercase
+<l>255
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'DwmEnableBlurBehindWindow' isn't in uppercase
+<l>256
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'DwmGetColorizationColor' isn't in uppercase
+<l>257
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'SetProcessDpiAwareness' isn't in uppercase
+<l>262
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'GetDpiForMonitor' isn't in uppercase
+<l>263
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>NAMING-01
+<b>'RtlVerifyVersionInfo' isn't in uppercase
+<l>267
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _glfw_dlopen
+<l>292
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _glfw_dlclose
+<l>293
+<k>-1
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\win32_platform.h
+<c>MISRA2004-19_7
+<b>Do not define function-like macro: _glfw_dlsym
+<l>294
+<k>-1
+<s>false
+<N>
+<f>
+<L>0

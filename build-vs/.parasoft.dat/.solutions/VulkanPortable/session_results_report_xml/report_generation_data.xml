@@ -11,7 +11,6 @@
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Descriptors.hpp" loc="VulkanPortable/VulkanApp/Header Files/Descriptors.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanPipeline.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanPipeline.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\RenderSystem.cpp" loc="VulkanPortable/VulkanApp/Source Files/RenderSystem.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
-      <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\AppController.hpp" loc="VulkanPortable/VulkanApp/Header Files/AppController.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\DayNightCycleSystem.cpp" loc="VulkanPortable/VulkanApp/Source Files/DayNightCycleSystem.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanTexture.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanApp.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanApp.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
@@ -24,7 +23,6 @@
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanWindow.hpp" loc="VulkanPortable/VulkanApp/Header Files/VulkanWindow.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanDevice.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanSwapchain.cpp" loc="VulkanPortable/VulkanApp/Source Files/VulkanSwapchain.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
-      <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Camera.cpp" loc="VulkanPortable/VulkanApp/Source Files/Camera.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Buffer.cpp" loc="VulkanPortable/VulkanApp/Source Files/Buffer.cpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\MovementController.hpp" loc="VulkanPortable/VulkanApp/Header Files/MovementController.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>
       <Loc fsPath="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\DayNightCycleSystem.hpp" loc="VulkanPortable/VulkanApp/Header Files/DayNightCycleSystem.hpp" projPath="VulkanPortable/VulkanApp" project="VulkanApp"/>

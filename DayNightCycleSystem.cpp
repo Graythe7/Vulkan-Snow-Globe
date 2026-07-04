@@ -13,6 +13,8 @@
 
 namespace rtg {
 
+constexpr const char* ERR_PIPELINE_BEFORE_LAYOUT = "Cannot create pipeline before pipeline layout";
+
 struct PointLightPushConstants {
     glm::mat4 modelMatrix{1.f};
     glm::vec4 color;
@@ -51,22 +53,20 @@ void DayNightCycleSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLa
     pushConstantRange.offset = 0;
     pushConstantRange.size = sizeof(PointLightPushConstants);
 
-    std::vector<VkDescriptorSetLayout> descriptorSetLayouts{globalSetLayout};
-
     VkPipelineLayoutCreateInfo pipelineLayoutInfo{};
     pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
-    pipelineLayoutInfo.setLayoutCount = static_cast<uint32_t>(descriptorSetLayouts.size());
-    pipelineLayoutInfo.pSetLayouts = descriptorSetLayouts.data();
+    pipelineLayoutInfo.setLayoutCount = 1;
+    pipelineLayoutInfo.pSetLayouts = &globalSetLayout; // Direct pointer
     pipelineLayoutInfo.pushConstantRangeCount = 1;
     pipelineLayoutInfo.pPushConstantRanges = &pushConstantRange;
-    if (vkCreatePipelineLayout(device.getDevice(), &pipelineLayoutInfo, nullptr, &pipelineLayout) !=
-        VK_SUCCESS) {
+
+    if (vkCreatePipelineLayout(device.getDevice(), &pipelineLayoutInfo, nullptr, &pipelineLayout) != VK_SUCCESS) {
         throw std::runtime_error("failed to create pipeline layout!");
     }
 }
 
 void DayNightCycleSystem::createPipeline(VkRenderPass renderPass) {
-    assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
+    assert(pipelineLayout != nullptr && ERR_PIPELINE_BEFORE_LAYOUT);
 
     PipelineConfigInfo pipelineConfig{};
     VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);

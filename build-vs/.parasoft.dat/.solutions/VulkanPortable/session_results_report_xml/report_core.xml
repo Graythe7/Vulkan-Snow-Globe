@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ResultsSession buildId="Default Project-2026-07-04" date="07/04/26 17:07:41" endTime="1970-01-01T01:00:00+01:00" machine="BJL-2FE-CS-08" project="Default Project" tag="700120 rule set 2024" time="2026-07-04T17:07:41+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
+<ResultsSession buildId="Default Project-2026-07-04" date="07/04/26 17:19:12" endTime="1970-01-01T01:00:00+01:00" machine="BJL-2FE-CS-08" project="Default Project" tag="700120 rule set 2024" time="2026-07-04T17:19:12+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
    <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
    <TestConfig machine="BJL-2FE-CS-08" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
    <Authors>
@@ -20,12 +20,12 @@
    <mergePnt id="executedTestsDetails"/>
    <Scope>
       <ProjectInformations>
-         <ScopeProjectInfo fltFiles="2" fltLns="432" project="VulkanPortable/VulkanApp" totFiles="2" totLns="432"/>
+         <ScopeProjectInfo fltFiles="43" fltLns="5079" project="VulkanPortable/VulkanApp" totFiles="43" totLns="5079"/>
       </ProjectInformations>
    </Scope>
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:12">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:09">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="2" checkedLns="432" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="1" totFiles="2" totLns="432"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="43" checkedLns="5079" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="84" totFiles="43" totLns="5079"/>
       </Projects>
       <Rules>
          <RulesList>
@@ -33,13 +33,13 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CDD" desc="Avoid code duplication" id="CDD-DUPC" sev="3">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="2;" total="2"/>
             </Rule>
             <Rule cat="CDD" desc="Avoid duplication of #include directives" id="CDD-DUPI" sev="3">
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CDD" desc="Avoid string literal duplication" id="CDD-DUPS" sev="3">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="1;" total="1"/>
             </Rule>
             <Rule cat="CODSTA" desc="Local variables should not use the same names as member variables" id="CODSTA-44" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -174,7 +174,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP-06" desc="Avoid returning handles to class data from member functions" id="CODSTA-CPP-06-DOWNGRADED" sev="5">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="11;" total="11"/>
             </Rule>
             <Rule cat="CODSTA-MCPP" desc="User-conversion cast operators should be made explicit" id="CODSTA-MCPP-01" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -237,7 +237,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="INIT" desc="Prefer initialization to assignment in constructors" id="INIT-14" sev="5">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="5;" total="5"/>
             </Rule>
             <Rule cat="MISRA" desc="All automatic variables shall have been assigned a value before being used" id="MISRA-030" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -495,19 +495,19 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT" desc="Trivial accessor and mutator functions should be inlined" id="OPT-23" sev="4">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="2;" total="2"/>
             </Rule>
             <Rule cat="OPT" desc="Trivial forwarding functions should be inlined" id="OPT-24" sev="4">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="5;" total="5"/>
             </Rule>
             <Rule cat="OPT" desc="Remove unnecessary '== true'" id="OPT-09" sev="5">
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT" desc="Consider returning object by reference instead of by value" id="OPT-33" sev="5">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="41;" total="41"/>
             </Rule>
             <Rule cat="OPT-13" desc="Declare member variables in the descending size order" id="OPT-13-DOWNGRADED" sev="5">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="13;" total="13"/>
             </Rule>
             <Rule cat="PB" desc="Do not call delete on non-pointers" id="PB-13" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -558,7 +558,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="STL-37" desc="C-style arrays shall not be used" id="STL-37-DOWNGRADED" sev="4">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="4;" total="4"/>
             </Rule>
             <Rule cat="TEMPL" desc="Define non-member functions inside templates when type conversions are desired" id="TEMPL-02" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -572,12 +572,12 @@
          </RulesList>
          <CategoriesList>
             <Category desc="Code Duplication Detection" name="CDD" total="4">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="3;" total="3"/>
             </Category>
             <Category desc="Coding Conventions" name="CODSTA" total="570">
                <Category desc="Coding Conventions for C++" name="CODSTA-CPP" total="136">
                   <Category desc="UNKNOWN" name="CODSTA-CPP-06" total="1">
-                     <Stats authTot="0;" total="0"/>
+                     <Stats authTot="11;" total="11"/>
                   </Category>
                   <Stats authTot="0;" total="0"/>
                </Category>
@@ -590,7 +590,7 @@
                <Stats authTot="0;" total="0"/>
             </Category>
             <Category desc="Initialization" name="INIT" total="25">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="5;" total="5"/>
             </Category>
             <Category desc="MISRA C 1998" name="MISRA" total="62">
                <Stats authTot="0;" total="0"/>
@@ -615,9 +615,9 @@
             </Category>
             <Category desc="Optimization" name="OPT" total="54">
                <Category desc="UNKNOWN" name="OPT-13" total="1">
-                  <Stats authTot="0;" total="0"/>
+                  <Stats authTot="13;" total="13"/>
                </Category>
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="48;" total="48"/>
             </Category>
             <Category desc="Possible Bugs" name="PB" total="90">
                <Stats authTot="0;" total="0"/>
@@ -633,7 +633,7 @@
             </Category>
             <Category desc="STL Best Practices" name="STL" total="42">
                <Category desc="UNKNOWN" name="STL-37" total="1">
-                  <Stats authTot="0;" total="0"/>
+                  <Stats authTot="4;" total="4"/>
                </Category>
                <Stats authTot="0;" total="0"/>
             </Category>
@@ -642,8 +642,14 @@
             </Category>
          </CategoriesList>
          <SeverityList>
+            <Severity id="3">
+               <Stats authTot="3;" total="3"/>
+            </Severity>
+            <Severity id="4">
+               <Stats authTot="11;" total="11"/>
+            </Severity>
             <Severity id="5">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="70;" total="70"/>
             </Severity>
          </SeverityList>
       </Rules>
