@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<ResultsSession buildId="Default Project-2026-07-04" date="07/04/26 16:25:11" endTime="1970-01-01T01:00:00+01:00" machine="BJL-2FE-CS-08" project="Default Project" tag="700120 rule set 2024" time="2026-07-04T16:25:11+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
+<ResultsSession buildId="Default Project-2026-07-04" date="07/04/26 16:39:08" endTime="1970-01-01T01:00:00+01:00" machine="BJL-2FE-CS-08" project="Default Project" tag="700120 rule set 2024" time="2026-07-04T16:39:08+01:00" toolName="C++test" toolVer="2025.1.0.20250523B2782" user="965098">
    <TestParameters cmdLn="C++test: -config c++test.user://700120 rule set 2024 "/>
    <TestConfig machine="BJL-2FE-CS-08" name="700120 rule set 2024" pseudoUrl="c++test.user://700120 rule set 2024" user="965098"/>
    <Authors>
@@ -20,12 +20,12 @@
    <mergePnt id="executedTestsDetails"/>
    <Scope>
       <ProjectInformations>
-         <ScopeProjectInfo fltFiles="2" fltLns="323" project="VulkanPortable/VulkanApp" totFiles="2" totLns="323"/>
+         <ScopeProjectInfo fltFiles="2" fltLns="213" project="VulkanPortable/VulkanApp" totFiles="2" totLns="213"/>
       </ProjectInformations>
    </Scope>
-   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:14">
+   <CodingStandards ownerId="com.parasoft.xtest.checkers.api.standards" time="0:00:17">
       <Projects>
-         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="2" checkedLns="323" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="5" totFiles="2" totLns="323"/>
+         <Project bdCheckedFiles="0" bdTotalFiles="0" checkedFiles="2" checkedLns="213" name="VulkanApp" qfixErrs="0" suppErrs="0" totErrs="4" totFiles="2" totLns="213"/>
       </Projects>
       <Rules>
          <RulesList>
@@ -111,7 +111,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="C-style casts should not be used" id="CODSTA-CPP-11" sev="3">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="If you'd like to support mixed-mode operations make operators a non-member functions" id="CODSTA-CPP-20" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -147,7 +147,7 @@
                <Stats authTot="1;" total="1"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Member functions shall be declared const whenever possible" id="CODSTA-CPP-54" sev="3">
-               <Stats authTot="1;" total="1"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="CODSTA-CPP" desc="Literal zero (0) shall not be used as the null-pointer-constant" id="CODSTA-CPP-63" sev="3">
                <Stats authTot="0;" total="0"/>
@@ -495,7 +495,7 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT" desc="Trivial accessor and mutator functions should be inlined" id="OPT-23" sev="4">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="2;" total="2"/>
             </Rule>
             <Rule cat="OPT" desc="Trivial forwarding functions should be inlined" id="OPT-24" sev="4">
                <Stats authTot="0;" total="0"/>
@@ -504,10 +504,10 @@
                <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT" desc="Consider returning object by reference instead of by value" id="OPT-33" sev="5">
-               <Stats authTot="2;" total="2"/>
+               <Stats authTot="0;" total="0"/>
             </Rule>
             <Rule cat="OPT-13" desc="Declare member variables in the descending size order" id="OPT-13-DOWNGRADED" sev="5">
-               <Stats authTot="0;" total="0"/>
+               <Stats authTot="1;" total="1"/>
             </Rule>
             <Rule cat="PB" desc="Do not call delete on non-pointers" id="PB-13" sev="1">
                <Stats authTot="0;" total="0"/>
@@ -579,7 +579,7 @@
                   <Category desc="UNKNOWN" name="CODSTA-CPP-06" total="1">
                      <Stats authTot="0;" total="0"/>
                   </Category>
-                  <Stats authTot="3;" total="3"/>
+                  <Stats authTot="1;" total="1"/>
                </Category>
                <Category desc="Coding Conventions for Modern C++" name="CODSTA-MCPP" total="82">
                   <Stats authTot="0;" total="0"/>
@@ -615,7 +615,7 @@
             </Category>
             <Category desc="Optimization" name="OPT" total="54">
                <Category desc="UNKNOWN" name="OPT-13" total="1">
-                  <Stats authTot="0;" total="0"/>
+                  <Stats authTot="1;" total="1"/>
                </Category>
                <Stats authTot="2;" total="2"/>
             </Category>
@@ -643,10 +643,13 @@
          </CategoriesList>
          <SeverityList>
             <Severity id="3">
-               <Stats authTot="3;" total="3"/>
+               <Stats authTot="1;" total="1"/>
+            </Severity>
+            <Severity id="4">
+               <Stats authTot="2;" total="2"/>
             </Severity>
             <Severity id="5">
-               <Stats authTot="2;" total="2"/>
+               <Stats authTot="1;" total="1"/>
             </Severity>
          </SeverityList>
       </Rules>

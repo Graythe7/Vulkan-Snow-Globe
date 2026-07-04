@@ -197346,8 +197346,8 @@ H 161 C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\GlobeSystem.cpp
 K f
 I assert
 F 161
-L 60
-S 60
+L 65
+S 65
 f 92
 l 39
 EOR
@@ -197355,8 +197355,8 @@ EOR
 K o
 I VK_FALSE
 F 161
-L 69
-S 69
+L 74
+S 74
 f 4
 l 129
 EOR
@@ -197364,8 +197364,8 @@ EOR
 K o
 I VK_FALSE
 F 161
-L 71
-S 71
+L 76
+S 76
 f 4
 l 129
 EOR
@@ -197373,8 +197373,8 @@ EOR
 K o
 I VK_TRUE
 F 161
-L 80
-S 80
+L 85
+S 85
 f 4
 l 135
 EOR
@@ -197382,8 +197382,8 @@ EOR
 K o
 I VK_TRUE
 F 161
-L 84
-S 84
+L 89
+S 89
 f 4
 l 135
 EOR
@@ -197391,8 +197391,8 @@ EOR
 K o
 I VK_NULL_HANDLE
 F 161
-L 126
-S 126
+L 131
+S 131
 f 4
 l 43
 EOR

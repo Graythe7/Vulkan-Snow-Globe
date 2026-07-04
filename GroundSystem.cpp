@@ -62,15 +62,15 @@ void GroundSystem::createGroundModel() {
 
     for (int i = 0; i <= gridSize; ++i) {
         for (int j = 0; j <= gridSize; ++j) {
-            float x = static_cast<float>(j - gridSize / 2);
-            float z = static_cast<float>(i - gridSize / 2);
+            const float x = static_cast<float>(j - gridSize / 2);
+            const float z = static_cast<float>(i - gridSize / 2);
 
             // Calculate height (y-coordinate) using sine waves for simple hills
-            float y = terrainHeightScale * (sin(terrainFrequency * x) * cos(terrainFrequency * z));
+            const float y = terrainHeightScale * (sin(terrainFrequency * x) * cos(terrainFrequency * z));
 
             // Calculate normal using partial derivatives for smooth lighting
-            float dYdX = terrainHeightScale * terrainFrequency * cos(terrainFrequency * x) * cos(terrainFrequency * z);
-            float dYdZ = -terrainHeightScale * terrainFrequency * sin(terrainFrequency * x) * sin(terrainFrequency * z);
+            const float dYdX = terrainHeightScale * terrainFrequency * cos(terrainFrequency * x) * cos(terrainFrequency * z);
+            const float dYdZ = -terrainHeightScale * terrainFrequency * sin(terrainFrequency * x) * sin(terrainFrequency * z);
             glm::vec3 normal = glm::normalize(glm::vec3(-dYdX, 1.0f, -dYdZ));
 
             builder.vertices.push_back({
@@ -133,7 +133,7 @@ void GroundSystem::render(FrameInfo& frameInfo) const {
         &frameInfo.globalDescriptorSet,
         0, nullptr);
 
-    VkDescriptorSet textureDescriptorSet = groundTexture->getDescriptorSet();
+    const VkDescriptorSet textureDescriptorSet = groundTexture->getDescriptorSet();
     if (textureDescriptorSet == VK_NULL_HANDLE) {
         return;
     }
