@@ -7,7 +7,7 @@ namespace rtg {
 class VulkanApp;
 class DayNightCycleSystem;
 
-class AppController {
+class AppController final{
 public:
     struct KeyMappings {
         int exit = GLFW_KEY_ESCAPE;
