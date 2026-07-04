@@ -59,14 +59,13 @@ public:
     const glm::vec3& getColor() const { return color; }
     void setColor(const glm::vec3& newColor) { color = newColor; }
 
-    // Transform Accessors
+    // Transform Accessors 
     const TransformComponent& getTransform() const { return transform; }
     void setTransform(const TransformComponent& newTransform) { transform = newTransform; }
-    TransformComponent& getTransform() { return transform; }
 
-    // Environmental state
-    EnvironmentalState& getEnvironmentalState() { return environmentalState; }
+    // Environmental State Accessors
     const EnvironmentalState& getEnvironmentalState() const { return environmentalState; }
+    void setEnvironmentalState(const EnvironmentalState& newState) { environmentalState = newState; }
 private:
 
     explicit GameObject(id_t objId) : id{objId} {}
