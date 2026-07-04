@@ -12,8 +12,8 @@ namespace rtg {
 VulkanTexture::VulkanTexture(VulkanDevice& device, const std::string& filePath) : vulkanDevice(device) {
     int texWidth, texHeight, texChannels;
     // Force 4 channels (RGBA) to ensure consistent layout parsing across GPUs
-    stbi_uc* pixels = stbi_load(filePath.c_str(), &texWidth, &texHeight, &texChannels, STBI_rgb_alpha);
-    VkDeviceSize imageSize = texWidth * texHeight * 4;
+    stbi_uc* const pixels = stbi_load(filePath.c_str(), &texWidth, &texHeight, &texChannels, STBI_rgb_alpha);
+    const VkDeviceSize imageSize = texWidth * texHeight * 4;
 
     if (!pixels) {
         throw std::runtime_error("CRITICAL: Failed to load texture image asset from path: " + filePath);
@@ -61,17 +61,27 @@ VulkanTexture::VulkanTexture(VulkanDevice& device, const std::string& filePath) 
 }
 
 VulkanTexture::~VulkanTexture() {
-    vkDestroySampler(vulkanDevice.getDevice(), textureSampler, nullptr);
-    vkDestroyImageView(vulkanDevice.getDevice(), textureImageView, nullptr);
-    vkDestroyImage(vulkanDevice.getDevice(), textureImage, nullptr);
-    vkFreeMemory(vulkanDevice.getDevice(), textureImageMemory, nullptr);
+    try {
+        const VkDevice device = vulkanDevice.getDevice();
+
+        vkDestroySampler(device, textureSampler, nullptr);
+        vkDestroyImageView(device, textureImageView, nullptr);
+        vkDestroyImage(device, textureImage, nullptr);
+        vkFreeMemory(device, textureImageMemory, nullptr);
+    }
+    catch (const std::exception& e) {
+        std::cerr << "Exception caught in ~VulkanTexture: " << e.what() << std::endl;
+    }
+    catch (...) {
+        std::cerr << "Unknown exception caught in ~VulkanTexture." << std::endl;
+    }
 }
 
-void VulkanTexture::buildDescriptorSet(DescriptorSetLayout& layout, DescriptorPool& pool) {
-    auto imageInfo = descriptorInfo();
+void VulkanTexture::buildDescriptorSet(DescriptorSetLayout& layout, DescriptorPool& pool) const {
+    const auto imageInfo = descriptorInfo();
     DescriptorWriter(layout, pool)
         .writeImage(0, &imageInfo)
-        .build(descriptorSet);
+        .build(const_cast<VkDescriptorSet&>(descriptorSet));
 }
 
 
@@ -110,7 +120,8 @@ void VulkanTexture::createImage(uint32_t width, uint32_t height, VkFormat format
     vkBindImageMemory(vulkanDevice.getDevice(), textureImage, textureImageMemory, 0);
 }
 
-void VulkanTexture::transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayout, VkImageLayout newLayout) {
+void VulkanTexture::transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayout, VkImageLayout newLayout) const {
+    static_cast<void>(format);
     VkCommandBufferAllocateInfo allocInfo{};
     allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
     allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
@@ -172,7 +183,7 @@ void VulkanTexture::transitionImageLayout(VkImage image, VkFormat format, VkImag
     vkFreeCommandBuffers(vulkanDevice.getDevice(), vulkanDevice.getCommandPool(), 1, &commandBuffer);
 }
 
-void VulkanTexture::copyBufferToImage(VkBuffer buffer, VkImage image, uint32_t width, uint32_t height) {
+void VulkanTexture::copyBufferToImage(VkBuffer buffer, VkImage image, uint32_t width, uint32_t height) const {
     VkCommandBufferAllocateInfo allocInfo{};
     allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
     allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
@@ -251,7 +262,7 @@ void VulkanTexture::createTextureSampler() {
     }
 }
 
-uint32_t VulkanTexture::findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties) {
+uint32_t VulkanTexture::findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties) const {
     VkPhysicalDeviceMemoryProperties memProperties;
     vkGetPhysicalDeviceMemoryProperties(vulkanDevice.getPhysicalDevice(), &memProperties);
 
