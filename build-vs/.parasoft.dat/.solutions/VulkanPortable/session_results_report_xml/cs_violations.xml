@@ -1,6 +1,0 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<mergePnt id="csViolations">
-  <StdViols>
-    <StdViol msg="Variable &quot;app&quot; should be declared as locally as possible" ln="11" sev="3" auth="965098" rule="OPT-01" tool="c++test" cat="OPT" lang="cpp" locType="sr" config="1" hash="-215301827" locStartln="11" locStartPos="19" locEndLn="11" locEndPos="20" locFile="VulkanPortable/VulkanApp/Source Files/main.cpp"/>
-  </StdViols>
-</mergePnt>
