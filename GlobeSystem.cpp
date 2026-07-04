@@ -17,17 +17,22 @@ struct GlobePushConstantData {
 };
 
 GlobeSystem::GlobeSystem(
-    VulkanDevice &device, 
-    VkRenderPass renderPass, 
+    VulkanDevice& t_device,
+    VkRenderPass renderPass,
     VkDescriptorSetLayout globalSetLayout,
     VkDescriptorSetLayout textureSetLayout)
-    : device{device} {
+    : device{ t_device } {
     createPipelineLayout(globalSetLayout, textureSetLayout);
     createPipeline(renderPass);
 }
 
 GlobeSystem::~GlobeSystem() {
-    vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    try {
+        vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    }
+    catch (...) {
+        // Catch all exceptions to guarantee destructor exception safety
+    }
 }
 
 void GlobeSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout, VkDescriptorSetLayout textureSetLayout) {
@@ -122,7 +127,7 @@ void GlobeSystem::render(FrameInfo& frameInfo, const glm::vec3& cameraPosition) 
 
     // Bind descriptor set 1 (Texture)
     // This part assumes GameObject has a way to get its texture descriptor set
-    VkDescriptorSet textureDescriptorSet = globeTexture->getDescriptorSet();
+    const VkDescriptorSet textureDescriptorSet = globeTexture->getDescriptorSet();
     if (textureDescriptorSet == VK_NULL_HANDLE) {
         // Don't render if the globe doesn't have a texture set.
         // This could be changed to a default texture later.
