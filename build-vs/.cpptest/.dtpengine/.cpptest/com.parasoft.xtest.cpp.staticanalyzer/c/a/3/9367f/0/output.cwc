@@ -1,9 +1,9 @@
 <->
 <F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>OPT-03
-<b>Parameter 'format' is not used
-<l>113
-<k>67
+<c>CODSTA-CPP-11
+<b>Use a C++-style cast instead of a C-style cast to the 'void' type
+<l>124
+<k>5
 <s>false
 <N>
 <f>
@@ -11,29 +11,9 @@
 <->
 <F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
 <c>CODSTA-CPP-53
-<b>Declare local variable 'pixels' as const
-<l>15
-<k>14
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>CODSTA-CPP-53
-<b>Declare local variable 'imageSize' as const
-<l>16
+<b>Declare local variable 'device' as const
+<l>65
 <k>18
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>CODSTA-CPP-53
-<b>Declare local variable 'imageInfo' as const
-<l>71
-<k>10
 <s>false
 <N>
 <f>
@@ -42,7 +22,7 @@
 <F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
 <c>OPT-33
 <b>Returned value from function 'descriptorInfo' is passed by value
-<l>266
+<l>277
 <k>38
 <s>false
 <N>
@@ -51,89 +31,9 @@
 <->
 <F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
 <c>CODSTA-CPP-54
-<b>Member function 'buildDescriptorSet' should be declared as const
-<l>70
-<k>21
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>CODSTA-CPP-54
 <b>Member function 'transitionImageLayout' should be declared as const
-<l>113
+<l>123
 <k>21
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>CODSTA-CPP-54
-<b>Member function 'copyBufferToImage' should be declared as const
-<l>175
-<k>21
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>CODSTA-CPP-54
-<b>Member function 'findMemoryType' should be declared as const
-<l>254
-<k>25
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.hpp
-<c>CODSTA-MCPP-23
-<b>Class 'VulkanTexture' should be final
-<l>8
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>EXCEPT-01
-<b>Destructor '~VulkanTexture' should not call function 'getDevice' that is not in try context
-<l>64
-<k>22
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>EXCEPT-01
-<b>Destructor '~VulkanTexture' should not call function 'getDevice' that is not in try context
-<l>65
-<k>24
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>EXCEPT-01
-<b>Destructor '~VulkanTexture' should not call function 'getDevice' that is not in try context
-<l>66
-<k>20
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanTexture.cpp
-<c>EXCEPT-01
-<b>Destructor '~VulkanTexture' should not call function 'getDevice' that is not in try context
-<l>67
-<k>18
 <s>false
 <N>
 <f>
@@ -144,166 +44,6 @@
 <b>Returned value from function 'descriptorInfo' is passed by value
 <l>21
 <k>27
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OPT-13
-<b>Members 'm_bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
-<l>14
-<k>11
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OPT-33
-<b>Returned value from function 'build' is passed by value
-<l>28
-<k>50
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OPT-33
-<b>Returned value from function 'getBinding' is passed by value
-<l>43
-<k>53
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OPT-33
-<b>Returned value from function 'build' is passed by value
-<l>63
-<k>45
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>CODSTA-CPP-06
-<b>Member function 'getDevice' returns handles to member data: 'm_device'
-<l>87
-<k>49
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\Descriptors.hpp
-<c>OPT-33
-<b>Returned value from function 'getAndValidateBinding' is passed by value
-<l>109
-<k>38
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.hpp
-<c>OPT-13
-<b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
-<l>30
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.hpp
-<c>CODSTA-CPP-06
-<b>Member function 'getProperties' returns handles to member data: 'properties'
-<l>42
-<k>63
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.hpp
-<c>OPT-33
-<b>Returned value from function 'getSwapChainSupport' is passed by value
-<l>52
-<k>29
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.hpp
-<c>OPT-33
-<b>Returned value from function 'findPhysicalQueueFamilies' is passed by value
-<l>54
-<k>24
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.hpp
-<c>OPT-33
-<b>Returned value from function 'getRequiredExtensions' is passed by value
-<l>116
-<k>30
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.hpp
-<c>OPT-33
-<b>Returned value from function 'findQueueFamilies' is passed by value
-<l>118
-<k>24
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanDevice.hpp
-<c>OPT-33
-<b>Returned value from function 'querySwapChainSupport' is passed by value
-<l>122
-<k>29
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanWindow.hpp
-<c>OPT-13
-<b>Members 'm_window' of class 'VulkanWindow' are declared in suboptimal order for memory layout
-<l>9
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanWindow.hpp
-<c>OPT-13
-<b>Members 'm_windowName' of class 'VulkanWindow' are declared in suboptimal order for memory layout
-<l>9
-<k>7
-<s>false
-<N>
-<f>
-<L>0
-<->
-<F>C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\VulkanWindow.hpp
-<c>OPT-33
-<b>Returned value from function 'getExtent' is passed by value
-<l>20
-<k>16
 <s>false
 <N>
 <f>

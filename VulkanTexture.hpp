@@ -5,7 +5,7 @@
 #include <string>
 
 namespace rtg {
-class VulkanTexture {
+class VulkanTexture final {
 public:
     VulkanTexture(VulkanDevice& device, const std::string& filePath);
     ~VulkanTexture();
@@ -20,7 +20,7 @@ public:
 
     VkDescriptorImageInfo descriptorInfo() const;
 
-    void buildDescriptorSet(DescriptorSetLayout& layout, DescriptorPool& pool);
+    void buildDescriptorSet(DescriptorSetLayout& layout, DescriptorPool& pool) const;
 
 private:
     VulkanDevice& vulkanDevice;
@@ -34,10 +34,10 @@ private:
     // Helper utilities to isolate complex raw Vulkan image layouts
     void createImage(uint32_t width, uint32_t height, VkFormat format, VkImageTiling tiling,
         VkImageUsageFlags usage, VkMemoryPropertyFlags properties);
-    void transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayout, VkImageLayout newLayout);
-    void copyBufferToImage(VkBuffer buffer, VkImage image, uint32_t width, uint32_t height);
+    void transitionImageLayout(VkImage image, VkFormat format, VkImageLayout oldLayout, VkImageLayout newLayout) const;
+    void copyBufferToImage(VkBuffer buffer, VkImage image, uint32_t width, uint32_t height) const;
     void createImageView(VkFormat format);
     void createTextureSampler();
-    uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties);
+    uint32_t findMemoryType(uint32_t typeFilter, VkMemoryPropertyFlags properties) const;
 };
 } // namespace rtg
