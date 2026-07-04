@@ -134,7 +134,9 @@ void VulkanApp::run() {
             currentCameraMode = CameraMode::NAVIGATION; // C2 is default
             viewerObject = GameObject::createGameObject();
             // C2: Set initial position for navigation camera outside the globe.
-            viewerObject.getTransform().translation = {0.f, 0.f, -150.f};
+            TransformComponent viewerTransform = viewerObject.getTransform();
+            viewerTransform.translation = { 0.f, 0.f, -150.f };
+            viewerObject.setTransform(viewerTransform);
         
             // C3: Select a target for the close-up camera
             closeUpTarget = nullptr;
@@ -235,8 +237,9 @@ void VulkanApp::run() {
             }
 
             if (closeUpTarget) {
-                auto& plantState = closeUpTarget->getEnvironmentalState();
-                auto& plantTransform = closeUpTarget->getTransform();
+                EnvironmentalState plantState = closeUpTarget->getEnvironmentalState();
+                TransformComponent plantTransform = closeUpTarget->getTransform();
+
                 WeatherType currentWeather = dayNightCycleSystem->getWeather();
                 float sunIntensity = ubo.sunColor.a;
 
@@ -339,9 +342,11 @@ void VulkanApp::loadGameObjects() {
         auto gameObject = GameObject::createGameObject();
         gameObject.setModel(vulkanModel);
         gameObject.setModelPath(modelPath);
-        auto& transform = gameObject.getTransform();
+        TransformComponent transform = gameObject.getTransform();
         transform.translation = translation;
         transform.scale = scale;
+        gameObject.setTransform(transform);
+
         gameObjects.emplace(gameObject.getId(), std::move(gameObject));
     }
 }
