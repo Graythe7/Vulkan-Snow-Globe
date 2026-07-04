@@ -33,8 +33,8 @@ std::vector<VkVertexInputAttributeDescription> Particle::getAttributeDescription
     return attributeDescriptions;
 }
 
-ParticleSystem::ParticleSystem(VulkanDevice& device, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout)
-    : device{device} {
+ParticleSystem::ParticleSystem(VulkanDevice& targetDevice, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout)
+    : device{ targetDevice } {
     particles.resize(maxParticles);
     createVertexBuffer();
     createPipelineLayout(globalSetLayout);
@@ -42,7 +42,15 @@ ParticleSystem::ParticleSystem(VulkanDevice& device, VkRenderPass renderPass, Vk
 }
 
 ParticleSystem::~ParticleSystem() {
-    vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    try {
+        vkDestroyPipelineLayout(device.getDevice(), pipelineLayout, nullptr);
+    }
+    catch (const std::exception& e) {
+        std::cerr << "Exception caught in ~ParticleSystem: " << e.what() << std::endl;
+    }
+    catch (...) {
+        std::cerr << "Unknown exception caught in ~ParticleSystem." << std::endl;
+    }
 }
 
 void ParticleSystem::createVertexBuffer() {
@@ -159,7 +167,7 @@ void ParticleSystem::update(float dt, WeatherType weather, const glm::vec3& came
     }
 }
 
-void ParticleSystem::render(FrameInfo& frameInfo) {
+void ParticleSystem::render(FrameInfo& frameInfo) const {
     if (activeParticles == 0) {
         return;
     }

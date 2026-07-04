@@ -21,7 +21,7 @@ struct Particle {
     static std::vector<VkVertexInputAttributeDescription> getAttributeDescriptions();
 };
 
-class ParticleSystem {
+class ParticleSystem final{
 public:
     ParticleSystem(VulkanDevice& device, VkRenderPass renderPass, VkDescriptorSetLayout globalSetLayout);
     ~ParticleSystem();
@@ -30,7 +30,7 @@ public:
     ParticleSystem& operator=(const ParticleSystem&) = delete;
 
     void update(float dt, WeatherType weather, const glm::vec3& cameraPosition);
-    void render(FrameInfo& frameInfo);
+    void render(FrameInfo& frameInfo) const;
     void emitFire(const glm::vec3& position, float radius, int count);
 
 private:
