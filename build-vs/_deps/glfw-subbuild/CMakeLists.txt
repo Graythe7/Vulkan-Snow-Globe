@@ -20,8 +20,8 @@ project(glfw-populate NONE)
 include(ExternalProject)
 ExternalProject_Add(glfw-populate
                      "UPDATE_DISCONNECTED" "False" "DOWNLOAD_EXTRACT_TIMESTAMP" "TRUE" "EXTERNALPROJECT_INTERNAL_ARGUMENT_SEPARATOR" "URL" "https://github.com/glfw/glfw/releases/download/3.3.8/glfw-3.3.8.zip"
-                    SOURCE_DIR          "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src"
-                    BINARY_DIR          "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build"
+                    SOURCE_DIR          "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src"
+                    BINARY_DIR          "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-build"
                     CONFIGURE_COMMAND   ""
                     BUILD_COMMAND       ""
                     INSTALL_COMMAND     ""

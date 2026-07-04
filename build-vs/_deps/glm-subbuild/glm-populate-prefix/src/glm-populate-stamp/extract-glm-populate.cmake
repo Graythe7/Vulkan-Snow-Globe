@@ -5,8 +5,8 @@ cmake_minimum_required(VERSION ${CMAKE_VERSION}) # this file comes with cmake
 
 # Make file names absolute:
 #
-get_filename_component(filename "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glm-subbuild/glm-populate-prefix/src/glm-0.9.9.8.zip" ABSOLUTE)
-get_filename_component(directory "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glm-src" ABSOLUTE)
+get_filename_component(filename "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glm-subbuild/glm-populate-prefix/src/glm-0.9.9.8.zip" ABSOLUTE)
+get_filename_component(directory "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glm-src" ABSOLUTE)
 
 message(VERBOSE "extracting...
      src='${filename}'
