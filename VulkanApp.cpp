@@ -41,10 +41,18 @@ VulkanApp::VulkanApp() {
 }
 
 VulkanApp::~VulkanApp() {
-    cleanup();
+    try {
+        cleanup();
+    }
+    catch (const std::exception& e) {
+        std::cerr << "Exception caught in ~VulkanApp(): " << e.what() << std::endl;
+    }
+    catch (...) {
+        std::cerr << "Unknown exception caught in ~VulkanApp()." << std::endl;
+    }
 }
 
-void VulkanApp::cleanup() {
+void VulkanApp::cleanup() const {
     // Let unique_ptrs automatically destroy the systems
     // The explicit vkDestroyDevice will be called in VulkanDevice's destructor
 }
@@ -73,7 +81,7 @@ void VulkanApp::run() {
 
     std::vector<VkDescriptorSet> globalDescriptorSets(VulkanSwapchain::MAX_FRAMES_IN_FLIGHT);
     for (int i = 0; i < globalDescriptorSets.size(); i++) {
-        auto bufferInfo = uboBuffers[i]->descriptorInfo();
+        const auto bufferInfo = uboBuffers[i]->descriptorInfo();
         DescriptorWriter(*globalSetLayout, *globalPool)
             .writeBuffer(0, &bufferInfo)
             .build(globalDescriptorSets[i]);
@@ -218,17 +226,17 @@ void VulkanApp::run() {
             // Randomly trigger fire during the day
             if (fireTriggerTimer >= fireTriggerInterval) {
                 fireTriggerTimer = 0.0f;
-                float sunIntensity = ubo.sunColor.a;
+                const float sunIntensity = ubo.sunColor.a;
                 // Check for daytime and a 25% chance to trigger fire
                 if (sunIntensity > 0.1f && (rand() % 4) == 0) {
                     if (!gameObjects.empty()) {
                         // Pick a random game object
                         auto it = gameObjects.begin();
-                        int randomIndex = rand() % gameObjects.size();
+                        const int randomIndex = rand() % gameObjects.size();
                         std::advance(it, randomIndex);
-                        
+
                         if (it != gameObjects.end()) {
-                            GameObject::id_t randomObjectId = it->first;
+                            const GameObject::id_t randomObjectId = it->first;
                             std::cout << "Randomly setting fire to object ID " << randomObjectId << std::endl;
                             triggerFireOnObject(randomObjectId);
                         }
@@ -240,8 +248,8 @@ void VulkanApp::run() {
                 EnvironmentalState plantState = closeUpTarget->getEnvironmentalState();
                 TransformComponent plantTransform = closeUpTarget->getTransform();
 
-                WeatherType currentWeather = dayNightCycleSystem->getWeather();
-                float sunIntensity = ubo.sunColor.a;
+                const WeatherType currentWeather = dayNightCycleSystem->getWeather();
+                const float sunIntensity = ubo.sunColor.a;
 
                 // 1. Moisture update
                 if (currentWeather == WeatherType::RAIN || currentWeather == WeatherType::SNOW) {
@@ -268,7 +276,7 @@ void VulkanApp::run() {
 
                 if (plantState.burnProgress > 0.01f) {
                     plantTransform.scale -= glm::vec3(0.05f * frameTime * plantState.burnProgress);
-                    int particleCount = static_cast<int>(plantState.burnProgress * 20.0f);
+                    const int particleCount = static_cast<int>(plantState.burnProgress * 20.0f);
                     particleSystem->emitFire(plantTransform.translation, plantTransform.scale.y, particleCount);
                 }
 
@@ -338,8 +346,7 @@ void VulkanApp::loadGameObjects() {
             continue;
         }
 
-        std::shared_ptr<VulkanModel> vulkanModel = VulkanModel::createModelFromFile(device, modelPath);
-        auto gameObject = GameObject::createGameObject();
+        const std::shared_ptr<VulkanModel> vulkanModel = VulkanModel::createModelFromFile(device, modelPath); auto gameObject = GameObject::createGameObject();
         gameObject.setModel(vulkanModel);
         gameObject.setModelPath(modelPath);
         TransformComponent transform = gameObject.getTransform();
@@ -352,9 +359,9 @@ void VulkanApp::loadGameObjects() {
 }
 
 void VulkanApp::triggerFireOnObject(GameObject::id_t objectId) {
-    auto it = gameObjects.find(objectId);
+    const auto it = gameObjects.find(objectId);
     if (it != gameObjects.end()) {
-        GameObject& obj = it->second;
+        const GameObject& obj = it->second;
         const float radius = 2.0f;
         const int count = 200;
         particleSystem->emitFire(obj.getTransform().translation, radius, count);
