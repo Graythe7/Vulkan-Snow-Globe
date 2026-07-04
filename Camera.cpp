@@ -46,20 +46,20 @@ void Camera::setPerspectiveProjection(float fovy, float aspect, float near, floa
     projectionMatrix[3][2] = -(far * near) / (far - near);
 }
 
-void Camera::setViewDirection(const glm::vec3& position, const glm::vec3& direction, const glm::vec3& up) {
-    const glm::vec3 w{glm::normalize(direction)};
-    const glm::vec3 u{glm::normalize(glm::cross(w, up))};
-    const glm::vec3 v{glm::cross(w, u)};
+void Camera::setViewDirection(const glm::vec3& pos, const glm::vec3& direction, const glm::vec3& up) {
+    const glm::vec3 w{ glm::normalize(direction) };
+    const glm::vec3 u{ glm::normalize(glm::cross(w, up)) };
+    const glm::vec3 v{ glm::cross(w, u) };
 
-    updateViewMatrix(viewMatrix, u, v, w, position);
-    this->position = position;
+    updateViewMatrix(viewMatrix, u, v, w, pos);
+    this->position = pos; 
 }
 
-void Camera::setViewTarget(const glm::vec3& position, const glm::vec3& target, const glm::vec3& up) {
-    setViewDirection(position, target - position, up);
+void Camera::setViewTarget(const glm::vec3& pos, const glm::vec3& target, const glm::vec3& up) {
+    setViewDirection(pos, target - pos, up);
 }
 
-void Camera::setViewYXZ(const glm::vec3& position, const glm::vec3& rotation) {
+void Camera::setViewYXZ(const glm::vec3& pos, const glm::vec3& rotation) {
     const float c3 = glm::cos(rotation.z);
     const float s3 = glm::sin(rotation.z);
     const float c2 = glm::cos(rotation.x);
@@ -70,14 +70,14 @@ void Camera::setViewYXZ(const glm::vec3& position, const glm::vec3& rotation) {
     const glm::vec3 v{ (c3 * s1 * s2 - c1 * s3), (c2 * c3), (c1 * c3 * s2 + s1 * s3) };
     const glm::vec3 w{ (c2 * s1), (-s2), (c1 * c2) };
 
-    updateViewMatrix(viewMatrix, u, v, w, position);
-    this->position = position;
+    updateViewMatrix(viewMatrix, u, v, w, pos);
+    this->position = pos;
 }
 
 //Camera C1 
 void Camera::setViewGlobe(const glm::vec3& globePosition, float globeRadius) {
     // Position the camera outside the globe to get a full view, looking at its center
-    glm::vec3 cameraPosition = globePosition + glm::vec3(0.f, -1.f, -globeRadius * 2.5f);
+    const glm::vec3 cameraPosition = globePosition + glm::vec3(0.f, -1.f, -globeRadius * 2.5f);
     setViewTarget(cameraPosition, globePosition, glm::vec3(0.f, -1.f, 0.f));
 }
 
