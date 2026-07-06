@@ -16,11 +16,15 @@ classDiagram
         -renderSystem : unique_ptr~RenderSystem~
         -pointLightSystem : unique_ptr~PointLightSystem~
         -globeSystem : unique_ptr~GlobeSystem~
-        -gameObjects : vector~GameObject~
+        -groundSystem : unique_ptr~GroundSystem~
+        -particleSystem : unique_ptr~ParticleSystem~
+        -gameObjects : map~id_t, GameObject~
+        -m_resetFlag : bool
         +VulkanApp()
         +~VulkanApp()
         +run() void
         -loadGameObjects() void
+        -triggerFireOnObject(objectId: id_t) void
     }
     class VulkanRenderer {
         -window : VulkanWindow&
@@ -103,11 +107,41 @@ classDiagram
         -m_lightDistance : float
         +DayNightCycleSystem(device: VulkanDevice&, rp: VkRenderPass, layout: VkDescriptorSetLayout, radius: float, dist: float)
         +update(frameTime: float, ubo: GlobalUbo&) void
-        +render(frameInfo: FrameInfo&, ubo: const GlobalUbo&) void
         +increaseTimeSpeed(factor: float) void
         +decreaseTimeSpeed(factor: float) void
         -createPipelineLayout(globalSetLayout: VkDescriptorSetLayout) void
         -createPipeline(renderPass: VkRenderPass) void
+        -m_currentWeather : WeatherType
+        +update(frameTime: float, ubo: GlobalUbo&) void
+        +getWeather() WeatherType
+        +render(frameInfo: FrameInfo&, ubo: const GlobalUbo&) const void
+    }
+
+    class GroundSystem {
+        -device : VulkanDevice&
+        -pipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        -groundModel : shared_ptr~VulkanModel~
+        -groundTexture : unique_ptr~VulkanTexture~
+        +GroundSystem(device: VulkanDevice&, rp: VkRenderPass, globalLayout: VkDescriptorSetLayout, texLayout: VkDescriptorSetLayout)
+        +loadGround(texturePath: string, layout: DescriptorSetLayout&, pool: DescriptorPool&) void
+        +render(frameInfo: FrameInfo&) const void
+        -createPipelineLayout(globalLayout: VkDescriptorSetLayout, texLayout: VkDescriptorSetLayout) void
+        -createPipeline(renderPass: VkRenderPass) void
+        -createGroundModel() void
+    }
+
+    class ParticleSystem {
+        -device : VulkanDevice&
+        -pipeline : unique_ptr~VulkanPipeline~
+        -pipelineLayout : VkPipelineLayout
+        -vertexBuffer : unique_ptr~Buffer~
+        -particles : vector~Particle~
+        -activeParticles : uint32_t
+        +ParticleSystem(device: VulkanDevice&, rp: VkRenderPass, globalLayout: VkDescriptorSetLayout)
+        +update(dt: float, weather: WeatherType, cameraPosition: const glm::vec3&) void
+        +render(frameInfo: FrameInfo&) const void
+        +emitFire(position: const glm::vec3&, radius: float, count: int) void
     }
 
     class VulkanTexture {
@@ -213,6 +247,7 @@ classDiagram
         -id : id_t
         +static createGameObject() GameObject
         +getId() id_t
+        +getEnvironmentalState() EnvironmentalState&
     }
 
     class TransformComponent {
@@ -244,6 +279,7 @@ classDiagram
         +commandBuffer : VkCommandBuffer
         +camera : Camera&
         +globalDescriptorSet : VkDescriptorSet
+        +gameObjects : map~id_t, GameObject~&
     }
 
     class GlobalUbo {
@@ -291,6 +327,8 @@ classDiagram
     VulkanApp *-- RenderSystem : executes main render pass
     VulkanApp *-- DayNightCycleSystem : manages dynamic celestial systems (unique_ptr)
     VulkanApp *-- GlobeSystem : executes conditional background/foreground pass
+    VulkanApp *-- GroundSystem : contains (unique_ptr)
+    VulkanApp *-- ParticleSystem : contains (unique_ptr)
     VulkanApp *-- AppController : contains (Composition)
 
     VulkanApp ..> Camera : creates on stack & calculates projection
@@ -315,10 +353,7 @@ classDiagram
     RenderSystem ..> Camera : reads projection matrix (Dependency)
     RenderSystem ..> GameObject : processes and draws (Dependency)
     RenderSystem *-- VulkanPipeline : contains (unique_ptr)
-    RenderSystem ..> FrameInfo : consumes transformation pipelines (Dependency)
     RenderSystem ..> DescriptorSetLayout : pipeline layout definitions (Dependency)
-
-    PointLightSystem ..> FrameInfo : additive light billboard pass (Dependency)
 
     GlobeSystem *-- VulkanTexture : encapsulates image sampler resources (unique_ptr)
     GlobeSystem --> VulkanModel : shares geometry allocations (shared_ptr)
@@ -332,6 +367,21 @@ classDiagram
     DayNightCycleSystem ..> FrameInfo : reads draw recording channels (Dependency)
     DayNightCycleSystem --> VulkanDevice : context layout links
     
+    GroundSystem *-- VulkanTexture : binds displacement fields (unique_ptr)
+    GroundSystem *-- VulkanModel : manages heightmesh buffers (shared_ptr)
+    ParticleSystem *-- Buffer : builds dynamic point arrays
+    
+    VulkanApp ..> WeatherType : evaluates simulation branches
+    DayNightCycleSystem --> WeatherType : modifies active season flags
+    ParticleSystem ..> WeatherType : branches particle layout styles
+
+    RenderSystem ..> FrameInfo : Dependency
+    GroundSystem ..> FrameInfo : Dependency
+    ParticleSystem ..> FrameInfo : Dependency
+    DayNightCycleSystem ..> FrameInfo : Dependency
+    
+    FrameInfo --> GameObject : provides accessible context reference
+
     VulkanTexture --> VulkanDevice : loads binary image layers to local VRAM
 
     VulkanRenderer ..> VulkanDevice : references
@@ -349,7 +399,6 @@ classDiagram
     VulkanDevice --> VulkanWindow : references (Dependency)
     VulkanSwapchain --> VulkanDevice : references (Dependency)
     VulkanPipeline --> VulkanDevice : references (Dependency)
-    VulkanModel --> VulkanDevice : references (Dependency)
 
     Buffer --> VulkanDevice : targets memory pages
 
