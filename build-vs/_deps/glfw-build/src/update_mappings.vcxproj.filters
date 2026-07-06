@@ -1,24 +1,24 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <CustomBuild Include="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\74f709e90ddcf8a9d48a20943e53f316\update_mappings.rule">
+    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\CMakeFiles\73482378bc460f5d0a7391e3d87f51b8\update_mappings.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
-    <CustomBuild Include="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\CMakeLists.txt" />
+    <CustomBuild Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\CMakeLists.txt" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\mappings.h.in">
+    <None Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\src\mappings.h.in">
       <Filter>Header Files</Filter>
     </None>
-    <None Include="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\CMake\GenerateMappings.cmake" />
-    <None Include="C:\Users\965098\source\repos\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-build\src\CMakeFiles\update_mappings" />
+    <None Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-src\CMake\GenerateMappings.cmake" />
+    <None Include="C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\build-vs\_deps\glfw-build\src\CMakeFiles\update_mappings" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="CMake Rules">
-      <UniqueIdentifier>{E31BAF74-F159-3399-8160-18FB0A542662}</UniqueIdentifier>
+      <UniqueIdentifier>{73DC2164-5014-3104-9753-61952FB58595}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
-      <UniqueIdentifier>{34344181-8392-3C40-B9E1-8F37297B5C28}</UniqueIdentifier>
+      <UniqueIdentifier>{D0174C2B-8DFD-3283-841E-7F565B0BA500}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

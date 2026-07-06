@@ -13,7 +13,7 @@
 
 namespace rtg {
 
-constexpr const char* ERR_PIPELINE_BEFORE_LAYOUT = "Cannot create pipeline before pipeline layout";
+constexpr const char* ERR_PIPELINE_BEFORE_LAYOUT = "Cannot create DayNightCycleSystem pipeline before pipeline layout";
 
 struct PointLightPushConstants {
     glm::mat4 modelMatrix{1.f};

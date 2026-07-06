@@ -79,7 +79,7 @@ void ParticleSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout)
 }
 
 void ParticleSystem::createPipeline(VkRenderPass renderPass) {
-    assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
+    assert(pipelineLayout != nullptr && "Cannot create ParticleSystem pipeline before pipeline layout");
 
     PipelineConfigInfo pipelineConfig{};
     VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);

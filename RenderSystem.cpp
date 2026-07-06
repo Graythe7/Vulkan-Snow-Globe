@@ -58,7 +58,7 @@ void RenderSystem::createPipelineLayout(VkDescriptorSetLayout globalSetLayout) {
 }
 
 void RenderSystem::createPipeline(VkRenderPass renderPass) {
-  assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
+  assert(pipelineLayout != nullptr && "Cannot create RenderSystem pipeline before pipeline layout");
 
   PipelineConfigInfo pipelineConfig{};
   VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);

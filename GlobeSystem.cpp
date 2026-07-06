@@ -63,7 +63,7 @@ void GlobeSystem::loadGlobe(const std::string& modelPath, const std::string& tex
 }
 
 void GlobeSystem::createPipeline(VkRenderPass renderPass) {
-    assert(pipelineLayout != nullptr && "Cannot create pipeline before pipeline layout");
+    assert(pipelineLayout != nullptr && "Cannot create GlobeSystem pipeline before pipeline layout");
 
     PipelineConfigInfo pipelineConfig{};
     VulkanPipeline::defaultPipelineConfigInfo(pipelineConfig);

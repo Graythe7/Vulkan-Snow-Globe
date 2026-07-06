@@ -1,0 +1,370 @@
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GroundSystem.hpp
+<c>OPT-13
+<b>Members 'groundModel, groundTexture' of class 'GroundSystem' are declared in suboptimal order for memory layout
+<l>15
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-13
+<b>Members 'deviceExtensions, properties, validationLayers' of class 'VulkanDevice' are declared in suboptimal order for memory layout
+<l>30
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getProperties' returns handles to member data: 'properties'
+<l>42
+<k>63
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getSwapChainSupport' is passed by value
+<l>52
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findPhysicalQueueFamilies' is passed by value
+<l>54
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'getRequiredExtensions' is passed by value
+<l>116
+<k>30
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'findQueueFamilies' is passed by value
+<l>118
+<k>24
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanDevice.hpp
+<c>OPT-33
+<b>Returned value from function 'querySwapChainSupport' is passed by value
+<l>122
+<k>29
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'm_window' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>9
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.hpp
+<c>OPT-13
+<b>Members 'm_windowName' of class 'VulkanWindow' are declared in suboptimal order for memory layout
+<l>9
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanWindow.hpp
+<c>OPT-33
+<b>Returned value from function 'getExtent' is passed by value
+<l>20
+<k>16
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.hpp
+<c>OPT-13
+<b>Members 'indexBuffer' of class 'VulkanModel' are declared in suboptimal order for memory layout
+<l>14
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'getBindingDescriptions' is passed by value
+<l>22
+<k>61
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'getAttributeDescriptions' is passed by value
+<l>23
+<k>63
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanModel.hpp
+<c>OPT-33
+<b>Returned value from function 'createModelFromFile' is passed by value
+<l>39
+<k>41
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
+<c>OPT-13
+<b>Members 'm_alignmentSize, m_buffer, m_bufferSize, m_instanceSize, m_mapped, m_memory' of class 'Buffer' are declared in suboptimal order for memory layout
+<l>9
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
+<c>OPT-33
+<b>Returned value from function 'descriptorInfo' is passed by value
+<l>31
+<k>32
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Buffer.hpp
+<c>OPT-33
+<b>Returned value from function 'descriptorInfoForIndex' is passed by value
+<l>35
+<k>32
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\FrameInfo.hpp
+<c>OPT-13
+<b>Members 'camera, commandBuffer, gameObjects, globalDescriptorSet' of structure 'FrameInfo' are declared in suboptimal order for memory layout
+<l>9
+<k>12
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getProjection' returns handles to member data: 'projectionMatrix'
+<l>30
+<k>46
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getView' returns handles to member data: 'viewMatrix'
+<l>31
+<k>40
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Camera.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getPosition' returns handles to member data: 'position'
+<l>32
+<k>44
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>OPT-13
+<b>Members 'color, environmentalState, model, modelPath, transform' of class 'GameObject' are declared in suboptimal order for memory layout
+<l>33
+<k>7
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>OPT-33
+<b>Returned value from function 'createGameObject' is passed by value
+<l>38
+<k>23
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>OPT-33
+<b>Returned value from function 'getModel' is passed by value
+<l>52
+<k>34
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getModelPath' returns handles to member data: 'modelPath'
+<l>55
+<k>47
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getColor' returns handles to member data: 'color'
+<l>59
+<k>41
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getTransform' returns handles to member data: 'transform'
+<l>63
+<k>54
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\GameObject.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getEnvironmentalState' returns handles to member data: 'environmentalState'
+<l>67
+<k>63
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanTexture.hpp
+<c>OPT-33
+<b>Returned value from function 'descriptorInfo' is passed by value
+<l>21
+<k>27
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-13
+<b>Members 'm_bindings' of class 'DescriptorSetLayout' are declared in suboptimal order for memory layout
+<l>14
+<k>11
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>28
+<k>50
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'getBinding' is passed by value
+<l>43
+<k>53
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'build' is passed by value
+<l>63
+<k>45
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>CODSTA-CPP-06
+<b>Member function 'getDevice' returns handles to member data: 'm_device'
+<l>87
+<k>49
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\Descriptors.hpp
+<c>OPT-33
+<b>Returned value from function 'getAndValidateBinding' is passed by value
+<l>109
+<k>38
+<s>false
+<N>
+<f>
+<L>0
+<->
+<F>C:\Users\965098\source\repos\UOH-CS-Level7\lab-i-final-lab-Graythe7\VulkanPipeline.hpp
+<c>OPT-33
+<b>Returned value from function 'readFile' is passed by value
+<l>57
+<k>30
+<s>false
+<N>
+<f>
+<L>0

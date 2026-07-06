@@ -90,9 +90,9 @@ events:
       The output was:
       0
       MSBuild version 17.14.40+3e7442088 for .NET Framework
-      Build started 04/07/2026 14:56:59.
+      Build started 06/07/2026 19:37:32.
       
-      Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
+      Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" on node 1 (default targets).
       PrepareForBuild:
         Creating directory "Debug\\".
         Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
@@ -105,7 +105,7 @@ events:
         CMakeCXXCompilerId.cpp
       Link:
         C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
-        CompilerIdCXX.vcxproj -> C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.exe
+        CompilerIdCXX.vcxproj -> C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.exe
       PostBuildEvent:
         for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
         :VCEnd
@@ -113,13 +113,13 @@ events:
       FinalizeBuildStatus:
         Deleting file "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
         Touching "Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate".
-      Done Building Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets).
+      Done Building Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (default targets).
       
       Build succeeded.
           0 Warning(s)
           0 Error(s)
       
-      Time Elapsed 00:00:00.55
+      Time Elapsed 00:00:00.86
       
       
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
@@ -127,7 +127,7 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
       
       The CXX compiler identification is MSVC, found in:
-        C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/4.1.1/CompilerIdCXX/CompilerIdCXX.exe
+        C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/4.1.1/CompilerIdCXX/CompilerIdCXX.exe
       
   -
     kind: "find-v1"
@@ -951,9 +951,9 @@ events:
       The output was:
       0
       MSBuild version 17.14.40+3e7442088 for .NET Framework
-      Build started 04/07/2026 14:57:00.
+      Build started 06/07/2026 19:37:33.
       
-      Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
+      Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.vcxproj" on node 1 (default targets).
       PrepareForBuild:
         Creating directory "Debug\\".
         Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
@@ -966,7 +966,7 @@ events:
         CMakeCCompilerId.c
       Link:
         C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
-        CompilerIdC.vcxproj -> C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.exe
+        CompilerIdC.vcxproj -> C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.exe
       PostBuildEvent:
         for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
         :VCEnd
@@ -974,13 +974,13 @@ events:
       FinalizeBuildStatus:
         Deleting file "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
         Touching "Debug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate".
-      Done Building Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.vcxproj" (default targets).
+      Done Building Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\4.1.1\\CompilerIdC\\CompilerIdC.vcxproj" (default targets).
       
       Build succeeded.
           0 Warning(s)
           0 Error(s)
       
-      Time Elapsed 00:00:00.53
+      Time Elapsed 00:00:00.69
       
       
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
@@ -988,7 +988,7 @@ events:
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
       
       The C compiler identification is MSVC, found in:
-        C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/4.1.1/CompilerIdC/CompilerIdC.exe
+        C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/4.1.1/CompilerIdC/CompilerIdC.exe
       
   -
     kind: "find-v1"
@@ -1484,8 +1484,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-lbiidx"
-      binary: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-lbiidx"
+      source: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-93thxf"
+      binary: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-93thxf"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
       CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1495,40 +1495,40 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-lbiidx'
+        Change Dir: 'C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-93thxf'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_63ad1.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_a56d9.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 04/07/2026 14:57:01.
+        Build started 06/07/2026 19:37:34.
         
-        Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-lbiidx\\cmTC_63ad1.vcxproj" on node 1 (default targets).
+        Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-93thxf\\cmTC_a56d9.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_63ad1.dir\\Debug\\".
+          Creating directory "cmTC_a56d9.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-lbiidx\\Debug\\".
-          Creating directory "cmTC_63ad1.dir\\Debug\\cmTC_63ad1.tlog\\".
+          Creating directory "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-93thxf\\Debug\\".
+          Creating directory "cmTC_a56d9.dir\\Debug\\cmTC_a56d9.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_63ad1.dir\\Debug\\cmTC_63ad1.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_63ad1.dir\\Debug\\cmTC_63ad1.tlog\\unsuccessfulbuild".
+          Creating "cmTC_a56d9.dir\\Debug\\cmTC_a56d9.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_a56d9.dir\\Debug\\cmTC_a56d9.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_63ad1.dir\\Debug\\\\" /Fd"cmTC_63ad1.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_a56d9.dir\\Debug\\\\" /Fd"cmTC_a56d9.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35228 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_63ad1.dir\\Debug\\\\" /Fd"cmTC_63ad1.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GS /fp:precise /GR /Fo"cmTC_a56d9.dir\\Debug\\\\" /Fd"cmTC_a56d9.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TP /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
           CMakeCXXCompilerABI.cpp
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-lbiidx\\Debug\\cmTC_63ad1.exe" /INCREMENTAL /ILK:"cmTC_63ad1.dir\\Debug\\cmTC_63ad1.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-lbiidx/Debug/cmTC_63ad1.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-lbiidx/Debug/cmTC_63ad1.lib" /MACHINE:X64  /machine:x64 cmTC_63ad1.dir\\Debug\\CMakeCXXCompilerABI.obj
-          cmTC_63ad1.vcxproj -> C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-lbiidx\\Debug\\cmTC_63ad1.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-93thxf\\Debug\\cmTC_a56d9.exe" /INCREMENTAL /ILK:"cmTC_a56d9.dir\\Debug\\cmTC_a56d9.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-93thxf/Debug/cmTC_a56d9.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-93thxf/Debug/cmTC_a56d9.lib" /MACHINE:X64  /machine:x64 cmTC_a56d9.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_a56d9.vcxproj -> C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-93thxf\\Debug\\cmTC_a56d9.exe
         FinalizeBuildStatus:
-          Deleting file "cmTC_63ad1.dir\\Debug\\cmTC_63ad1.tlog\\unsuccessfulbuild".
-          Touching "cmTC_63ad1.dir\\Debug\\cmTC_63ad1.tlog\\cmTC_63ad1.lastbuildstate".
-        Done Building Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-lbiidx\\cmTC_63ad1.vcxproj" (default targets).
+          Deleting file "cmTC_a56d9.dir\\Debug\\cmTC_a56d9.tlog\\unsuccessfulbuild".
+          Touching "cmTC_a56d9.dir\\Debug\\cmTC_a56d9.tlog\\cmTC_a56d9.lastbuildstate".
+        Done Building Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-93thxf\\cmTC_a56d9.vcxproj" (default targets).
         
         Build succeeded.
             0 Warning(s)
             0 Error(s)
         
-        Time Elapsed 00:00:00.48
+        Time Elapsed 00:00:00.63
         
       exitCode: 0
   -
@@ -1568,8 +1568,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-7oxaab"
-      binary: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-7oxaab"
+      source: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-6vjyy6"
+      binary: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-6vjyy6"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
@@ -1578,40 +1578,40 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-7oxaab'
+        Change Dir: 'C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-6vjyy6'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_79089.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_16875.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 04/07/2026 14:57:02.
+        Build started 06/07/2026 19:37:35.
         
-        Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-7oxaab\\cmTC_79089.vcxproj" on node 1 (default targets).
+        Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-6vjyy6\\cmTC_16875.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_79089.dir\\Debug\\".
+          Creating directory "cmTC_16875.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-7oxaab\\Debug\\".
-          Creating directory "cmTC_79089.dir\\Debug\\cmTC_79089.tlog\\".
+          Creating directory "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-6vjyy6\\Debug\\".
+          Creating directory "cmTC_16875.dir\\Debug\\cmTC_16875.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_79089.dir\\Debug\\cmTC_79089.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_79089.dir\\Debug\\cmTC_79089.tlog\\unsuccessfulbuild".
+          Creating "cmTC_16875.dir\\Debug\\cmTC_16875.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_16875.dir\\Debug\\cmTC_16875.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_79089.dir\\Debug\\\\" /Fd"cmTC_79089.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_16875.dir\\Debug\\\\" /Fd"cmTC_16875.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35228 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_79089.dir\\Debug\\\\" /Fd"cmTC_79089.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_16875.dir\\Debug\\\\" /Fd"cmTC_16875.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCCompilerABI.c"
           CMakeCCompilerABI.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-7oxaab\\Debug\\cmTC_79089.exe" /INCREMENTAL /ILK:"cmTC_79089.dir\\Debug\\cmTC_79089.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-7oxaab/Debug/cmTC_79089.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-7oxaab/Debug/cmTC_79089.lib" /MACHINE:X64  /machine:x64 cmTC_79089.dir\\Debug\\CMakeCCompilerABI.obj
-          cmTC_79089.vcxproj -> C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-7oxaab\\Debug\\cmTC_79089.exe
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-6vjyy6\\Debug\\cmTC_16875.exe" /INCREMENTAL /ILK:"cmTC_16875.dir\\Debug\\cmTC_16875.ilk" /NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-6vjyy6/Debug/cmTC_16875.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-6vjyy6/Debug/cmTC_16875.lib" /MACHINE:X64  /machine:x64 cmTC_16875.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_16875.vcxproj -> C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-6vjyy6\\Debug\\cmTC_16875.exe
         FinalizeBuildStatus:
-          Deleting file "cmTC_79089.dir\\Debug\\cmTC_79089.tlog\\unsuccessfulbuild".
-          Touching "cmTC_79089.dir\\Debug\\cmTC_79089.tlog\\cmTC_79089.lastbuildstate".
-        Done Building Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-7oxaab\\cmTC_79089.vcxproj" (default targets).
+          Deleting file "cmTC_16875.dir\\Debug\\cmTC_16875.tlog\\unsuccessfulbuild".
+          Touching "cmTC_16875.dir\\Debug\\cmTC_16875.tlog\\cmTC_16875.lastbuildstate".
+        Done Building Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-6vjyy6\\cmTC_16875.vcxproj" (default targets).
         
         Build succeeded.
             0 Warning(s)
             0 Error(s)
         
-        Time Elapsed 00:00:00.47
+        Time Elapsed 00:00:00.62
         
       exitCode: 0
   -
@@ -1653,51 +1653,51 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-bambqr"
-      binary: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-bambqr"
+      source: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-79u982"
+      binary: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-79u982"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
       CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
-      CMAKE_MODULE_PATH: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src/CMake/modules"
+      CMAKE_MODULE_PATH: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src/CMake/modules"
     buildResult:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-bambqr'
+        Change Dir: 'C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-79u982'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_2de61.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_28e7c.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 04/07/2026 14:57:06.
+        Build started 06/07/2026 19:37:40.
         
-        Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\cmTC_2de61.vcxproj" on node 1 (default targets).
+        Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\cmTC_28e7c.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_2de61.dir\\Debug\\".
+          Creating directory "cmTC_28e7c.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\Debug\\".
-          Creating directory "cmTC_2de61.dir\\Debug\\cmTC_2de61.tlog\\".
+          Creating directory "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\Debug\\".
+          Creating directory "cmTC_28e7c.dir\\Debug\\cmTC_28e7c.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_2de61.dir\\Debug\\cmTC_2de61.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_2de61.dir\\Debug\\cmTC_2de61.tlog\\unsuccessfulbuild".
+          Creating "cmTC_28e7c.dir\\Debug\\cmTC_28e7c.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_28e7c.dir\\Debug\\cmTC_28e7c.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_2de61.dir\\Debug\\\\" /Fd"cmTC_2de61.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\src.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_28e7c.dir\\Debug\\\\" /Fd"cmTC_28e7c.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\src.c"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35228 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_2de61.dir\\Debug\\\\" /Fd"cmTC_2de61.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\src.c"
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CMAKE_HAVE_LIBC_PTHREAD /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_28e7c.dir\\Debug\\\\" /Fd"cmTC_28e7c.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\src.c"
           src.c
-        C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\src.c(1,10): error C1083: Cannot open include file: 'pthread.h': No such file or directory [C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\cmTC_2de61.vcxproj]
-        Done Building Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\cmTC_2de61.vcxproj" (default targets) -- FAILED.
+        C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\src.c(1,10): error C1083: Cannot open include file: 'pthread.h': No such file or directory [C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\cmTC_28e7c.vcxproj]
+        Done Building Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\cmTC_28e7c.vcxproj" (default targets) -- FAILED.
         
         Build FAILED.
         
-        "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\cmTC_2de61.vcxproj" (default target) (1) ->
+        "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\cmTC_28e7c.vcxproj" (default target) (1) ->
         (ClCompile target) -> 
-          C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\src.c(1,10): error C1083: Cannot open include file: 'pthread.h': No such file or directory [C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-bambqr\\cmTC_2de61.vcxproj]
+          C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\src.c(1,10): error C1083: Cannot open include file: 'pthread.h': No such file or directory [C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-79u982\\cmTC_28e7c.vcxproj]
         
             0 Warning(s)
             1 Error(s)
         
-        Time Elapsed 00:00:00.25
+        Time Elapsed 00:00:00.35
         
       exitCode: 1
   -
@@ -1710,53 +1710,53 @@ events:
     checks:
       - "Looking for pthread_create in pthreads"
     directories:
-      source: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-kc1z9o"
-      binary: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-kc1z9o"
+      source: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ii8yrn"
+      binary: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ii8yrn"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
       CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
-      CMAKE_MODULE_PATH: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src/CMake/modules"
+      CMAKE_MODULE_PATH: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src/CMake/modules"
     buildResult:
       variable: "CMAKE_HAVE_PTHREADS_CREATE"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-kc1z9o'
+        Change Dir: 'C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ii8yrn'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_ce1fe.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_aa785.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 04/07/2026 14:57:06.
+        Build started 06/07/2026 19:37:41.
         
-        Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\cmTC_ce1fe.vcxproj" on node 1 (default targets).
+        Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\cmTC_aa785.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_ce1fe.dir\\Debug\\".
+          Creating directory "cmTC_aa785.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\Debug\\".
-          Creating directory "cmTC_ce1fe.dir\\Debug\\cmTC_ce1fe.tlog\\".
+          Creating directory "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\Debug\\".
+          Creating directory "cmTC_aa785.dir\\Debug\\cmTC_aa785.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_ce1fe.dir\\Debug\\cmTC_ce1fe.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_ce1fe.dir\\Debug\\cmTC_ce1fe.tlog\\unsuccessfulbuild".
+          Creating "cmTC_aa785.dir\\Debug\\cmTC_aa785.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_aa785.dir\\Debug\\cmTC_aa785.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_ce1fe.dir\\Debug\\\\" /Fd"cmTC_ce1fe.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\CheckFunctionExists.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_aa785.dir\\Debug\\\\" /Fd"cmTC_aa785.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\CheckFunctionExists.c"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35228 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_ce1fe.dir\\Debug\\\\" /Fd"cmTC_ce1fe.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\CheckFunctionExists.c"
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_aa785.dir\\Debug\\\\" /Fd"cmTC_aa785.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\CheckFunctionExists.c"
           CheckFunctionExists.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\Debug\\cmTC_ce1fe.exe" /INCREMENTAL /ILK:"cmTC_ce1fe.dir\\Debug\\cmTC_ce1fe.ilk" /NOLOGO pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-kc1z9o/Debug/cmTC_ce1fe.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-kc1z9o/Debug/cmTC_ce1fe.lib" /MACHINE:X64  /machine:x64 cmTC_ce1fe.dir\\Debug\\CheckFunctionExists.obj
-        LINK : fatal error LNK1104: cannot open file 'pthreads.lib' [C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\cmTC_ce1fe.vcxproj]
-        Done Building Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\cmTC_ce1fe.vcxproj" (default targets) -- FAILED.
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\Debug\\cmTC_aa785.exe" /INCREMENTAL /ILK:"cmTC_aa785.dir\\Debug\\cmTC_aa785.ilk" /NOLOGO pthreads.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ii8yrn/Debug/cmTC_aa785.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ii8yrn/Debug/cmTC_aa785.lib" /MACHINE:X64  /machine:x64 cmTC_aa785.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: cannot open file 'pthreads.lib' [C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\cmTC_aa785.vcxproj]
+        Done Building Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\cmTC_aa785.vcxproj" (default targets) -- FAILED.
         
         Build FAILED.
         
-        "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\cmTC_ce1fe.vcxproj" (default target) (1) ->
+        "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\cmTC_aa785.vcxproj" (default target) (1) ->
         (Link target) -> 
-          LINK : fatal error LNK1104: cannot open file 'pthreads.lib' [C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-kc1z9o\\cmTC_ce1fe.vcxproj]
+          LINK : fatal error LNK1104: cannot open file 'pthreads.lib' [C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ii8yrn\\cmTC_aa785.vcxproj]
         
             0 Warning(s)
             1 Error(s)
         
-        Time Elapsed 00:00:00.37
+        Time Elapsed 00:00:00.45
         
       exitCode: 1
   -
@@ -1769,53 +1769,53 @@ events:
     checks:
       - "Looking for pthread_create in pthread"
     directories:
-      source: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ptzjfe"
-      binary: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ptzjfe"
+      source: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-i88mn1"
+      binary: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-i88mn1"
     cmakeVariables:
       CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
       CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
       CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
-      CMAKE_MODULE_PATH: "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src/CMake/modules"
+      CMAKE_MODULE_PATH: "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glfw-src/CMake/modules"
     buildResult:
       variable: "CMAKE_HAVE_PTHREAD_CREATE"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ptzjfe'
+        Change Dir: 'C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-i88mn1'
         
-        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_42d69.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/2022/Enterprise/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_ace19.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:n
         MSBuild version 17.14.40+3e7442088 for .NET Framework
-        Build started 04/07/2026 14:57:07.
+        Build started 06/07/2026 19:37:41.
         
-        Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\cmTC_42d69.vcxproj" on node 1 (default targets).
+        Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\cmTC_ace19.vcxproj" on node 1 (default targets).
         PrepareForBuild:
-          Creating directory "cmTC_42d69.dir\\Debug\\".
+          Creating directory "cmTC_ace19.dir\\Debug\\".
           Structured output is enabled. The formatting of compiler diagnostics will reflect the error hierarchy. See https://aka.ms/cpp/structured-output for more details.
-          Creating directory "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\Debug\\".
-          Creating directory "cmTC_42d69.dir\\Debug\\cmTC_42d69.tlog\\".
+          Creating directory "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\Debug\\".
+          Creating directory "cmTC_ace19.dir\\Debug\\cmTC_ace19.tlog\\".
         InitializeBuildStatus:
-          Creating "cmTC_42d69.dir\\Debug\\cmTC_42d69.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
-          Touching "cmTC_42d69.dir\\Debug\\cmTC_42d69.tlog\\unsuccessfulbuild".
+          Creating "cmTC_ace19.dir\\Debug\\cmTC_ace19.tlog\\unsuccessfulbuild" because "AlwaysCreate" was specified.
+          Touching "cmTC_ace19.dir\\Debug\\cmTC_ace19.tlog\\unsuccessfulbuild".
         ClCompile:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_42d69.dir\\Debug\\\\" /Fd"cmTC_42d69.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\CheckFunctionExists.c"
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\CL.exe /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_ace19.dir\\Debug\\\\" /Fd"cmTC_ace19.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\CheckFunctionExists.c"
           Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35228 for x64
           Copyright (C) Microsoft Corporation.  All rights reserved.
-          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_42d69.dir\\Debug\\\\" /Fd"cmTC_42d69.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\CheckFunctionExists.c"
+          cl /c /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D CHECK_FUNCTION_EXISTS=pthread_create /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /GS /fp:precise /Fo"cmTC_ace19.dir\\Debug\\\\" /Fd"cmTC_ace19.dir\\Debug\\vc143.pdb" /external:W3 /Gd /TC /errorReport:queue "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\CheckFunctionExists.c"
           CheckFunctionExists.c
         Link:
-          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\Debug\\cmTC_42d69.exe" /INCREMENTAL /ILK:"cmTC_42d69.dir\\Debug\\cmTC_42d69.ilk" /NOLOGO pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ptzjfe/Debug/cmTC_42d69.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-ptzjfe/Debug/cmTC_42d69.lib" /MACHINE:X64  /machine:x64 cmTC_42d69.dir\\Debug\\CheckFunctionExists.obj
-        LINK : fatal error LNK1104: cannot open file 'pthread.lib' [C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\cmTC_42d69.vcxproj]
-        Done Building Project "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\cmTC_42d69.vcxproj" (default targets) -- FAILED.
+          C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe /OUT:"C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\Debug\\cmTC_ace19.exe" /INCREMENTAL /ILK:"cmTC_ace19.dir\\Debug\\cmTC_ace19.ilk" /NOLOGO pthread.lib kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-i88mn1/Debug/cmTC_ace19.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/CMakeFiles/CMakeScratch/TryCompile-i88mn1/Debug/cmTC_ace19.lib" /MACHINE:X64  /machine:x64 cmTC_ace19.dir\\Debug\\CheckFunctionExists.obj
+        LINK : fatal error LNK1104: cannot open file 'pthread.lib' [C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\cmTC_ace19.vcxproj]
+        Done Building Project "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\cmTC_ace19.vcxproj" (default targets) -- FAILED.
         
         Build FAILED.
         
-        "C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\cmTC_42d69.vcxproj" (default target) (1) ->
+        "C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\cmTC_ace19.vcxproj" (default target) (1) ->
         (Link target) -> 
-          LINK : fatal error LNK1104: cannot open file 'pthread.lib' [C:\\Users\\965098\\source\\repos\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-ptzjfe\\cmTC_42d69.vcxproj]
+          LINK : fatal error LNK1104: cannot open file 'pthread.lib' [C:\\Users\\965098\\source\\repos\\UOH-CS-Level7\\lab-i-final-lab-Graythe7\\build-vs\\CMakeFiles\\CMakeScratch\\TryCompile-i88mn1\\cmTC_ace19.vcxproj]
         
             0 Warning(s)
             1 Error(s)
         
-        Time Elapsed 00:00:00.37
+        Time Elapsed 00:00:00.45
         
       exitCode: 1
   -

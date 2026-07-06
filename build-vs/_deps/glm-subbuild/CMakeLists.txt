@@ -20,8 +20,8 @@ project(glm-populate NONE)
 include(ExternalProject)
 ExternalProject_Add(glm-populate
                      "UPDATE_DISCONNECTED" "False" "DOWNLOAD_EXTRACT_TIMESTAMP" "TRUE" "EXTERNALPROJECT_INTERNAL_ARGUMENT_SEPARATOR" "URL" "https://github.com/g-truc/glm/releases/download/0.9.9.8/glm-0.9.9.8.zip"
-                    SOURCE_DIR          "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glm-src"
-                    BINARY_DIR          "C:/Users/965098/source/repos/lab-i-final-lab-Graythe7/build-vs/_deps/glm-build"
+                    SOURCE_DIR          "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glm-src"
+                    BINARY_DIR          "C:/Users/965098/source/repos/UOH-CS-Level7/lab-i-final-lab-Graythe7/build-vs/_deps/glm-build"
                     CONFIGURE_COMMAND   ""
                     BUILD_COMMAND       ""
                     INSTALL_COMMAND     ""
