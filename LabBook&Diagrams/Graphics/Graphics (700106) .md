@@ -40,6 +40,8 @@ This visual distinction is driven entirely by angle-based lighting calculations,
 
 ## Application objects and their graphics representation
 
+---
+
 Explain how application objects and their graphics representation are connected; discuss the
 advantages/disadvantages of your approach
 
@@ -50,6 +52,8 @@ The subsystems, such as `RenderSystem` and `GlobeSystem`, operate as isolated ha
 **Advantages:** Game logic remains decoupled from Vulkan bindings. Multiple objects can share a single `VulkanModel` instance, saving VRAM.
 
 **Disadvantages:** The current structure relies on iterating over a `std::map<id_t, GameObject>`. This introduces cache misses during high-frequency loops because map pointers are scattered across arbitrary memory regions.
+
+---
 
 Explain how application-object behaviour is updated and how these updates are propagated to the graphics representation
 
@@ -65,6 +69,8 @@ State mutations and updates propagate sequentially through a specialized control
 
 **Disadvantages:** Single-threaded execution creates structural bottlenecks. Frame updates, buffer copying, and command recording occur sequentially on the main thread, leaving CPU cores underutilized.
 
+---
+
 Discuss potential extensions (especially with respect to non-implemented items from the advanced feature list) as well as potential scalability issues
 
 **IMGUI Integration:** To provide an immediate UI overlay to adjust variables in real time like `m_timeSpeedFactor` or `WeatherType` states on the fly without restarting the application.
@@ -74,6 +80,8 @@ Discuss potential extensions (especially with respect to non-implemented items f
 **Scalability Issues:**
 
 Massive CPU bottleneck caused by sequential iteration over game objects during command buffer recording. Along with individual draw call overhead. 
+
+---
 
 What feature (not necessarily mentioned before) would you have liked to add?
 
