@@ -5,7 +5,7 @@ inside a translucent globe, with a day/night cycle, weather and particle
 effects. Created for the *C++ Programming and Design* and *Real-Time Graphics*
 university modules.
 
-Gif 
+![Gif](SnapShot/trg.gif)
 
 ## Features
 
