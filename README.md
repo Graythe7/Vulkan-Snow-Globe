@@ -5,7 +5,7 @@ inside a translucent globe, with a day/night cycle, weather and particle
 effects. Created for the *C++ Programming and Design* and *Real-Time Graphics*
 university modules.
 
-![Gif](SnapShot/trg.gif)
+![Gif](SnapShot/rtg.gif)
 
 ## Features
 
@@ -24,8 +24,9 @@ GLSL shaders compiled to SPIR-V at build time
 | --- | --- |
 | `F1` / `F2` / `F3` | Switch camera |
 | Arrow keys or `W A S D` | Rotate / move camera |
+| `Q E` | Up & Down Movement |
 | `F4` | Start fire particle effect |
-| `T` | Change time speed |
+| `T G` | Change time speed |
 | `R` | Reset |
 | `Esc` | Quit |
 
